@@ -48,14 +48,14 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
   const selecting = typeof onSelect === 'function';
   return <section className={`purchase-plans ${selecting ? 'is-selecting' : ''}`} aria-labelledby="purchase-plans-title">
     <div className="purchase-plans-intro"><span className="badge-red">YOUR NEXT SMALL STEP</span><h2 id="purchase-plans-title">{selecting ? 'Choose your plan.' : 'Choose how you want to begin.'}</h2><p>One payment. Lifetime access to your downloadable field guide.</p></div>
-    <div className="pricing-slider-tabs" role="group" aria-label="Compare purchase options"><button type="button" aria-pressed={activeIndex === 0} aria-controls={gridId} onClick={() => { if (selecting) onSelect('pdf'); scrollToPlan(0); }} disabled={disabled}>₹299 · Field Guide</button><button type="button" aria-pressed={activeIndex === 1} aria-controls={gridId} onClick={() => { if (selecting) onSelect('pdf_mentor'); scrollToPlan(1); }} disabled={disabled}>₹499 · Most popular</button></div>
+    <div className="pricing-slider-tabs" role="group" aria-label="Compare purchase options"><button type="button" aria-pressed={activeIndex === 0} aria-controls={gridId} onClick={() => { if (selecting) onSelect('pdf'); scrollToPlan(0); }} disabled={disabled}>₹{PRODUCT_PLANS.pdf.priceInr} · Field Guide</button><button type="button" aria-pressed={activeIndex === 1} aria-controls={gridId} onClick={() => { if (selecting) onSelect('pdf_mentor'); scrollToPlan(1); }} disabled={disabled}>₹{PRODUCT_PLANS.pdf_mentor.priceInr} · Most popular</button></div>
     <div className="purchase-plan-grid" id={gridId} ref={gridRef} onScroll={handleScroll} role="region" aria-label="Purchase plans — swipe to compare" tabIndex={0} onKeyDown={event => {
       if (event.target !== event.currentTarget) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); scrollToPlan(activeIndex + (event.key === 'ArrowRight' ? 1 : -1)); }
     }}>
       {Object.values(PRODUCT_PLANS).map(plan => <div key={plan.id} className={`purchase-plan ${selected === plan.id ? 'is-selected' : ''} ${plan.hasTelegramAccess ? 'is-mentor' : ''}`}>
         <div className="purchase-plan-badges">
-          <span className="purchase-plan-discount">{Math.round((1 - plan.priceInr / plan.originalPriceInr) * 100)}% OFF</span>
+          <span className="purchase-plan-discount">{Math.floor((1 - plan.priceInr / plan.originalPriceInr) * 100)}% OFF</span>
           {plan.hasTelegramAccess && <span className="purchase-plan-popular">MOST POPULAR</span>}
         </div>
         <div className="purchase-plan-heading"><h3>{plan.name}</h3>{plan.hasTelegramAccess && <MessageCircle size={22} aria-hidden="true"/>}</div>
@@ -74,7 +74,7 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
             <li key={benefit} className="purchase-plan-excluded"><X size={17} aria-hidden="true"/><span>{benefit} <small>Not included</small></span></li>
           ))}
         </ul>
-        {selecting ? <label className={`purchase-plan-select ${disabled ? 'is-disabled' : ''}`}><input type="radio" name="purchase-plan" value={plan.id} aria-label={plan.hasTelegramAccess ? 'Choose Field Guide + Community — ₹499' : 'Choose Field Guide — ₹299'} checked={selected === plan.id} onChange={() => onSelect(plan.id)} disabled={disabled}/><span>{selected === plan.id ? 'Selected' : 'Choose plan'}</span></label> : <Link className="btn btn-primary" to={`/purchase?plan=${plan.id}#checkout-card`}>{plan.hasTelegramAccess ? 'Get Field Guide + Community' : 'Get Field Guide'}<ArrowRight size={16}/></Link>}
+        {selecting ? <label className={`purchase-plan-select ${disabled ? 'is-disabled' : ''}`}><input type="radio" name="purchase-plan" value={plan.id} aria-label={`Choose ${plan.name} — ₹${plan.priceInr}`} checked={selected === plan.id} onChange={() => onSelect(plan.id)} disabled={disabled}/><span>{selected === plan.id ? 'Selected' : 'Choose plan'}</span></label> : <Link className="btn btn-primary" to={`/purchase?plan=${plan.id}#checkout-card`}>{plan.hasTelegramAccess ? 'Get Field Guide + Community' : 'Get Field Guide'}<ArrowRight size={16}/></Link>}
         <p className="purchase-plan-assurance">UPI, cards, wallets · No refunds after access is provided.*</p>
       </div>)}
     </div>

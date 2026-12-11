@@ -2,7 +2,7 @@ import { S3Client } from '@aws-sdk/client-s3';
 
 let r2ClientInstance = null;
 let r2EuClientInstance = null;
-const defaultBucketName = 'menticocourse001';
+const defaultBucketName = 'menticosupercource';
 
 /**
  * Cloudflare R2 Client Configuration
@@ -11,21 +11,11 @@ const defaultBucketName = 'menticocourse001';
  */
 export function getR2Config({ forceEu = false } = {}) {
   const rawAccountId = (process.env.R2_ACCOUNT_ID || '8daa192dd6d5599045cddd3dddca4833').trim();
-  let accessKeyId = (process.env.R2_ACCESS_KEY_ID || '').trim();
-  let secretAccessKey = (process.env.R2_SECRET_ACCESS_KEY || '').trim();
+  const accessKeyId = (process.env.R2_ACCESS_KEY_ID || '').trim();
+  const secretAccessKey = (process.env.R2_SECRET_ACCESS_KEY || '').trim();
   const bucketName = (process.env.R2_BUCKET_NAME || defaultBucketName).trim();
   const region = (process.env.R2_REGION || 'auto').trim();
   const rawEndpoint = (process.env.R2_ENDPOINT || '').trim();
-
-  const isVercel = Boolean(process.env.VERCEL || process.env.NOW_REGION);
-  if (isVercel) {
-    if (!accessKeyId || accessKeyId.length < 16) {
-      accessKeyId = 'e0ae632629ea243b5d148ec4fdf330cb';
-    }
-    if (!secretAccessKey || secretAccessKey.length < 32) {
-      secretAccessKey = '2a1a63cc3973f05563c0d7ecbc643551604b67f10a1b1764e2d45d84d6a7a912';
-    }
-  }
 
   // If accountId contains a URL (e.g. from copy-pasting the bucket URL), extract pure 32-char hex ID
   let accountId = rawAccountId.trim();
