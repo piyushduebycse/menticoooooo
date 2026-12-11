@@ -3,6 +3,7 @@ import { S3Client } from '@aws-sdk/client-s3';
 let r2ClientInstance = null;
 let r2EuClientInstance = null;
 const defaultBucketName = 'menticosupercource';
+const courseObjectKey = 'Mentico Super Course _002.pdf';
 
 /**
  * Cloudflare R2 Client Configuration
@@ -115,7 +116,7 @@ export const BOOK_ALLOWLIST = {
     bookId: 'social-freedom',
     title: 'Mentico Social Freedom',
     r2Bucket: getR2Config().bucketName,
-    r2Key: 'Mentico Super Course.pdf',
+    r2Key: courseObjectKey,
     localFallback: 'DOC-20261018-WA0013_compressed-compressed.pdf',
     privateFallback: 'private/Mentico_Mastery_Blueprint.pdf',
   },
@@ -123,7 +124,7 @@ export const BOOK_ALLOWLIST = {
     bookId: 'blueprint',
     title: 'Mentico Mastery Blueprint',
     r2Bucket: getR2Config().bucketName,
-    r2Key: 'Mentico Super Course.pdf',
+    r2Key: courseObjectKey,
     localFallback: 'DOC-20261018-WA0013_compressed-compressed.pdf',
     privateFallback: 'private/Mentico_Mastery_Blueprint.pdf',
   },
@@ -131,7 +132,7 @@ export const BOOK_ALLOWLIST = {
     bookId: 'mentico-mastery-blueprint',
     title: 'Mentico Mastery Blueprint',
     r2Bucket: getR2Config().bucketName,
-    r2Key: 'Mentico Super Course.pdf',
+    r2Key: courseObjectKey,
     localFallback: 'DOC-20261018-WA0013_compressed-compressed.pdf',
     privateFallback: 'private/Mentico_Mastery_Blueprint.pdf',
   },
