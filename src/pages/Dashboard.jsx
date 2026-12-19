@@ -11,7 +11,6 @@ export default function Dashboard() {
   const pass = (() => { try { return JSON.parse(localStorage.getItem('mentico_access_pass') || '{}'); } catch { return {}; } })();
   const accessToken = params.get('token') || params.get('pass') || location.state?.accessPass?.accessToken || pass.accessToken;
   const [status, setStatus] = useState('idle');
-  const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
   const controller = useRef(null);
   const urls = useRef(new Set());
@@ -21,14 +20,18 @@ export default function Dashboard() {
   }, []);
   const download = async () => {
     if (status === 'downloading') return;
-    setError(''); setStatus('downloading'); setProgress(0);
+    setError(''); setStatus('downloading');
     controller.current = new AbortController();
     try {
-      const blob = await downloadPublication({ accessToken, onProgress: setProgress, signal: controller.current.signal });
-      const url = URL.createObjectURL(blob); urls.current.add(url);
+      const file = await downloadPublication({ accessToken, signal: controller.current.signal });
+      const url = typeof file === 'string' ? file : URL.createObjectURL(file);
       const link = document.createElement('a'); link.href = url; link.download = 'Mentico-Social-Freedom.pdf';
+      link.referrerPolicy = 'no-referrer';
       document.body.appendChild(link); link.click(); link.remove();
-      setTimeout(() => { URL.revokeObjectURL(url); urls.current.delete(url); }, 60000);
+      if (typeof file !== 'string') {
+        urls.current.add(url);
+        setTimeout(() => { URL.revokeObjectURL(url); urls.current.delete(url); }, 60000);
+      }
       setStatus('done');
     } catch (err) {
       if (err.name !== 'AbortError') { setError(err.message); setStatus('idle'); }
@@ -40,10 +43,9 @@ export default function Dashboard() {
       <img src="/images/book_isolated.jpg" alt="Social Freedom by Mentico field guide"/>
       <div><span className="downloads-eyebrow">SOCIAL FREEDOM · BY MENTICO</span><h2>Make room for real conversations.</h2><p>A comprehensive field guide, practical frameworks and your 30-day challenge. Save your Course for offline reading or print a copy for personal use.</p>
         <div className="download-book-badges"><span><FileText size={15}/>Downloadable Course</span><span><BookOpen size={15}/>Lifetime access</span></div>
-        <button className="btn btn-primary download-primary" onClick={download} disabled={status === 'downloading'}><Download size={22}/>{status === 'downloading' ? `Preparing your Course… ${progress}%` : status === 'done' ? 'Download Course again' : 'Download my Course'}<ArrowRight size={18}/></button>
-        {status === 'downloading' && <progress className="download-progress" value={progress} max={100} aria-label="Course download progress"/>}
+        <button className="btn btn-primary download-primary" onClick={download} disabled={status === 'downloading'}><Download size={22}/>{status === 'downloading' ? 'Preparing your Course…' : status === 'done' ? 'Download Course again' : 'Download my Course'}<ArrowRight size={18}/></button>
         {error && <p role="alert" className="download-error">{error}</p>}
-        {status === 'done' && <p role="status" className="download-success"><CheckCircle2 size={17}/>Your Course is ready. Check your browser’s downloads or your phone’s Files app.</p>}
+        {status === 'done' && <p role="status" className="download-success"><CheckCircle2 size={17}/>Check your browser’s downloads for progress. If the download didn’t start, try again.</p>}
         <p className="downloads-fine-print">Open your Course from your downloads to read it offline.</p>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { GetObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import fs from 'fs';
 import path from 'path';
 import { verifyAuthUser } from '../_lib/server-auth.js';
@@ -14,7 +15,7 @@ export function clearMetadataCache() {
 }
 
 /** Paid Course delivery with range support for reliable complete-file downloads. */
-export async function handlePdfStream(req, res, { authVerifier = verifyAuthUser, resolvePublication = resolveBook } = {}) {
+export async function handlePdfStream(req, res, { authVerifier = verifyAuthUser, resolvePublication = resolveBook, storageClient = getR2Client } = {}) {
   res.setHeader('Cache-Control', 'private, no-store, max-age=0');
   res.setHeader('Vercel-CDN-Cache-Control', 'no-store');
   res.setHeader('CDN-Cache-Control', 'no-store');
@@ -59,13 +60,15 @@ export async function handlePdfStream(req, res, { authVerifier = verifyAuthUser,
     });
   }
 
-  const wantsDownload = req.query?.download === '1' || new URL(req.url || '/', 'https://mentico.co.in').searchParams.get('download') === '1';
+  const params = new URL(req.url || '/', 'https://mentico.co.in').searchParams;
+  const wantsDownload = req.query?.download === '1' || params.get('download') === '1';
+  const wantsLink = wantsDownload && req.method === 'GET' && (req.query?.link === '1' || params.get('link') === '1');
   const contentDisposition = `${wantsDownload ? 'attachment' : 'inline'}; filename="Mentico-Social-Freedom.pdf"`;
-  res.setHeader('Content-Disposition', contentDisposition);
+  if (!wantsLink) res.setHeader('Content-Disposition', contentDisposition);
   const rangeHeader = req.headers.range || req.headers.Range;
 
   // 5. Cloudflare R2 Delivery (Primary Production Pipeline)
-  let activeClient = getR2Client();
+  let activeClient = storageClient();
 
   if (activeClient) {
     try {
@@ -74,7 +77,7 @@ export async function handlePdfStream(req, res, { authVerifier = verifyAuthUser,
           return await activeClient.send(command);
         } catch (err) {
           if ((err.name === 'AccessDenied' || err['$metadata']?.httpStatusCode === 403) && !activeClient.isEu) {
-            const euClient = getR2Client({ forceEu: true });
+            const euClient = storageClient({ forceEu: true });
             if (euClient) {
               activeClient = euClient;
               return await euClient.send(command);
@@ -106,7 +109,8 @@ export async function handlePdfStream(req, res, { authVerifier = verifyAuthUser,
       let totalSize;
       const cached = R2_METADATA_CACHE.get(cacheKey);
 
-      if (cached && Date.now() < cached.expiresAt) {
+      // Verify the object and endpoint before handing a download to the browser.
+      if (!wantsLink && cached && Date.now() < cached.expiresAt) {
         totalSize = cached.totalSize;
       } else {
         // Fetch object metadata from Cloudflare R2
@@ -120,6 +124,17 @@ export async function handlePdfStream(req, res, { authVerifier = verifyAuthUser,
         if (totalSize && totalSize > 0) {
           R2_METADATA_CACHE.set(cacheKey, { totalSize, expiresAt: Date.now() + R2_METADATA_TTL_MS });
         }
+      }
+
+      if (wantsLink) {
+        if (!Number.isSafeInteger(totalSize) || totalSize < 1) throw new Error('Invalid course size');
+        const url = await getSignedUrl(activeClient, new GetObjectCommand({
+          Bucket: book.r2Bucket,
+          Key: book.r2Key,
+          ResponseContentDisposition: contentDisposition,
+          ResponseContentType: 'application/pdf',
+        }), { expiresIn: 300 });
+        return res.status(200).json({ url });
       }
 
       // Handle HEAD request
@@ -190,7 +205,10 @@ export async function handlePdfStream(req, res, { authVerifier = verifyAuthUser,
       pipeBodyToResponse(r2Response.Body, res);
       return;
     } catch (r2Err) {
-      console.error('[R2 Storage Error]:', r2Err);
+      console.error('[R2 Storage Error]', r2Err.name, r2Err.$metadata?.httpStatusCode);
+      if (wantsLink) {
+        return res.status(503).json({ success: false, error: 'We could not reach the Course file. Please try again or contact support with your payment ID. You do not need to pay again.' });
+      }
       if (r2Err.name === 'NoSuchKey' || r2Err.$metadata?.httpStatusCode === 404) {
         return res.status(404).json({ success: false, error: 'The Course file was not found.' });
       }

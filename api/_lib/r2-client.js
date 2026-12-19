@@ -2,7 +2,7 @@ import { S3Client } from '@aws-sdk/client-s3';
 
 let r2ClientInstance = null;
 let r2EuClientInstance = null;
-const defaultBucketName = 'menticosupercource';
+const defaultBucketName = 'menticocourse002';
 const courseObjectKey = 'Mentico Super Course _001.pdf';
 
 /**
