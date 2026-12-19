@@ -115,7 +115,7 @@ This project is licensed under the MIT License.
 
 ### Purchase and download experience
 
-The homepage leads with the promise, three supplied redacted reader chat screenshots, everyday situations, contents, the 30-day challenge, and then pricing. During checkout testing the Field Guide costs ₹1 and Field Guide + Community costs ₹2. The server verifies `planId` and payment amount. Earlier ₹299 Field Guide and ₹499 Community purchases retain their original benefits.
+The homepage leads with the promise, three supplied redacted reader chat screenshots, everyday situations, contents, the 30-day challenge, and then pricing. The Field Guide costs ₹299 and Field Guide + Community costs ₹499. The server verifies `planId` and payment amount. Earlier purchases retain their original benefits.
 
 After payment, the customer sees a download page and purchase confetti. Each download checks the purchase and the private R2 object, then issues a signed attachment link valid for five minutes. Anyone with that link can start the download until it expires. Keep it out of logs. The browser downloads the PDF directly from R2 and shows progress in its downloads panel. Returning to the download page and clicking again requests a fresh link. Downloaded files can be opened offline or printed for personal use. The existing purchase-email link opens the same download page. Legacy server recovery APIs remain for backwards compatibility. Customer-support email remains margmanpath@gmail.com by the owner's instruction.
 

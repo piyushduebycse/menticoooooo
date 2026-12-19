@@ -1,6 +1,6 @@
 export const PRODUCT_ORIGINAL_PRICE_INR = 799;
-export const PRODUCT_PRICE_INR = 1;
-const COMMUNITY_PRICE_INR = 2;
+export const PRODUCT_PRICE_INR = 299;
+const COMMUNITY_PRICE_INR = 499;
 export const PRODUCT_AMOUNT_IN_PAISE = PRODUCT_PRICE_INR * 100;
 export const PRODUCT_CURRENCY = 'INR';
 export const PRODUCT_PLANS = Object.freeze({
