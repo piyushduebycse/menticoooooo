@@ -37,9 +37,10 @@ export function assertPaidPurchase({ orderId, paymentId, order, payment, email }
   // Historical orders without a plan retain Course access only, even if they cost ₹499.
   const planId = order.notes.planId || 'pdf';
   const plan = getProductPlan(planId);
-  // Field Guide orders placed before the price change were charged ₹299.
-  const isPreviousFieldGuidePrice = planId === 'pdf' && order.amount === 29900;
-  if (!plan || (order.notes.planId && order.amount !== plan.amountInPaise && !isPreviousFieldGuidePrice)) {
+  // Keep earlier purchases valid only for the plan recorded by Razorpay.
+  const isPreviousPrice = (planId === 'pdf' && order.amount === 29900) ||
+    (planId === 'pdf_mentor' && order.amount === 49900);
+  if (!plan || (order.notes.planId && order.amount !== plan.amountInPaise && !isPreviousPrice)) {
     throw new PurchaseError('The purchase option does not match the paid amount.');
   }
   const buyerEmail = order.notes.userEmail.trim().toLowerCase();
