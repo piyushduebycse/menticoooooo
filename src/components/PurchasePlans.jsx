@@ -55,7 +55,7 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
     }}>
       {Object.values(PRODUCT_PLANS).map(plan => <div key={plan.id} className={`purchase-plan ${selected === plan.id ? 'is-selected' : ''} ${plan.hasTelegramAccess ? 'is-mentor' : ''}`}>
         <div className="purchase-plan-badges">
-          <span className="purchase-plan-discount">{Math.round((1 - plan.priceInr / plan.originalPriceInr) * 100)}% OFF</span>
+          <span className="purchase-plan-discount">{Math.floor((1 - plan.priceInr / plan.originalPriceInr) * 100)}% OFF</span>
           {plan.hasTelegramAccess && <span className="purchase-plan-popular">MOST POPULAR</span>}
         </div>
         <div className="purchase-plan-heading"><h3>{plan.name}</h3>{plan.hasTelegramAccess && <MessageCircle size={22} aria-hidden="true"/>}</div>

@@ -11,8 +11,8 @@ const payment = { id:'pay_test1', order_id:order.id, amount:100, currency:'INR',
 const args = { orderId:order.id, paymentId:payment.id, order, payment };
 const response = () => ({ setHeader(){}, status(code){ this.code=code; return this; }, json(body){this.body=body;return this;} });
 const client = (o=order,p=payment) => ({ orders:{fetch:async()=>o},payments:{fetch:async()=>p} });
-test('catalog keeps the original Field Guide price and charges ₹299',()=>{
- assert.equal(price.PRODUCT_ORIGINAL_PRICE_INR,799); assert.equal(price.PRODUCT_PRICE_INR,299); assert.equal(price.PRODUCT_AMOUNT_IN_PAISE,29900);
+test('catalog keeps the original Field Guide price and charges ₹1',()=>{
+ assert.equal(price.PRODUCT_ORIGINAL_PRICE_INR,799); assert.equal(price.PRODUCT_PRICE_INR,1); assert.equal(price.PRODUCT_AMOUNT_IN_PAISE,100);
 });
 test('only matching captured, fully paid, unrefunded purchases grant access',()=>{
  assert.equal(assertPaidPurchase(args).email,'buyer@example.com');
