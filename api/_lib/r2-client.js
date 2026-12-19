@@ -3,7 +3,7 @@ import { S3Client } from '@aws-sdk/client-s3';
 let r2ClientInstance = null;
 let r2EuClientInstance = null;
 const defaultBucketName = 'menticosupercource';
-const courseObjectKey = 'Mentico Super Course _002.pdf';
+const courseObjectKey = 'Mentico Super Course _001.pdf';
 
 /**
  * Cloudflare R2 Client Configuration

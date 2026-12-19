@@ -73,7 +73,7 @@ function createMockResponse() {
 
 test('Allowlist: resolves known book IDs and blocks unknown ones', () => {
   for (const bookId of ['social-freedom', 'blueprint', 'mentico-mastery-blueprint']) {
-    assert.equal(resolveBook(bookId)?.r2Key, 'Mentico Super Course _002.pdf');
+    assert.equal(resolveBook(bookId)?.r2Key, 'Mentico Super Course _001.pdf');
   }
   assert.equal(resolveBook('unknown-book'), null);
   assert.equal(resolveBook(''), null);
