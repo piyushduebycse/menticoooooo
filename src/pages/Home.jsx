@@ -28,8 +28,8 @@ export default function Home() {
 
   const currentPrice = PRODUCT_PRICE_INR;
 
-  const [bottomPlanId, setBottomPlanId] = useState('pdf');
-  const bottomPlan = PRODUCT_PLANS[bottomPlanId];
+  const [bottomPlanId, setBottomPlanId] = useState('pdf_mentor');
+  const bottomPlan = PRODUCT_PLANS[bottomPlanId] || PRODUCT_PLANS.pdf_mentor;
   const [showStickyBar, setShowStickyBar] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
   const [carouselIndex, setCarouselIndex] = useState(0);
@@ -627,12 +627,39 @@ export default function Home() {
         </div>
       )}
 
-      {showStickyBar && <aside className="mentico-sticky-bar bottom-plan-bar is-visible" aria-label="Field guide purchase"><div className="mentico-sticky-bar-inner">
-        <div className="bottom-plan-choice"><div className="bottom-plan-toggle" role="radiogroup" aria-label="Bottom bar purchase option">
-          {Object.values(PRODUCT_PLANS).map(plan => <label key={plan.id} className={bottomPlanId === plan.id ? 'is-selected' : ''}><input type="radio" name="bottom-purchase-plan" value={plan.id} checked={bottomPlanId === plan.id} onChange={() => setBottomPlanId(plan.id)} aria-label={`₹${plan.priceInr} — ${plan.hasTelegramAccess ? 'Field Guide + Community' : plan.name}`}/><span className="bottom-option-name">{plan.hasTelegramAccess ? 'Field Guide + Community' : 'Field Guide'}</span><strong className="bottom-option-price">₹{plan.priceInr}</strong></label>)}
-        </div></div>
-        <button type="button" onClick={() => navigate(`/purchase?plan=${bottomPlanId}#checkout-card`)} className="mentico-sticky-btn" title="Continue to checkout" aria-label={`Continue with ${bottomPlan.name} for ₹${bottomPlan.priceInr}`}><ArrowRight size={23}/></button>
-      </div></aside>}
+      {showStickyBar && (
+        <aside className="mentico-sticky-bar bottom-plan-bar is-visible" aria-label="Field guide purchase">
+          <div className="mentico-sticky-bar-inner">
+            <div className="bottom-plan-choice">
+              <div className="bottom-plan-toggle" role="radiogroup" aria-label="Bottom bar purchase option">
+                {Object.values(PRODUCT_PLANS).map((plan) => (
+                  <label key={plan.id} className={bottomPlanId === plan.id ? 'is-selected' : ''}>
+                    <input
+                      type="radio"
+                      name="bottom-purchase-plan"
+                      value={plan.id}
+                      checked={bottomPlanId === plan.id}
+                      onChange={() => setBottomPlanId(plan.id)}
+                      aria-label={`₹${plan.priceInr} — ${plan.hasTelegramAccess ? 'Field Guide + Community' : plan.name}`}
+                    />
+                    <span className="bottom-option-name">{plan.hasTelegramAccess ? 'Field Guide + Community' : 'Field Guide'}</span>
+                    <strong className="bottom-option-price">₹{plan.priceInr}</strong>
+                  </label>
+                ))}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate(`/purchase?plan=${bottomPlan.id}#checkout-card`)}
+              className="mentico-sticky-btn"
+              title={`Continue with ${bottomPlan.name} (₹${bottomPlan.priceInr})`}
+              aria-label={`Continue with ${bottomPlan.name} for ₹${bottomPlan.priceInr}`}
+            >
+              <ArrowRight size={23} aria-hidden="true" />
+            </button>
+          </div>
+        </aside>
+      )}
 
     </div>
   );
