@@ -1,85 +1,244 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, X, ArrowRight, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, X, Gift } from 'lucide-react';
 import { PRODUCT_PLANS } from '../../shared/product.js';
 import PaymentMethods from './PaymentMethods';
 import './PurchasePlans.css';
 
-const communityBenefits = [
-  'Access to the private Mentico Telegram community',
+const INCLUDED_CORE_FEATURES = [
+  'Comprehensive downloadable Social Freedom Course',
+  '30-day challenge, practical frameworks & exercises',
+  'Read offline on your phone, tablet or laptop',
+];
+
+const COMMUNITY_FEATURES = [
+  'Private Mentico Telegram community',
   'Guidance from the Mentico mentor',
 ];
 
+const BONUS_EXCLUDED_FEATURES = [
+  'Bonus: Complete Attraction Guide',
+  'Bonus: 50 Book Summaries',
+];
+
+const ALL_EXCLUDED_FEATURES = [...COMMUNITY_FEATURES, ...BONUS_EXCLUDED_FEATURES];
+
+function formatInr(amount) {
+  return `₹${amount.toLocaleString('en-IN')}`;
+}
+
+function getDiscountPercent(plan) {
+  return Math.floor((1 - plan.priceInr / plan.originalPriceInr) * 100);
+}
+
 export default function PurchasePlans({ selected, onSelect, disabled = false }) {
-  const gridRef = useRef(null);
-  const gridId = `pricing-${useId().replace(/:/g, '')}`;
-  const [activeIndex, setActiveIndex] = useState(selected === 'pdf_mentor' ? 1 : 0);
-  const scrollToPlan = useCallback((index, behavior = 'smooth') => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    const cards = [...grid.children];
-    const next = Math.max(0, Math.min(cards.length - 1, index));
-    grid.scrollTo({ left: cards[next].offsetLeft - cards[0].offsetLeft,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : behavior });
-  }, []);
-  useEffect(() => {
-    if (selected && window.matchMedia('(max-width:767px)').matches) scrollToPlan(selected === 'pdf_mentor' ? 1 : 0, 'instant');
-  }, [selected, scrollToPlan]);
-  useEffect(() => {
-    let frame;
-    const alignSelectedPlan = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        if (selected && window.matchMedia('(max-width:767px)').matches) scrollToPlan(selected === 'pdf_mentor' ? 1 : 0, 'instant');
-      });
-    };
-    window.addEventListener('resize', alignSelectedPlan);
-    return () => { window.removeEventListener('resize', alignSelectedPlan); cancelAnimationFrame(frame); };
-  }, [selected, scrollToPlan]);
-  const handleScroll = () => {
-    const grid = gridRef.current;
-    const cards = [...grid.children];
-    let closest = 0;
-    cards.forEach((card,index) => {
-      if (Math.abs(card.offsetLeft - cards[0].offsetLeft - grid.scrollLeft) < Math.abs(cards[closest].offsetLeft - cards[0].offsetLeft - grid.scrollLeft)) closest = index;
-    });
-    setActiveIndex(closest);
-  };
   const selecting = typeof onSelect === 'function';
-  return <section className={`purchase-plans ${selecting ? 'is-selecting' : ''}`} aria-labelledby="purchase-plans-title">
-    <div className="purchase-plans-intro"><span className="badge-red">YOUR NEXT SMALL STEP</span><h2 id="purchase-plans-title">{selecting ? 'Choose your plan.' : 'Choose how you want to begin.'}</h2><p>One payment. Lifetime access to your downloadable field guide.</p></div>
-    <div className="pricing-slider-tabs" role="group" aria-label="Compare purchase options"><button type="button" aria-pressed={activeIndex === 0} aria-controls={gridId} onClick={() => { if (selecting) onSelect('pdf'); scrollToPlan(0); }} disabled={disabled}>₹{PRODUCT_PLANS.pdf.priceInr} · Field Guide</button><button type="button" aria-pressed={activeIndex === 1} aria-controls={gridId} onClick={() => { if (selecting) onSelect('pdf_mentor'); scrollToPlan(1); }} disabled={disabled}>₹{PRODUCT_PLANS.pdf_mentor.priceInr} · Most popular</button></div>
-    <div className="purchase-plan-grid" id={gridId} ref={gridRef} onScroll={handleScroll} role="region" aria-label="Purchase plans — swipe to compare" tabIndex={0} onKeyDown={event => {
-      if (event.target !== event.currentTarget) return;
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); scrollToPlan(activeIndex + (event.key === 'ArrowRight' ? 1 : -1)); }
-    }}>
-      {Object.values(PRODUCT_PLANS).map(plan => <div key={plan.id} className={`purchase-plan ${selected === plan.id ? 'is-selected' : ''} ${plan.hasTelegramAccess ? 'is-mentor' : ''}`}>
-        <div className="purchase-plan-badges">
-          <span className="purchase-plan-discount">{Math.floor((1 - plan.priceInr / plan.originalPriceInr) * 100)}% OFF</span>
-          {plan.hasTelegramAccess && <span className="purchase-plan-popular">MOST POPULAR</span>}
+  const fieldGuide = PRODUCT_PLANS.pdf;
+  const communityPlan = PRODUCT_PLANS.pdf_mentor;
+  const upgradeDifference = communityPlan.priceInr - fieldGuide.priceInr;
+  const plans = [fieldGuide, communityPlan];
+
+  return (
+    <section
+      className={`purchase-plans ${selecting ? 'is-selecting' : ''}`}
+      aria-labelledby="purchase-plans-title"
+    >
+      <div className="pp-inner">
+        <header className="pp-header">
+          <div className="pp-eyebrow">
+            <span className="pp-eyebrow-line" aria-hidden="true" />
+            <span>YOUR NEXT SMALL STEP</span>
+            <span className="pp-eyebrow-line" aria-hidden="true" />
+          </div>
+          <h2 id="purchase-plans-title" className="pp-heading">
+            Choose How You Want To Begin.
+          </h2>
+          <div className="pp-offer-banner">
+            <Gift className="pp-banner-icon" size={24} strokeWidth={2.2} aria-hidden="true" />
+            <p>
+              Just <strong>{formatInr(upgradeDifference)} more</strong> gets you the community, mentor guidance + 2 bonus guides
+            </p>
+          </div>
+        </header>
+
+        <div className="purchase-plan-grid">
+          {plans.map((plan) => {
+            const isCommunity = Boolean(plan.hasTelegramAccess);
+            const isSelected = selected === plan.id;
+            const discountPercent = getDiscountPercent(plan);
+            const ctaText = isCommunity
+              ? 'Get Field Guide + Community + Bonuses'
+              : 'Get Field Guide';
+
+            return (
+              <article
+                key={plan.id}
+                className={`purchase-plan ${isCommunity ? 'is-mentor' : 'is-basic'} ${isSelected ? 'is-selected' : ''}`}
+              >
+                {isCommunity && (
+                  <div className="pp-floating-badge">
+                    MOST POPULAR · +2 FREE BONUSES
+                  </div>
+                )}
+
+                <h3 className="pp-card-title">{plan.name}</h3>
+
+                <div className="pp-price-block">
+                  <div className="pp-price-row">
+                    <del
+                      className="pp-price-original"
+                      aria-label={`Original price ${formatInr(plan.originalPriceInr)}`}
+                    >
+                      {formatInr(plan.originalPriceInr)}
+                    </del>
+                    <strong className="pp-price-current">
+                      {formatInr(plan.priceInr)}
+                    </strong>
+                    <span className="pp-discount-badge">{discountPercent}% OFF</span>
+                  </div>
+                  <p className="pp-price-caption">Discounted price · one-time payment</p>
+                </div>
+
+                <hr className="pp-divider" />
+
+                <ul className="pp-feature-list">
+                  {INCLUDED_CORE_FEATURES.map((feature) => (
+                    <li key={feature} className="pp-feature-item is-included">
+                      <span className="pp-icon-circle is-check" aria-hidden="true">
+                        <Check size={15} strokeWidth={3} />
+                      </span>
+                      <span className="pp-feature-text">{feature}</span>
+                    </li>
+                  ))}
+
+                  {isCommunity
+                    ? COMMUNITY_FEATURES.map((feature) => (
+                        <li key={feature} className="pp-feature-item is-included">
+                          <span className="pp-icon-circle is-check" aria-hidden="true">
+                            <Check size={15} strokeWidth={3} />
+                          </span>
+                          <span className="pp-feature-text">{feature}</span>
+                        </li>
+                      ))
+                    : ALL_EXCLUDED_FEATURES.map((feature) => (
+                        <li key={feature} className="pp-feature-item is-excluded">
+                          <span className="pp-icon-circle is-cross" aria-hidden="true">
+                            <X size={14} strokeWidth={2.75} />
+                          </span>
+                          <span className="pp-feature-content">
+                            <span className="pp-feature-text">{feature}</span>
+                            <span className="pp-not-included-badge">Not included</span>
+                          </span>
+                        </li>
+                      ))}
+                </ul>
+
+                {isCommunity && (
+                  <div className="pp-bonuses-box" aria-label="Included free bonuses">
+                    <div className="pp-bonuses-header">
+                      <Gift size={20} strokeWidth={2.4} aria-hidden="true" />
+                      <span>FREE BONUSES</span>
+                    </div>
+
+                    <div className="pp-bonuses-body">
+                      <div className="pp-book-mockups" aria-hidden="true">
+                        <div className="pp-book pp-book-attraction">
+                          <div className="pp-book-spine" />
+                          <div className="pp-book-face">
+                            <span className="pp-book-brand">mentico.</span>
+                            <div className="pp-book-copy">
+                              <span className="pp-book-kicker">THE COMPLETE</span>
+                              <span className="pp-book-title-script">Attraction</span>
+                              <span className="pp-book-title-sub">Conversation</span>
+                              <span className="pp-book-title-sub">Master Guide</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="pp-book pp-book-summaries">
+                          <div className="pp-book-spine" />
+                          <div className="pp-book-face">
+                            <span className="pp-book-brand">mentico.</span>
+                            <div className="pp-book-copy">
+                              <span className="pp-book-big-num">50</span>
+                              <span className="pp-book-title-dark">Book<br />Summaries</span>
+                            </div>
+                            <div className="pp-book-bars">
+                              <span className="pp-bar-1" />
+                              <span className="pp-bar-2" />
+                              <span className="pp-bar-3" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="pp-bonuses-details">
+                        <p className="pp-bonus-name">
+                          Complete Attraction Conversation Master Guide
+                        </p>
+                        <span className="pp-bonus-amp" aria-hidden="true">&amp;</span>
+                        <p className="pp-bonus-name">
+                          Mentico’s 50 Book Summaries
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="pp-cta-wrap">
+                  {selecting ? (
+                    <label
+                      className={`pp-cta-button ${isCommunity ? 'pp-cta-primary' : 'pp-cta-secondary'} ${isSelected ? 'is-selected' : ''} ${disabled ? 'is-disabled' : ''}`}
+                    >
+                      <input
+                        className="pp-sr-only"
+                        type="radio"
+                        name="purchase-plan"
+                        value={plan.id}
+                        aria-label={`Choose ${plan.name} — ${formatInr(plan.priceInr)}`}
+                        checked={isSelected}
+                        onChange={() => onSelect(plan.id)}
+                        disabled={disabled}
+                      />
+                      <span>
+                        {isSelected ? (
+                          <span className="pp-cta-selected-label">
+                            <Check size={19} strokeWidth={3} aria-hidden="true" />
+                            Selected · {plan.name}
+                          </span>
+                        ) : (
+                          ctaText
+                        )}
+                      </span>
+                    </label>
+                  ) : (
+                    <Link
+                      className={`pp-cta-button ${isCommunity ? 'pp-cta-primary' : 'pp-cta-secondary'}`}
+                      to={`/purchase?plan=${plan.id}#checkout-card`}
+                    >
+                      {ctaText}
+                    </Link>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
-        <div className="purchase-plan-heading"><h3>{plan.name}</h3>{plan.hasTelegramAccess && <MessageCircle size={22} aria-hidden="true"/>}</div>
-        <div className="purchase-plan-price">
-          <del aria-label={`Original price ₹${plan.originalPriceInr.toLocaleString('en-IN')}`}>₹{plan.originalPriceInr.toLocaleString('en-IN')}</del>
-          <strong>₹{plan.priceInr.toLocaleString('en-IN')}</strong>
-          <span>Discounted price · one-time payment</span>
-        </div>
-        <ul>
-            <li><Check size={17} aria-hidden="true"/><span>Comprehensive downloadable Social Freedom Course</span></li>
-            <li><Check size={17} aria-hidden="true"/><span>30-day challenge, practical frameworks & exercises</span></li>
-            <li><Check size={17} aria-hidden="true"/><span>Read offline on your phone, tablet or laptop</span></li>
-          {communityBenefits.map(benefit => plan.hasTelegramAccess ? (
-            <li key={benefit}><Check size={17} aria-hidden="true"/><span>{benefit}</span></li>
-          ) : (
-            <li key={benefit} className="purchase-plan-excluded"><X size={17} aria-hidden="true"/><span>{benefit} <small>Not included</small></span></li>
-          ))}
-        </ul>
-        {selecting ? <label className={`purchase-plan-select ${disabled ? 'is-disabled' : ''}`}><input type="radio" name="purchase-plan" value={plan.id} aria-label={`Choose ${plan.name} — ₹${plan.priceInr}`} checked={selected === plan.id} onChange={() => onSelect(plan.id)} disabled={disabled}/><span>{selected === plan.id ? 'Selected' : 'Choose plan'}</span></label> : <Link className="btn btn-primary" to={`/purchase?plan=${plan.id}#checkout-card`}>{plan.hasTelegramAccess ? 'Get Field Guide + Community' : 'Get Field Guide'}<ArrowRight size={16}/></Link>}
-        <p className="purchase-plan-assurance">UPI, cards, wallets · No refunds after access is provided.*</p>
-      </div>)}
-    </div>
-    <div className="pricing-slider-controls"><button type="button" className="btn btn-secondary" aria-label="Previous pricing plan" aria-controls={gridId} disabled={disabled || activeIndex === 0} onClick={() => scrollToPlan(activeIndex - 1)}><ChevronLeft size={20}/></button><span aria-live="polite">{activeIndex + 1} of 2 · Swipe to compare</span><button type="button" className="btn btn-secondary" aria-label="Next pricing plan" aria-controls={gridId} disabled={disabled || activeIndex === 1} onClick={() => scrollToPlan(activeIndex + 1)}><ChevronRight size={20}/></button></div>
-    <p className="purchase-plan-note">Mentor participation and responses are subject to availability. No guaranteed response times or scheduled one-to-one sessions. *Except where required by law. <Link to="/terms#refunds">Read the refund policy</Link>.</p>
-    {!selecting && <PaymentMethods compact/>}
-  </section>;
+
+        <footer className="pp-footer">
+          <p className="pp-reassurance">
+            UPI, cards, wallets · Secure checkout via Razorpay
+          </p>
+          <p className="purchase-plan-note">
+            No refunds after access is provided.* Mentor participation and responses are subject to availability. No guaranteed response times or scheduled one-to-one sessions. *Except where required by law.{' '}
+            <Link to="/terms#refunds">Read the refund policy</Link>.
+          </p>
+          {!selecting && (
+            <div className="pp-payment-logos">
+              <PaymentMethods compact />
+            </div>
+          )}
+        </footer>
+      </div>
+    </section>
+  );
 }
