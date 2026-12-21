@@ -9,7 +9,7 @@
   clip-path: inset(0 -100vmax);
   padding-block: 70px;
   color: #30170D;
-  font-family: 'Manrope', 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body);
 }
 
 .purchase-plans *,
@@ -43,7 +43,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  font-family: 'Manrope', 'Inter', 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 4px;
@@ -61,7 +61,7 @@
 }
 
 .pp-heading {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
   font-size: clamp(36px, 4.9vw, 66px);
   font-weight: 800;
   line-height: 1.12;
@@ -168,7 +168,7 @@
 
 /* Card Typography & Price */
 .pp-card-title {
-  font-family: 'Manrope', 'Inter', 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: 32px;
   font-weight: 800;
   line-height: 1.18;
@@ -203,7 +203,7 @@
 }
 
 .pp-price-current {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
   font-size: 68px;
   font-weight: 800;
   line-height: 0.95;
@@ -395,7 +395,7 @@
 }
 
 .pp-book-attraction .pp-book-brand {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 9px;
   font-weight: 800;
   color: #FFFFFF;
@@ -418,7 +418,7 @@
 }
 
 .pp-book-title-script {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 12.5px;
   font-weight: 800;
   line-height: 1.05;
@@ -447,7 +447,7 @@
 }
 
 .pp-book-summaries .pp-book-brand {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 9px;
   font-weight: 800;
   color: #2B0907;
@@ -461,7 +461,7 @@
 }
 
 .pp-book-big-num {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 32px;
   font-weight: 800;
   line-height: 0.9;
@@ -544,7 +544,7 @@
   border-radius: 999px;
   text-decoration: none;
   text-align: center;
-  font-family: 'Manrope', 'Inter', 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-weight: 800;
   line-height: 1.2;
   cursor: pointer;
@@ -926,6 +926,14 @@
 
   .pp-book {
     width: 84px;
+  }
+
+  .pp-book-attraction .pp-book-title-script {
+    font-size: 10.5px;
+  }
+
+  .pp-book-attraction .pp-book-title-sub {
+    font-size: 7px;
   }
 
   .pp-price-row {
