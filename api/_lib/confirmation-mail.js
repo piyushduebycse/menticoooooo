@@ -214,7 +214,7 @@ export const CONFIRMATION_EMAIL_TEMPLATE = `<!DOCTYPE html>
 </body>
 </html>`;
 
-export function renderConfirmationEmail({ name, paymentId, licenseKey, accessToken, amountInPaise, telegramInviteUrl, hasTelegramAccess }) {
+export function renderConfirmationEmail({ name, paymentId, licenseKey, accessToken, amountInPaise, telegramInviteUrl, bonusGuidesUrl, hasTelegramAccess }) {
   const amountPaid = (amountInPaise / 100).toFixed(2);
   const safeName = (name || 'Student').trim();
   const safePaymentId = (paymentId || '').trim();
@@ -223,7 +223,9 @@ export function renderConfirmationEmail({ name, paymentId, licenseKey, accessTok
 
   const telegramSection = hasTelegramAccess && telegramInviteUrl
     ? `<table role="presentation" width="100%" style="margin-top:24px;background:#faf3e9;border:1px solid #dfcbb8;border-radius:12px"><tr><td style="padding:24px"><h2 style="margin-top:0;color:#4e2313">Your Private Community &amp; Support is included</h2><p>Join the Mentico community for updates and guidance from the Mentico mentor, subject to availability.</p><p><a href="${telegramInviteUrl}" style="font-weight:bold;color:#4e2313">Join Mentico on Telegram →</a></p><p style="word-break:break-all">Copy and paste this link into Telegram: ${telegramInviteUrl}</p><p style="font-size:12px">Please keep this members-only link private.</p></td></tr></table>` : '';
-  return CONFIRMATION_EMAIL_TEMPLATE.replace('<!-- Course Access -->', telegramSection + '<!-- Course Access -->')
+  const bonusSection = hasTelegramAccess && bonusGuidesUrl
+    ? `<table role="presentation" width="100%" style="margin-top:20px;background:#fff8d3;border:1px dashed #c6a14c;border-radius:12px"><tr><td style="padding:24px"><h2 style="margin-top:0;color:#8c270b">Your 2 Free Bonus Guides are unlocked</h2><p style="color:#30170b;line-height:1.6">Access <strong>Complete Attraction Conversation Master Guide</strong> and <strong>Mentico’s 50 Book Summaries</strong> in your private bonus folder.</p><p><a href="${bonusGuidesUrl}" style="display:inline-block;padding:12px 18px;border-radius:8px;background:#8c270b;color:#ffffff;text-decoration:none;font-weight:bold">Open Bonus Guides Folder &rarr;</a></p><p style="word-break:break-all;font-size:12px;color:#554b45">Copy and paste this link: ${bonusGuidesUrl}</p><p style="font-size:12px;color:#854d0e;margin-bottom:0">Please keep this bonus link private.</p></td></tr></table>` : '';
+  return CONFIRMATION_EMAIL_TEMPLATE.replace('<!-- Course Access -->', telegramSection + bonusSection + '<!-- Course Access -->')
     .replace('{{{AMOUNT_PAID}}}', amountPaid)
     .replace('{{{STUDENT_NAME}}}', safeName)
     .replace('{{{PAYMENT_ID}}}', safePaymentId)
@@ -236,7 +238,7 @@ export function isConfirmationMailConfigured() {
 }
 
 export async function sendConfirmationEmail(
-  { email, name, paymentId, licenseKey, accessToken, amountInPaise, telegramInviteUrl, hasTelegramAccess },
+  { email, name, paymentId, licenseKey, accessToken, amountInPaise, telegramInviteUrl, bonusGuidesUrl, hasTelegramAccess },
   { fetcher = fetch } = {}
 ) {
   if (!isConfirmationMailConfigured()) {
@@ -250,7 +252,7 @@ export async function sendConfirmationEmail(
     'Mentico <orders@mentico.co.in>'
   );
 
-  const html = renderConfirmationEmail({ name, paymentId, licenseKey, accessToken, amountInPaise, telegramInviteUrl, hasTelegramAccess });
+  const html = renderConfirmationEmail({ name, paymentId, licenseKey, accessToken, amountInPaise, telegramInviteUrl, bonusGuidesUrl, hasTelegramAccess });
 
   const response = await fetcher('https://api.resend.com/emails', {
     method: 'POST',

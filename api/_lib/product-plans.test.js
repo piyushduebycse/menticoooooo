@@ -23,23 +23,24 @@ test('server creates correct plan amount and notes, never trusting client price'
  for(const planId of ['pdf','pdf_mentor']){let created;const r=res();await handleCreateOrder({method:'POST',body:{name:'Buyer',email:'buyer@example.com',planId,displayedAmountInPaise:PRODUCT_PLANS[planId].amountInPaise}},r,{getClient:()=>({key_id:'dummy',orders:{create:async value=>{created=value;return {id:'order_plan1',...value};}}})});assert.equal(r.code,200);assert.equal(created.amount,PRODUCT_PLANS[planId].amountInPaise);assert.equal(created.notes.planId,planId);}
  for(const [planId,amount,code] of [['pdf_mentor',100,409],['pdf_mentor',200,409],['pdf_mentor',29900,409],['pdf',200,409],['pdf',100,409],['pdf',49900,409],['bad',49900,400]]){const r=res();await handleCreateOrder({method:'POST',body:{name:'Buyer',email:'buyer@example.com',planId,displayedAmountInPaise:amount}},r,{getClient:()=>assert.fail('must not create')});assert.equal(r.code,code);}
 });
-test('only verified ₹499 and earlier ₹2 Community orders receive the invite',()=>{
+test('only verified ₹499 and earlier ₹2 Community orders receive the invite and bonus guides',()=>{
  for(const amount of [200,49900]){
   const mentor=paid(order('pdf_mentor',amount));
   assert.match(purchaseBenefits(mentor).telegramInviteUrl,/^https:\/\/t\.me\//);
+  assert.equal(purchaseBenefits(mentor).bonusGuidesUrl,'https://drive.google.com/drive/folders/1iw1nyVAbcu2TRpw8a3AeylHXdo1Fkecw?usp=drive_link');
  }
- for(const o of [order('pdf'),order('pdf',100),order(undefined,49900),order(undefined,200),order(undefined,100),order(undefined,24900)]){assert.equal(purchaseBenefits(paid(o)).telegramInviteUrl,undefined);assert.equal(paid(o).hasTelegramAccess,false);}
+ for(const o of [order('pdf'),order('pdf',100),order(undefined,49900),order(undefined,200),order(undefined,100),order(undefined,24900)]){assert.equal(purchaseBenefits(paid(o)).telegramInviteUrl,undefined);assert.equal(purchaseBenefits(paid(o)).bonusGuidesUrl,undefined);assert.equal(paid(o).hasTelegramAccess,false);}
  for(const o of [order('pdf_mentor',100),order('pdf_mentor',29900),order('unknown',49900),order('pdf',49900)])assert.throws(()=>paid(o));
 });
 test('checkout response and email get only server-verified benefits; client plan spoof does not upgrade',async()=>{
  process.env.RAZORPAY_KEY_SECRET='dummy-plan-secret';process.env.RESEND_API_KEY='dummy-mail-key';
  for(const planId of ['pdf','pdf_mentor']){const o=order(planId),p=payment(o);const body={orderId:o.id,paymentId:p.id,planId:'pdf_mentor',hasTelegramAccess:true,signature:crypto.createHmac('sha256',process.env.RAZORPAY_KEY_SECRET).update(`${o.id}|${p.id}`).digest('hex')};let email;
  const r=res();await handleVerifyPayment({method:'POST',body},r,{getClient:()=>({orders:{fetch:async()=>o},payments:{fetch:async()=>p}}),mailSender:async data=>{email=data;}});
- assert.equal(r.code,200);assert.equal(r.body.hasTelegramAccess,planId==='pdf_mentor');assert.equal(Boolean(r.body.telegramInviteUrl),planId==='pdf_mentor');assert.equal(Boolean(email.telegramInviteUrl),planId==='pdf_mentor');assert.equal(email.amountInPaise,o.amount);
- const html=renderConfirmationEmail(email);assert.equal(html.includes('Join Mentico on Telegram'),planId==='pdf_mentor');assert.equal(html.includes('https://t.me/'),planId==='pdf_mentor');assert.equal(html.includes('subject to availability'),planId==='pdf_mentor');
+ assert.equal(r.code,200);assert.equal(r.body.hasTelegramAccess,planId==='pdf_mentor');assert.equal(Boolean(r.body.telegramInviteUrl),planId==='pdf_mentor');assert.equal(Boolean(r.body.bonusGuidesUrl),planId==='pdf_mentor');assert.equal(Boolean(email.telegramInviteUrl),planId==='pdf_mentor');assert.equal(Boolean(email.bonusGuidesUrl),planId==='pdf_mentor');assert.equal(email.amountInPaise,o.amount);
+ const html=renderConfirmationEmail(email);assert.equal(html.includes('Join Mentico on Telegram'),planId==='pdf_mentor');assert.equal(html.includes('https://t.me/'),planId==='pdf_mentor');assert.equal(html.includes('Open Bonus Guides Folder'),planId==='pdf_mentor');assert.equal(html.includes('drive.google.com/drive/folders/1iw1nyVAbcu2TRpw8a3AeylHXdo1Fkecw'),planId==='pdf_mentor');assert.equal(html.includes('subject to availability'),planId==='pdf_mentor');
  }
 });
 test('email recovery restores plan benefits from provider, not the token or browser',async()=>{
  process.env.RAZORPAY_KEY_SECRET='dummy-plan-secret';
- for(const planId of ['pdf','pdf_mentor']){const purchase=paid(order(planId));const token=createRecoveryToken(purchase);const r=res();await handleRestore({method:'POST',body:{token,hasTelegramAccess:true}},r,{verifyPurchase:async()=>purchase});assert.equal(r.code,200);assert.equal(Boolean(r.body.telegramInviteUrl),planId==='pdf_mentor');}
+ for(const planId of ['pdf','pdf_mentor']){const purchase=paid(order(planId));const token=createRecoveryToken(purchase);const r=res();await handleRestore({method:'POST',body:{token,hasTelegramAccess:true}},r,{verifyPurchase:async()=>purchase});assert.equal(r.code,200);assert.equal(Boolean(r.body.telegramInviteUrl),planId==='pdf_mentor');assert.equal(Boolean(r.body.bonusGuidesUrl),planId==='pdf_mentor');}
 });
