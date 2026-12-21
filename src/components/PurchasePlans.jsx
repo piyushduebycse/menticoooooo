@@ -4,23 +4,48 @@ import { PRODUCT_PLANS } from '../../shared/product.js';
 import PaymentMethods from './PaymentMethods';
 import './PurchasePlans.css';
 
-const INCLUDED_CORE_FEATURES = [
-  'Comprehensive downloadable Social Freedom Course',
-  '30-day challenge, practical frameworks & exercises',
-  'Read offline on your phone, tablet or laptop',
+const FEATURES = [
+  { full: 'Comprehensive downloadable Social Freedom Course', short: 'Downloadable Course' },
+  { full: '30-day challenge, practical frameworks & exercises', short: '30-Day Challenge' },
+  { full: 'Read offline on your phone, tablet or laptop', short: 'Offline Access' },
+  { full: 'Private Mentico Telegram community', short: 'Telegram Community', community: true },
+  { full: 'Guidance from the Mentico mentor', short: 'Mentor Guidance', community: true },
+  { full: 'Bonus: Complete Attraction Guide', short: 'Attraction Guide', community: true, bonus: true },
+  { full: 'Bonus: 50 Book Summaries', short: '50 Book Summaries', community: true, bonus: true },
 ];
 
-const COMMUNITY_FEATURES = [
-  'Private Mentico Telegram community',
-  'Guidance from the Mentico mentor',
-];
+function PlanFeatures({ isCommunity }) {
+  return (
+    <ul className="pp-feature-list">
+      {FEATURES.map(({ full, short, community, bonus }) => {
+        const included = !community || isCommunity;
+        const label = (
+          <span className="pp-feature-text">
+            <span className="pp-full">{full}</span>
+            <span className="pp-short">{short}</span>
+          </span>
+        );
 
-const BONUS_EXCLUDED_FEATURES = [
-  'Bonus: Complete Attraction Guide',
-  'Bonus: 50 Book Summaries',
-];
-
-const ALL_EXCLUDED_FEATURES = [...COMMUNITY_FEATURES, ...BONUS_EXCLUDED_FEATURES];
+        return (
+          <li
+            key={full}
+            className={`pp-feature-item ${included ? 'is-included' : 'is-excluded'} ${bonus && included ? 'pp-bonus-row' : ''}`}
+          >
+            <span className={`pp-icon-circle ${included ? 'is-check' : 'is-cross'}`} aria-hidden="true">
+              {included ? <Check size={15} strokeWidth={3} /> : <X size={14} strokeWidth={2.75} />}
+            </span>
+            {included ? label : (
+              <span className="pp-feature-content">
+                {label}
+                <span className="pp-not-included-badge">Not included</span>
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 function formatInr(amount) {
   return `₹${amount.toLocaleString('en-IN')}`;
@@ -65,9 +90,16 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
             const isCommunity = Boolean(plan.hasTelegramAccess);
             const isSelected = selected === plan.id;
             const discountPercent = getDiscountPercent(plan);
-            const ctaText = isCommunity
-              ? 'Get Field Guide + Community + Bonuses'
-              : 'Get Field Guide';
+            const ctaText = (
+              <>
+                <span className="pp-full">
+                  {isCommunity ? 'Get Field Guide + Community + Bonuses' : 'Get Field Guide'}
+                </span>
+                <span className="pp-short">
+                  {isCommunity ? 'Get All' : 'Get Guide'} · {formatInr(plan.priceInr)}
+                </span>
+              </>
+            );
 
             return (
               <article
@@ -76,11 +108,15 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
               >
                 {isCommunity && (
                   <div className="pp-floating-badge">
-                    MOST POPULAR · +2 FREE BONUSES
+                    <span className="pp-full">MOST POPULAR · +2 FREE BONUSES</span>
+                    <span className="pp-short">BEST VALUE</span>
                   </div>
                 )}
 
-                <h3 className="pp-card-title">{plan.name}</h3>
+                <h3 className="pp-card-title">
+                  <span className="pp-full">{plan.name}</span>
+                  <span className="pp-short">{isCommunity ? 'Complete Access' : plan.name}</span>
+                </h3>
 
                 <div className="pp-price-block">
                   <div className="pp-price-row">
@@ -95,48 +131,18 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
                     </strong>
                     <span className="pp-discount-badge">{discountPercent}% OFF</span>
                   </div>
-                  <p className="pp-price-caption">Discounted price · one-time payment</p>
+                  <p className="pp-price-caption"><span className="pp-full">Discounted price · </span>one-time payment</p>
                 </div>
 
                 <hr className="pp-divider" />
 
-                <ul className="pp-feature-list">
-                  {INCLUDED_CORE_FEATURES.map((feature) => (
-                    <li key={feature} className="pp-feature-item is-included">
-                      <span className="pp-icon-circle is-check" aria-hidden="true">
-                        <Check size={15} strokeWidth={3} />
-                      </span>
-                      <span className="pp-feature-text">{feature}</span>
-                    </li>
-                  ))}
-
-                  {isCommunity
-                    ? COMMUNITY_FEATURES.map((feature) => (
-                        <li key={feature} className="pp-feature-item is-included">
-                          <span className="pp-icon-circle is-check" aria-hidden="true">
-                            <Check size={15} strokeWidth={3} />
-                          </span>
-                          <span className="pp-feature-text">{feature}</span>
-                        </li>
-                      ))
-                    : ALL_EXCLUDED_FEATURES.map((feature) => (
-                        <li key={feature} className="pp-feature-item is-excluded">
-                          <span className="pp-icon-circle is-cross" aria-hidden="true">
-                            <X size={14} strokeWidth={2.75} />
-                          </span>
-                          <span className="pp-feature-content">
-                            <span className="pp-feature-text">{feature}</span>
-                            <span className="pp-not-included-badge">Not included</span>
-                          </span>
-                        </li>
-                      ))}
-                </ul>
+                <PlanFeatures isCommunity={isCommunity} />
 
                 {isCommunity && (
                   <div className="pp-bonuses-box" aria-label="Included free bonuses">
                     <div className="pp-bonuses-header">
                       <Gift size={20} strokeWidth={2.4} aria-hidden="true" />
-                      <span>FREE BONUSES</span>
+                      <span><span className="pp-short">2 </span>FREE BONUSES</span>
                     </div>
 
                     <div className="pp-bonuses-body">
@@ -203,7 +209,8 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
                         {isSelected ? (
                           <span className="pp-cta-selected-label">
                             <Check size={19} strokeWidth={3} aria-hidden="true" />
-                            Selected · {plan.name}
+                            <span className="pp-full">Selected · {plan.name}</span>
+                            <span className="pp-short">Selected · {formatInr(plan.priceInr)}</span>
                           </span>
                         ) : (
                           ctaText

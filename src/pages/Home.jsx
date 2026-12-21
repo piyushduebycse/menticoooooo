@@ -7,13 +7,7 @@ import { PRODUCT_PRICE_INR, PRODUCT_PLANS } from '../../shared/product.js';
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  MessageSquare,
-  Users,
-  Sprout,
-  Mountain,
-  Heart,
   Layers,
-  TrendingUp,
   Calendar,
   Check,
   X,
@@ -23,11 +17,6 @@ import {
   BookOpen,
   Zap,
   Download,
-  Gift,
-  Star,
-  ShieldCheck,
-  CircleCheck,
-  ArrowDown,
 } from 'lucide-react';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import '../landing.css';
@@ -60,11 +49,8 @@ export default function Home() {
 
   const handlePurchaseClick = () => {
     const purchaseOptions = document.getElementById('purchase-options');
-    const mobile = window.matchMedia('(max-width: 767px)').matches;
-    const planGrid = mobile ? purchaseOptions?.querySelector('.purchase-plan-grid') : null;
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-
-    (planGrid ?? purchaseOptions)?.scrollIntoView({ behavior, block: planGrid ? 'end' : 'start', inline: 'nearest' });
+    purchaseOptions?.scrollIntoView({ behavior, block: 'start', inline: 'nearest' });
   };
 
   const toggleFaq = (index) => {
@@ -158,59 +144,9 @@ export default function Home() {
               <p>Stop overthinking people.<strong>Start talking to them.</strong></p>
               <svg className="hero-promise-rays rays-right" viewBox="0 0 42 65" aria-hidden="true"><path d="m20 9-10 12m26 8-18 7m14 18-17-3"/></svg>
             </div>
-            <p className="promise-description">
-              A practical field guide and 30-day challenge to overcome hesitation, build social confidence and start meaningful conversations — with optional community support and mentor guidance.
-            </p>
-
-            <div className="hero-offer-banner">
-              <Gift size={19} strokeWidth={2.2} className="hero-offer-icon" aria-hidden="true" />
-              <p>
-                Just <strong>₹{PRODUCT_PLANS.pdf_mentor.priceInr - PRODUCT_PLANS.pdf.priceInr} more</strong> unlocks community access, mentor guidance &amp; <strong>2 free bonus guides</strong>.
-              </p>
-            </div>
-
-            <div className="hero-cta-stack">
-              <div className="hero-primary-cta-group">
-                <span className="hero-best-value-badge">
-                  <Star size={11} fill="currentColor" strokeWidth={2} aria-hidden="true" />
-                  BEST VALUE
-                </span>
-                <button
-                  type="button"
-                  onClick={() => navigate(`/purchase?plan=${PRODUCT_PLANS.pdf_mentor.id}#checkout-card`)}
-                  className="hero-cta-primary"
-                >
-                  <span>Get Complete Access · ₹{PRODUCT_PLANS.pdf_mentor.priceInr}</span>
-                  <ArrowRight size={22} aria-hidden="true" />
-                </button>
-                <p className="hero-primary-support">
-                  Field Guide + Telegram Community + Mentor Guidance + 2 Bonuses
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => navigate(`/purchase?plan=${PRODUCT_PLANS.pdf.id}#checkout-card`)}
-                className="hero-cta-secondary"
-              >
-                Get Field Guide Only · ₹{PRODUCT_PLANS.pdf.priceInr}
-              </button>
-
-              <button
-                type="button"
-                onClick={handlePurchaseClick}
-                className="hero-compare-link"
-              >
-                <span>Compare both plans</span>
-                <ArrowDown size={14} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="hero-reference-benefits" aria-label="Purchase highlights">
-              <span><Zap size={18} aria-hidden="true" /><span>Instant Access</span></span>
-              <span><ShieldCheck size={18} aria-hidden="true" /><span>Secure Payment</span></span>
-              <span><CircleCheck size={18} aria-hidden="true" /><span>One-Time Payment</span></span>
-            </div>
+            <p className="promise-description">A comprehensive field guide and 30-day challenge to help you overcome hesitation and build real social confidence through everyday conversations.</p>
+            <button type="button" onClick={handlePurchaseClick} className="mentico-btn-cta promise-cta">Get Field Guide<ArrowRight size={24}/></button>
+            <div className="hero-reference-benefits" aria-label="Field guide highlights"><span><Zap size={22}/><span>Instant access</span></span><span><Layers size={22}/><span>No scripts or pickup lines</span></span><span><Calendar size={22}/><span>30-day challenge included</span></span></div>
           </div>
           <svg className="hero-paper-edge" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="hero-paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs><path d="m0 29 20 6 15-12 18 3 16-13 22 8 15 19 29 3 27 12 24-5 28 16 30-11 25 8 24-6 30 12 18-3 22 7 27-9 30 8 24-6 33 5 22-6 28 2 25-10 24 3 20-8 26 5 20-9 26 1 24-10 23 6 25-10 27 3 19-12 24 5 18-13 24 2 20-10 28 3 20-11 24 4 22-9 32-2V90H0Z" fill="#eddbc0"/><path d="m0 61 25-2 20 7 24-3 29 9 21-5 28 10 25-4 25 7 28-5 23 8 30-2 23 7 30-6 29 7 25-5 26 4 25-6 23 3 28-8 24 4 27-8 26 4 26-10 26 3 23-9 28 2 20-11 27 3 20-11 28 2 20-10 27 2 21-14 29 3 23-12 27 4 26-13 25 5 27-12V90H0Z" fill="#d6b88c" opacity=".66"/><rect width="1000" height="90" filter="url(#hero-paper-grain)" opacity=".09" style={{ mixBlendMode: 'multiply' }}/></svg>
         </section>
@@ -404,56 +340,6 @@ export default function Home() {
           <div className="benefits-illustration"><img src="/images/social-freedom-benefits.jpg" width="1280" height="829" alt="Calm overthinking and social anxiety, build confidence, learn practical conversation skills, handle rejection, create meaningful connections and become more socially expressive" loading="lazy"/></div>
         </section>
 
-        {/* 4. What You'll Learn Section */}
-        <section
-          id="what-youll-learn"
-          className="mentico-container mentico-learn-section"
-        >
-          <h2 className="mentico-section-heading">What You'll Learn</h2>
-
-          <div className="mentico-learn-grid">
-            <div className="mentico-learn-card">
-              <MessageSquare className="mentico-learn-icon" />
-              <span className="mentico-learn-label">Start without overthinking</span>
-            </div>
-
-            <div className="mentico-learn-card">
-              <Users className="mentico-learn-icon" />
-              <span className="mentico-learn-label">Have better conversations</span>
-            </div>
-
-            <div className="mentico-learn-card">
-              <Sprout className="mentico-learn-icon" />
-              <span className="mentico-learn-label">Build a social life</span>
-            </div>
-
-            <div className="mentico-learn-card">
-              <Mountain className="mentico-learn-icon" />
-              <span className="mentico-learn-label">Handle rejection</span>
-            </div>
-
-            <div className="mentico-learn-card">
-              <Heart className="mentico-learn-icon" />
-              <span className="mentico-learn-label">Read reciprocity</span>
-            </div>
-
-            <div className="mentico-learn-card">
-              <Layers className="mentico-learn-icon" />
-              <span className="mentico-learn-label">Practical frameworks</span>
-            </div>
-
-            <div className="mentico-learn-card">
-              <TrendingUp className="mentico-learn-icon" />
-              <span className="mentico-learn-label">Express attraction</span>
-            </div>
-
-            <div className="mentico-learn-card">
-              <Calendar className="mentico-learn-icon" />
-              <span className="mentico-learn-label">30-day challenge</span>
-            </div>
-          </div>
-        </section>
-
         {/* 8. Section Pair: A Sneak Peek Inside vs This Book is for You If... */}
         <div className="mentico-container mentico-section-row">
           {/* Card: A Sneak Peek Inside */}
@@ -563,39 +449,6 @@ export default function Home() {
             </ul>
           </div>
         </div>
-
-
-        {/* 7. Action / Solution: The 30-Day Social Freedom Challenge */}
-        <section className="mentico-container" style={{ marginBottom: '36px' }} id="challenge">
-          <div className="mentico-card-challenge mentico-card-challenge-full">
-            <div>
-              <h2 className="mentico-section-heading" style={{ marginBottom: '6px' }}>
-                The 30-Day Social Freedom Challenge
-              </h2>
-              <p className="mentico-section-subheading">
-                10–15 minutes a day. Small actions, repeated until starting feels less daunting.
-              </p>
-            </div>
-
-            <div className="challenge-outcome"><strong>Aim for 60–90 small conversations in 30 days.</strong><span>That’s 2–3 everyday starts a day: a hello, one question, a short exchange. It’s a practice goal, not a guaranteed result. Build at your own pace.</span></div>
-            <div className="mentico-challenge-timeline">
-              {[
-                { phase: '01', days: 'Days 1–10', title: 'PRESENCE & SMALL ACTIONS', description: 'Get comfortable being present. Take small steps and start simple conversations.' },
-                { phase: '02', days: 'Days 11–20', title: 'BUILD MOMENTUM', description: 'Go deeper in conversations, join groups and explore new social situations.' },
-                { phase: '03', days: 'Days 21–30', title: 'PUT IT INTO PRACTICE', description: 'Handle uncertainty, build meaningful connections and reflect on your progress.' },
-              ].map((phase) => (
-                <article className="mentico-timeline-step" key={phase.phase}>
-                  <span className="mentico-phase-number" aria-hidden="true">{phase.phase}</span>
-                  <div>
-                    <span className="mentico-timeline-pill">PHASE {phase.phase} · {phase.days}</span>
-                    <h3 className="mentico-timeline-title">{phase.title}</h3>
-                    <p className="mentico-timeline-desc">{phase.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
 
 
         <div className="mentico-container" id="purchase-options"><PurchasePlans/></div>
