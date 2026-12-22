@@ -232,6 +232,8 @@
 .refreshed-home .mentico-timeline-desc { font-size: 16px; line-height: 1.65; }
 .refreshed-home .home-access .section-kicker { font-weight: 800; }
 .mentico-card-formula.formula-artwork { margin: 0; padding: 0; align-self: start; overflow: hidden; }
+.formula-artwork-btn { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.formula-artwork-btn:focus-visible { outline: 2px solid #a4552d; outline-offset: 2px; }
 .formula-artwork img { display: block; width: 100%; height: auto; }
 .final-invitation-art { padding-block: 0 28px; max-width: 1080px; }
 .final-invitation-art button { display: block; width: 100%; padding: 0; border: 0; background: transparent; border-radius: 18px; overflow: hidden; cursor: pointer; }

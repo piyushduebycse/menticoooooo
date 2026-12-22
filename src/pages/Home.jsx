@@ -121,7 +121,7 @@ export default function Home() {
 
             <div className="hero-includes-pill">
               <span className="hero-includes-label">Includes:</span>
-              <span className="hero-includes-text">30-Day Field Guide + Comprehensive Training System</span>
+              <span className="hero-includes-text">Comprehensive Training System</span>
             </div>
 
             <button type="button" onClick={handlePurchaseClick} className="mentico-btn-cta promise-cta hero-course-cta">
@@ -415,7 +415,22 @@ export default function Home() {
             </div>
           </div>
 
-          <figure className="mentico-card-formula formula-artwork"><img src="/images/confidence-formula.jpg" width="1024" height="895" alt="The confidence formula: turn small interactions into lasting confidence. Make the first move, let reality answer, and build momentum. A practical step-by-step system to stop overthinking, take action and feel comfortable in social situations." loading="lazy"/></figure>
+          <figure className="mentico-card-formula formula-artwork">
+            <button
+              type="button"
+              className="formula-artwork-btn"
+              onClick={handlePurchaseClick}
+              aria-label="Start my Social Freedom journey — choose a plan"
+            >
+              <img
+                src="/images/start-social-freedom.jpg"
+                width="1280"
+                height="1129"
+                alt="Your next chapter starts here. Stop watching opportunities pass because you hesitated. Start talking to people. Instant access, 90-page field guide, 30-day challenge and lifetime access."
+                loading="lazy"
+              />
+            </button>
+          </figure>
         </div>
 
         <section className="mentico-container home-access" aria-labelledby="home-access-title">
@@ -423,8 +438,6 @@ export default function Home() {
           <div><span className="section-kicker">YOUR FIELD GUIDE, YOURS TO KEEP</span><h2 id="home-access-title">{hasPurchased ? 'Your next chapter is ready.' : 'Already purchased? Your email has your download link.'}</h2><p>{hasPurchased ? 'Download Social Freedom and read it on your phone, laptop or offline—whenever you’re ready.' : 'Open the purchase link in your confirmation email to download your Course. If it hasn’t arrived, check spam or contact us with your payment ID. Please don’t pay again.'}</p></div>
           {hasPurchased ? <button className="btn btn-primary" onClick={() => navigate('/library')}><Download size={18}/>Open my downloads</button> : <button className="btn btn-secondary" onClick={() => navigate('/contact')}>Get help with my purchase<ArrowRight size={16}/></button>}
         </section>
-
-        <section className="mentico-container final-invitation-art"><button type="button" onClick={handlePurchaseClick} aria-label="Start my Social Freedom journey — choose a plan"><img src="/images/start-social-freedom.jpg" width="1280" height="1129" alt="Your next chapter starts here. Stop watching opportunities pass because you hesitated. Start talking to people. Instant access, 90-page field guide, 30-day challenge and lifetime access." loading="lazy"/></button></section>
 
         {/* 9. Frequently Asked Questions */}
         <section id="faq" className="mentico-container mentico-faq-section">
