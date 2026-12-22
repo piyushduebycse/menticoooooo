@@ -300,16 +300,6 @@ export default function Home() {
             </h2>
 
             <div className="mentico-inside-layout">
-              <div>
-                <img
-                  src="/images/book_isolated.jpg"
-                  width="400"
-                  height="580"
-                  alt="Mentico Social Freedom book cover"
-                  className="mentico-inside-book-img"
-                />
-              </div>
-
               <ul className="mentico-inside-list mentico-course-fit-list">
                 <li className="mentico-inside-item">
                   <span className="mentico-fit-check" aria-hidden="true"><Check size={15} strokeWidth={3.5} /></span>

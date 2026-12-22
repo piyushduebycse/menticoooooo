@@ -91,7 +91,7 @@
 .refreshed-home .mentico-inside-book-img { max-width: 240px; }
 .refreshed-home .mentico-inside-list { display: flex; flex-direction: column; gap: 12px; }
 .refreshed-home .mentico-inside-item { font-size: 16px; line-height: 1.55; }
-.refreshed-home .mentico-inside-layout { gap: 28px; }
+.refreshed-home .mentico-inside-layout { grid-template-columns: 1fr; max-width: 680px; margin-inline: auto; gap: 0; }
 @media(max-width:767px){
   .refreshed-home .mentico-inside-layout { grid-template-columns: 1fr; gap: 24px; }
   .refreshed-home .mentico-inside-book-img { max-width: 240px; width: 100%; }
