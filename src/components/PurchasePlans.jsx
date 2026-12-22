@@ -80,7 +80,7 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
           <div className="pp-offer-banner">
             <Gift className="pp-banner-icon" size={24} strokeWidth={2.2} aria-hidden="true" />
             <p>
-              Just <strong>{formatInr(upgradeDifference)} more</strong> gets you the community, mentor guidance + 2 bonus guides
+              Just <strong>{formatInr(upgradeDifference)} More</strong> Gets You The Community, Mentor Guidance + 2 Bonus Guides
             </p>
           </div>
         </header>
@@ -229,6 +229,16 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
               </article>
             );
           })}
+        </div>
+
+        <div className="pp-bonus-showcase">
+          <img
+            src="/images/bonus-guides-showcase.jpg"
+            width="1280"
+            height="578"
+            alt="Bonus #1: The Complete Attraction Conversation Master Guide — 6 parts, 14 chapters step by step, starting, flirting and keeping conversations alive, built on respect. Bonus #2: Mentico’s 50 Book Summaries — 50 must-read books on confidence, mind and relationships, big readable text for your phone with illustrated key lessons."
+            loading="lazy"
+          />
         </div>
 
         <footer className="pp-footer">

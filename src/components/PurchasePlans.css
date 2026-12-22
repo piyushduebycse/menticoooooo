@@ -620,11 +620,6 @@
   gap: 8px;
 }
 
-.pp-short,
-.pp-feature-item.pp-bonus-row {
-  display: none;
-}
-
 .pp-sr-only {
   position: absolute;
   width: 1px;
@@ -635,6 +630,20 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Bonus guides showcase image below pricing cards */
+.pp-bonus-showcase {
+  width: 100%;
+  max-width: 1080px;
+  margin: 26px auto 0;
+}
+
+.pp-bonus-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
 }
 
 /* Footer / Payment Info */
@@ -742,337 +751,93 @@
   margin-top: 12px;
 }
 
-.bonus-access { background: linear-gradient(135deg, #fff8d3, #ffeea3); border: 1.5px dashed #c6a14c; }
-.bonus-access h2 { color: #8c270b; }
-.bonus-access p { color: #30170b; }
-.bonus-access-badge { display: inline-flex; align-items: center; gap: 6px; }
-.bonus-access input { border-color: #c6a14c; background: #fffdf2; }
+.bonus-access {
+  background: linear-gradient(135deg, #fff8d3, #ffeea3);
+  border: 1.5px dashed #c6a14c;
+}
+
+.bonus-access h2 {
+  color: #8c270b;
+}
+
+.bonus-access p {
+  color: #30170b;
+}
+
+.bonus-access-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bonus-access input {
+  border-color: #c6a14c;
+  background: #fffdf2;
+}
+
 @media (max-width: 640px) {
   .telegram-access-actions .btn {
     flex: 1 1 100%;
   }
 }
 
-/* Share the title, price, divider, seven feature rows, bonuses and CTA.
-   The basic plan leaves the bonus showcase row empty. */
-@media (max-width: 1080px) {
-  .purchase-plan-grid {
-    width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  @supports (grid-template-rows: subgrid) {
-    .purchase-plan {
-      display: grid;
-      grid-row: span 12;
-      grid-template-rows: subgrid;
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 0;
-    }
-
-    .pp-feature-list {
-      display: grid;
-      grid-row: span 7;
-      grid-template-rows: subgrid;
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .pp-cta-wrap {
-      grid-row: -2 / -1;
-    }
-  }
-
-  .pp-feature-item.pp-bonus-row {
-    display: flex;
-  }
-
-  .pp-not-included-badge {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .pp-bonuses-details {
-    display: none;
-  }
-
-  .pp-bonuses-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pp-cta-wrap {
-    padding-top: 0;
-  }
-
-  .pp-full {
-    display: none;
-  }
-
-  .pp-short {
-    display: inline;
-  }
-
-  .pp-heading,
-  .pp-price-original,
-  .pp-price-current,
-  .pp-book-big-num {
-    line-height: 1.24;
-  }
-
+/* Tablet Adjustments */
+@media (max-width: 1080px) and (min-width: 768px) {
   .purchase-plan {
-    border-width: 2px;
-    padding: clamp(8px, 2.5vw, 12px);
-    border-radius: 14px;
-    line-height: 1.35;
+    padding: 28px 24px;
   }
 
   .pp-floating-badge {
-    font-size: clamp(10px, 2.7vw, 12px);
-    padding: 5px 12px;
-    box-shadow: 0 3px 8px rgba(121, 36, 7, 0.2);
-  }
-
-  .pp-card-title,
-  .purchase-plans.is-selecting .pp-card-title {
-    margin: 10px 0 6px;
-    font-size: clamp(14px, 3.8vw, 16px);
-    line-height: 1.35;
-    text-align: center;
-    align-self: center;
-  }
-
-  .pp-price-block {
-    margin-bottom: 0;
-    text-align: center;
-  }
-
-  .pp-price-row {
-    justify-content: center;
-    gap: 4px 6px;
-    margin-bottom: 2px;
-  }
-
-  .pp-price-original {
-    font-size: 12px;
-    text-decoration-thickness: 1px;
+    font-size: 13.5px;
+    padding: 9px 20px;
   }
 
   .pp-price-current {
-    order: 1;
-    flex-basis: 100%;
-    font-size: clamp(28px, 8vw, 34px);
+    font-size: 54px;
+  }
+
+  .pp-price-original {
+    font-size: 24px;
   }
 
   .pp-discount-badge {
-    font-size: 10px;
-    padding: 3px 6px;
-  }
-
-  .pp-price-caption::first-letter {
-    text-transform: uppercase;
-  }
-
-  .pp-price-caption {
-    font-size: 12px;
-    line-height: 1.35;
-  }
-
-  .pp-divider {
-    margin: 10px 0;
-  }
-
-  .pp-feature-list {
-    gap: 10px;
+    font-size: 14px;
+    padding: 5px 11px;
   }
 
   .pp-feature-item {
-    font-size: clamp(12px, 3.2vw, 13px);
-    gap: clamp(4px, 1.3vw, 8px);
+    font-size: 16px;
   }
 
-  .pp-icon-circle {
-    width: 14px;
-    height: 14px;
-    margin-top: 0.1em;
+  .pp-bonuses-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
   }
 
-  .pp-icon-circle svg {
-    width: 11px;
-    height: 11px;
-  }
-
-  .pp-bonuses-box {
-    padding: 7px 4px;
-    border-radius: 10px;
-    margin-block: 12px;
-  }
-
-  .pp-bonuses-header {
-    font-size: clamp(10px, 2.8vw, 13px);
-    letter-spacing: 0;
-    gap: 4px;
-    margin-bottom: 6px;
-  }
-
-  .pp-bonuses-header svg {
-    width: 1.2em;
-    height: 1.2em;
-  }
-
-  .pp-book-mockups {
-    padding: 3px;
-    gap: 7px;
-  }
-
-  .pp-book {
-    width: clamp(46px, 14vw, 68px);
-    margin: 0;
-    border-radius: 2px 4px 4px 2px;
-    box-shadow: 0 3px 6px rgba(48, 23, 13, 0.2);
-    font-size: clamp(6px, 1.8vw, 8px);
-    line-height: 1.2;
-  }
-
-  .pp-book-spine {
-    width: 6%;
-  }
-
-  .pp-book .pp-book-face {
-    padding: 0.65em 0.4em;
-  }
-
-  .pp-book .pp-book-brand {
-    font-size: 0.9em;
-  }
-
-  .pp-book-kicker,
-  .pp-book-title-sub {
-    display: none;
-  }
-
-  .pp-book-title-script {
-    font-size: 1.2em;
-  }
-
-  .pp-book-big-num {
-    font-size: 2.8em;
-  }
-
-  .pp-book-title-dark {
-    font-size: 1em;
-    margin-top: 1px;
-  }
-
-  .pp-book-bars {
-    gap: 1px;
-  }
-
-  .pp-book-bars span {
-    height: 1px;
-  }
-
-  .pp-cta-button,
-  .purchase-plans.is-selecting .pp-cta-primary {
-    min-height: 44px;
-    padding: 6px 3px;
-    font-size: clamp(12px, 3.3vw, 14px);
-  }
-
-  .pp-cta-selected-label {
-    gap: 3px;
-  }
-
-  .pp-cta-selected-label svg {
-    width: 14px;
-    height: 14px;
+  .pp-bonuses-details {
+    align-items: center;
   }
 
   .pp-cta-secondary {
-    background: transparent;
+    font-size: 19px;
   }
 
-  .pp-cta-primary,
-  .pp-cta-primary:hover {
-    background: linear-gradient(180deg, #4E2313, #38180C);
-    box-shadow: 0 3px 8px rgba(78, 35, 19, 0.2);
-    transform: none;
-  }
-
-}
-
-/* Tablet cards have room for the complete plan names and feature descriptions. */
-@media (min-width: 768px) and (max-width: 1080px) {
-  .purchase-plan-grid {
-    gap: 16px;
-  }
-
-  .purchase-plan {
-    padding: 16px;
-  }
-
-  .pp-card-title .pp-full,
-  .pp-feature-text .pp-full {
-    display: inline;
-  }
-
-  .pp-card-title .pp-short,
-  .pp-feature-text .pp-short {
-    display: none;
-  }
-
-  .pp-card-title,
-  .purchase-plans.is-selecting .pp-card-title {
-    font-size: clamp(19px, 2.6vw, 24px);
-  }
-
-  .pp-price-row {
-    gap: 10px;
-  }
-
-  .pp-price-current {
-    order: 0;
-    flex-basis: auto;
-    font-size: clamp(36px, 5vw, 48px);
-  }
-
-  .pp-price-original {
-    font-size: 18px;
-  }
-
-  .pp-discount-badge {
-    font-size: 12px;
-    padding: 4px 8px;
-  }
-
-  .pp-price-caption {
-    font-size: 14px;
-  }
-
-  .pp-feature-item {
-    font-size: clamp(14px, 1.8vw, 16px);
-  }
-
-  .pp-cta-button,
-  .purchase-plans.is-selecting .pp-cta-primary {
-    min-height: 48px;
-    font-size: 16px;
+  .pp-cta-primary {
+    font-size: 17px;
   }
 }
 
 /* Mobile Responsive (< 768px) */
-@media (width < 768px) {
+@media (max-width: 767px) {
   .purchase-plans {
-    padding: 40px 8px;
+    padding: 40px 16px;
     margin-inline: -20px;
   }
 
   .purchase-plans.is-selecting {
-    margin-inline: -20px;
-    padding: 36px 8px;
+    margin-inline: 0;
+    padding: 36px 12px;
     border-radius: 20px;
   }
 
@@ -1093,7 +858,7 @@
   .purchase-plans .pp-heading,
   .purchase-plans.is-selecting .pp-heading {
     font-size: clamp(34px, 9.2vw, 40px) !important;
-    line-height: 1.24 !important;
+    line-height: 1.12 !important;
     margin-bottom: 18px;
   }
 
@@ -1110,6 +875,131 @@
   .pp-banner-icon {
     width: 20px;
     height: 20px;
+  }
+
+  .purchase-plan-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .purchase-plan {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .purchase-plan.is-mentor {
+    padding-top: 32px;
+  }
+
+  .pp-floating-badge {
+    font-size: 11px;
+    padding: 8px 14px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .pp-card-title {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+
+  .pp-price-row {
+    gap: 8px 12px;
+  }
+
+  .pp-price-original {
+    font-size: 22px;
+  }
+
+  .pp-price-current {
+    font-size: clamp(48px, 13vw, 54px);
+  }
+
+  .pp-discount-badge {
+    font-size: 14px;
+    padding: 5px 11px;
+  }
+
+  .pp-price-caption {
+    font-size: 15px;
+  }
+
+  .pp-divider {
+    margin-bottom: 18px;
+  }
+
+  .pp-feature-list {
+    gap: 13px;
+  }
+
+  .pp-feature-item {
+    font-size: 16px;
+    gap: 10px;
+  }
+
+  .pp-icon-circle {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pp-not-included-badge {
+    font-size: 12px;
+    padding: 3px 9px;
+  }
+
+  .pp-bonuses-box {
+    padding: 15px 14px;
+    border-radius: 18px;
+    margin-top: 18px;
+    margin-bottom: 18px;
+  }
+
+  .pp-bonuses-header {
+    font-size: 17px;
+    margin-bottom: 12px;
+  }
+
+  .pp-bonuses-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .pp-bonuses-details {
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pp-bonus-name {
+    font-size: 16px;
+  }
+
+  .pp-book {
+    width: 92px;
+  }
+
+  .pp-cta-wrap {
+    padding-top: 22px;
+  }
+
+  .purchase-plan.is-mentor .pp-cta-wrap {
+    padding-top: 0;
+  }
+
+  .pp-cta-button {
+    min-height: 56px;
+    padding: 13px 16px;
+    font-size: 17px;
+  }
+
+  .pp-cta-secondary {
+    font-size: 18px;
+  }
+
+  .pp-cta-primary {
+    font-size: 16px;
   }
 
   .pp-reassurance {
@@ -1131,86 +1021,26 @@
   .pp-eyebrow-line {
     width: 18px;
   }
-}
 
-/* On short phones leave room for both the fixed header and purchase bar. */
-@media (width < 768px) and (max-height: 700px) {
-  .purchase-plan {
-    padding: 8px;
+  .pp-floating-badge {
+    font-size: 9.75px;
+    padding: 7px 11px;
+    letter-spacing: 0.02em;
+  }
+
+  .pp-book {
+    width: 84px;
+  }
+
+  .pp-book-attraction .pp-book-title-script {
+    font-size: 10.5px;
+  }
+
+  .pp-book-attraction .pp-book-title-sub {
+    font-size: 7px;
   }
 
   .pp-price-row {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 2px 6px;
-    margin: 0;
-  }
-
-  .pp-price-current {
-    grid-area: 1 / 1 / 3 / 2;
-  }
-
-  .pp-price-caption {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .pp-bonuses-box {
-    margin-block: 6px;
-    padding: 4px;
-  }
-
-  .pp-bonuses-header {
-    margin-bottom: 3px;
-  }
-
-  .pp-book {
-    width: 44px;
-    font-size: 6px;
-  }
-}
-
-@media (width < 768px) and (max-height: 610px) {
-  .pp-card-title,
-  .purchase-plans.is-selecting .pp-card-title {
-    margin: 7px 0 3px;
-  }
-
-  .pp-feature-item {
-    font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    gap: 3px;
-  }
-
-  .pp-bonuses-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-  }
-
-  .pp-bonuses-header {
-    max-width: 5em;
-    text-align: center;
-    margin: 0;
-  }
-
-  .pp-bonuses-header svg,
-  .pp-book .pp-book-brand {
-    display: none;
-  }
-
-  .pp-book-mockups {
-    gap: 3px;
-    padding: 1px;
-  }
-
-  .pp-book {
-    width: 30px;
-    font-size: 4px;
+    gap: 6px 8px;
   }
 }

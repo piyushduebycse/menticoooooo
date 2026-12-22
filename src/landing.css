@@ -548,10 +548,11 @@ body[data-menu-open="true"] .mentico-header {
 
 .mentico-card-familiar-title {
   font-family: var(--font-secondary-heading);
-  font-weight: 600;
+  font-weight: 800;
   font-size: 30px;
+  line-height: 1.12;
   color: #FFFFFF;
-  margin: 0 0 20px 0;
+  margin: 0 0 22px 0;
 }
 
 .mentico-familiar-list {
@@ -570,14 +571,53 @@ body[data-menu-open="true"] .mentico-header {
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.45;
-  color: #E2D7CC;
+  color: #F4ECE3;
 }
 
 .mentico-check-icon {
-  color: #C88252;
+  color: #F5A623;
   flex-shrink: 0;
   margin-top: 3px;
   font-weight: bold;
+}
+
+.mentico-familiar-item strong {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.mentico-familiar-divider {
+  border: 0;
+  border-top: 2px solid rgba(255, 255, 255, 0.9);
+  margin: 26px 0 22px;
+}
+
+.mentico-familiar-cta-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.mentico-familiar-cta-line p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.mentico-familiar-rays {
+  width: clamp(26px, 3.2vw, 36px);
+  height: clamp(36px, 4.4vw, 50px);
+  fill: none;
+  stroke: #FFD42A;
+  stroke-width: 4;
+  stroke-linecap: round;
+  flex-shrink: 0;
 }
 
 /* "Who Should Read Social Freedom?" Section */

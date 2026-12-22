@@ -37,7 +37,7 @@
   #purchase-options .purchase-plan-grid,
   #purchase-options .pp-cta-button,
   #purchase-options .purchase-plan-note a { scroll-margin-bottom: var(--purchase-bar-clearance); }
-  #purchase-options .pp-footer { margin-top: var(--purchase-bar-clearance); }
+  #purchase-options .pp-footer { margin-top: 18px; }
 }
 .refreshed-home .purchase-plans { padding-block: 8px; margin-bottom: 30px; }
 .refreshed-home .mentico-section-row { margin-bottom: 28px; }
@@ -111,6 +111,123 @@
 }
 /* Reader-supplied artwork and the requested stronger mobile text hierarchy. */
 .refreshed-home .mentico-inside-item, .refreshed-home .mentico-timeline-desc, .refreshed-home .home-access p { font-weight: 700; color: #513726; }
+
+/* Course-fit card styling matching uploaded reference */
+.refreshed-home .mentico-course-fit-card {
+  background: #FFFFFF;
+  border: 1.5px solid #EBE3D9;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(55, 25, 10, 0.06);
+  padding: 32px 28px;
+}
+
+.refreshed-home .mentico-course-fit-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 4.4vw, 36px) !important;
+  line-height: 1.2 !important;
+  color: #260D05;
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.mentico-course-highlight {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  color: #260D05;
+  padding: 0 8px 4px;
+  background: linear-gradient(100deg, rgba(255, 224, 96, 0.25), rgba(255, 222, 89, 0.85) 12%, rgba(255, 222, 89, 0.85) 88%, rgba(255, 224, 96, 0.25));
+  border-radius: 8px;
+}
+
+.mentico-course-highlight > svg {
+  position: absolute;
+  left: -4%;
+  bottom: -6px;
+  width: 108%;
+  height: 10px;
+  color: #FFC91A;
+  overflow: visible;
+}
+
+.mentico-course-fit-rays {
+  width: clamp(22px, 3vw, 30px);
+  height: clamp(26px, 3.6vw, 34px);
+  fill: none;
+  stroke: #FFC91A;
+  stroke-width: 4;
+  stroke-linecap: round;
+  flex-shrink: 0;
+  margin-left: 2px;
+  margin-top: -10px;
+}
+
+.refreshed-home .mentico-course-fit-list {
+  gap: 0;
+}
+
+.refreshed-home .mentico-course-fit-list .mentico-inside-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #EFE6DA;
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #3A2318;
+}
+
+.refreshed-home .mentico-course-fit-list .mentico-inside-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.refreshed-home .mentico-course-fit-list .mentico-inside-item strong {
+  font-weight: 800;
+  color: #220B04;
+}
+
+.mentico-fit-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #32C917, #169C07);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(22, 156, 7, 0.25);
+}
+
+@media (max-width: 767px) {
+  .refreshed-home .mentico-course-fit-card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .refreshed-home .mentico-course-fit-list .mentico-inside-item {
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 15.5px;
+    align-items: flex-start;
+  }
+
+  .mentico-fit-check {
+    width: 25px;
+    height: 25px;
+    margin-top: 1px;
+  }
+}
 .refreshed-home .mentico-timeline-title { font-weight: 800; }
 .refreshed-home .mentico-timeline-desc { font-size: 16px; line-height: 1.65; }
 .refreshed-home .home-access .section-kicker { font-weight: 800; }
