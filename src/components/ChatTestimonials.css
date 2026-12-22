@@ -4,8 +4,6 @@
 .chat-testimonial-card a { display: block; position: relative; background: #0b0b0e; }
 .chat-testimonial-card img { display: block; width: 100%; height: auto; aspect-ratio: 1169 / 1280; object-fit: contain; }
 .chat-enlarge { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 9px; color: #fffaf3; font-size: 12px; font-weight: 700; }
-.near-top-proof .chat-testimonial-card figcaption { display: flex; flex-direction: column; gap: 6px; padding: 15px; color: #4e2313; }
-.chat-testimonial-card figcaption strong { font-size: 14px; line-height: 1.5; }
 @media(max-width:767px){
   .chat-testimonial-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(100% - 22px); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 3px 8px; }
   .chat-testimonial-grid::-webkit-scrollbar { display: none; }

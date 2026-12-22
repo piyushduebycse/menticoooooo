@@ -3,9 +3,9 @@ import { ZoomIn } from 'lucide-react';
 import './ChatTestimonials.css';
 
 const messages = [
-  { src: '/images/reader-chat-1.jpg', width: 1280, height: 1169, caption: 'Starting small. Feeling the difference.', alt: 'Redacted reader chat: after five to six days of practice, a reader started a conversation at a café and reports less hesitation at the gym, office and when meeting new people.' },
-  { src: '/images/reader-chat-2.jpg', width: 1169, height: 1280, caption: 'More comfortable in everyday conversations.', alt: 'Redacted reader chat: a reader finds the frameworks practical and reports feeling more comfortable starting conversations at work, social events and in daily life.' },
-  { src: '/images/reader-chat-3.jpg', width: 1169, height: 1280, caption: 'One conversation. A real first step.', alt: 'Redacted reader chat: a reader shares a short, natural conversation at a coffee counter and says repeated small interactions feel less awkward.' },
+  { src: '/images/reader-chat-1.jpg', width: 1280, height: 1169, alt: 'Redacted reader chat: after five to six days of practice, a reader started a conversation at a café and reports less hesitation at the gym, office and when meeting new people.' },
+  { src: '/images/reader-chat-2.jpg', width: 1169, height: 1280, alt: 'Redacted reader chat: a reader finds the frameworks practical and reports feeling more comfortable starting conversations at work, social events and in daily life.' },
+  { src: '/images/reader-chat-3.jpg', width: 1169, height: 1280, alt: 'Redacted reader chat: a reader shares a short, natural conversation at a coffee counter and says repeated small interactions feel less awkward.' },
 ];
 
 const AUTO_SCROLL_DELAY = 2500;
@@ -94,9 +94,6 @@ export default function ChatTestimonials() {
                 View full chat
               </span>
             </a>
-            <figcaption>
-              <strong>{message.caption}</strong>
-            </figcaption>
           </figure>
         ))}
       </div>
