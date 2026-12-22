@@ -468,10 +468,32 @@ export default function Home() {
                       value={plan.id}
                       checked={bottomPlanId === plan.id}
                       onChange={() => setBottomPlanId(plan.id)}
-                      aria-label={`₹${plan.priceInr} — ${plan.hasTelegramAccess ? 'Field Guide + Community' : plan.name}`}
+                      aria-label={`₹${plan.priceInr} — ${plan.hasTelegramAccess ? 'Social Freedom Course + Resource Kit' : 'Social Freedom Course'}`}
                     />
-                    <span className="bottom-option-name">{plan.hasTelegramAccess ? 'Field Guide + Community' : 'Field Guide'}</span>
-                    <strong className="bottom-option-price">₹{plan.priceInr}</strong>
+                    <span className="bottom-option-name">
+                      {plan.hasTelegramAccess ? (
+                        <>Social Freedom<br />Course + Resource Kit</>
+                      ) : (
+                        <>Social Freedom<br />Course</>
+                      )}
+                    </span>
+                    <span className="bottom-option-price-wrap">
+                      <strong className="bottom-option-price">₹{plan.priceInr}</strong>
+                      <svg
+                        className="bottom-option-underline"
+                        viewBox="0 0 110 10"
+                        fill="none"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 7.5C34 2.5 76 2.5 107 7.5"
+                          stroke="#DEB892"
+                          strokeWidth="4.2"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
                   </label>
                 ))}
               </div>

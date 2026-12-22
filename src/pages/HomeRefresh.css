@@ -246,24 +246,46 @@
 .refreshed-home .mentico-timeline-pill, .refreshed-home #challenge .mentico-section-subheading, .refreshed-home .challenge-outcome span { font-weight: 700; color: #513726; }
 @media(max-width:767px){ .refreshed-home .final-invitation-art { width: 100%; max-width: none; padding-inline: 0; } }
 /* One floating purchase strip, with two plan choices and one forward action. */
-.mentico-home .bottom-plan-bar { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 500px; margin-inline: auto; padding: 7px; background: #fffaf3f5; border: 1px solid #dbc5ab; border-radius: 23px; box-shadow: 0 8px 32px #4e23131c, 0 2px 5px #4e231308; }
-.bottom-plan-bar .mentico-sticky-bar-inner { gap: 8px; }
+.mentico-home .bottom-plan-bar { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100% - 20px); max-width: 540px; margin-inline: auto; padding: 6px 8px; background: #fffdf6; border: 1.5px solid #b99f88; border-radius: 32px; box-shadow: 0 8px 28px rgba(78, 35, 19, 0.14), 0 2px 6px rgba(78, 35, 19, 0.06); }
+.bottom-plan-bar .mentico-sticky-bar-inner { gap: 8px; align-items: center; }
 .bottom-plan-choice { flex: 1; min-width: 0; }
-.bottom-plan-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-.bottom-plan-toggle label { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 55px; padding: 7px 8px; border: 1px solid transparent; border-radius: 16px; color: #7b614f; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease; }
+.bottom-plan-toggle { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 11px; align-items: stretch; }
+.bottom-plan-toggle label { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 58px; padding: 7px 6px 6px; background: transparent; border: 1px solid transparent; border-radius: 18px; color: #361405; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease; }
+.bottom-plan-toggle label:first-child { border-radius: 26px 16px 16px 26px; }
+.bottom-plan-toggle label + label::before { content: ''; position: absolute; left: -6.5px; top: 50%; transform: translateY(-50%); width: 2px; height: 68%; min-height: 40px; border-radius: 999px; background: #4a1f0c; pointer-events: none; }
 .bottom-plan-toggle label * { cursor: pointer; }
 .bottom-plan-toggle label:active { transform: scale(0.98); }
-.bottom-option-name { font-size: 11px; font-weight: 600; line-height: 1.15; white-space: normal; text-align: center; }
-.bottom-option-price { font-family: var(--font-display); font-size: 21px; line-height: 1; font-weight: 700; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
-.bottom-plan-toggle label.is-selected { color: #4e2313; background: #f0e1ce; border-color: #d9b995; }
-.bottom-plan-toggle label.is-selected .bottom-option-name { font-weight: 700; }
+.bottom-option-name { font-family: var(--font-body); font-size: 11px; font-weight: 800; line-height: 1.16; letter-spacing: -0.015em; white-space: normal; text-align: center; color: #361405; }
+.bottom-option-price-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; }
+.bottom-option-price { font-family: var(--font-display); font-size: 22px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #361405; }
+.bottom-option-underline { display: block; width: 112%; min-width: 56px; max-width: 82px; height: 7px; }
+.bottom-plan-toggle label.is-selected { color: #361405; background: #fbeed9; border-color: transparent; }
+.bottom-plan-toggle label.is-selected .bottom-option-name { font-weight: 800; }
 .bottom-plan-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .bottom-plan-toggle label:has(input:focus-visible) { outline: 2px solid #a4552d; outline-offset: 2px; }
-.bottom-plan-bar .mentico-sticky-btn { position: relative; z-index: 1; width: 55px; height: 55px; min-width: 55px; min-height: 55px; padding: 0; border-radius: 50%; background: #4e2313; color: #fffaf3; box-shadow: 0 3px 8px #4e231321; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease; }
-.bottom-plan-bar .mentico-sticky-btn:hover { background: #6c3219; }
+.bottom-plan-bar .mentico-sticky-btn { position: relative; z-index: 1; width: 52px; height: 52px; min-width: 52px; min-height: 52px; padding: 0; border-radius: 50%; background: #4a1c07; color: #ffffff; box-shadow: 0 3px 10px rgba(74, 28, 7, 0.22); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease; }
+.bottom-plan-bar .mentico-sticky-btn:hover { background: #65280d; }
 .bottom-plan-bar .mentico-sticky-btn:active { transform: scale(0.98); }
 .bottom-plan-bar .mentico-sticky-btn:focus-visible { outline: 2px solid #a4552d; outline-offset: 2px; }
-@media(min-width:768px){ .bottom-option-name { font-size: 12px; } .bottom-option-price { font-size: 23px; } }
+@media(max-width:359px){
+  .mentico-home .bottom-plan-bar { left: 6px; right: 6px; width: calc(100% - 12px); padding: 5px 6px; border-radius: 26px; }
+  .bottom-plan-bar .mentico-sticky-bar-inner { gap: 6px; }
+  .bottom-plan-toggle { gap: 9px; }
+  .bottom-plan-toggle label { min-height: 52px; padding: 6px 4px 5px; }
+  .bottom-plan-toggle label:first-child { border-radius: 20px 14px 14px 20px; }
+  .bottom-plan-toggle label + label::before { left: -5.5px; }
+  .bottom-option-name { font-size: 9.5px; line-height: 1.14; }
+  .bottom-option-price { font-size: 19px; }
+  .bottom-option-underline { min-width: 50px; height: 6px; }
+  .bottom-plan-bar .mentico-sticky-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+}
+@media(min-width:768px){
+  .mentico-home .bottom-plan-bar { padding: 7px 10px; border-radius: 36px; }
+  .bottom-plan-toggle label { min-height: 64px; padding: 8px 12px 7px; }
+  .bottom-plan-toggle label:first-child { border-radius: 28px 18px 18px 28px; }
+  .bottom-option-name { font-size: 13px; }
+  .bottom-option-price { font-size: 25px; }
+  .bottom-option-underline { max-width: 90px; height: 8px; }
+  .bottom-plan-bar .mentico-sticky-btn { width: 58px; height: 58px; min-width: 58px; min-height: 58px; }
+}
 @media(prefers-reduced-motion:reduce){ .bottom-plan-toggle label, .bottom-plan-bar .mentico-sticky-btn { transition: none; } }
-
-@media(max-width:767px){ .bottom-plan-toggle .bottom-option-name { display: flex; align-items: center; justify-content: center; min-height: 2.3em; } }

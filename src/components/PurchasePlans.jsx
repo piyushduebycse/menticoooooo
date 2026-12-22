@@ -237,7 +237,7 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
             width="1280"
             height="578"
             alt="Bonus #1: The Complete Attraction Conversation Master Guide — 6 parts, 14 chapters step by step, starting, flirting and keeping conversations alive, built on respect. Bonus #2: Mentico’s 50 Book Summaries — 50 must-read books on confidence, mind and relationships, big readable text for your phone with illustrated key lessons."
-            loading="lazy"
+            loading="eager"
           />
         </div>
 
