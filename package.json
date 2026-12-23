@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
+    "images": "node scripts/generate-images.mjs",
     "lint": "oxlint",
     "test": "node --test api/_lib/pdf-r2-stream.test.js api/_lib/payment-fulfillment.test.js api/_lib/server-auth.test.js api/_lib/purchase-recovery.test.js api/_lib/confirmation-mail.test.js api/_lib/product-plans.test.js api/_lib/pdf-download.test.js",
     "preview": "vite preview"
@@ -37,6 +38,7 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.81.0",
+    "sharp": "^0.34.3",
     "vite": "^8.3.0"
   }
 }

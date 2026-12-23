@@ -3,8 +3,6 @@ import {
   BookOpen,
   ArrowRight,
   Flame,
-  Clock,
-  Compass,
   CheckCircle2,
   Circle,
   Award,

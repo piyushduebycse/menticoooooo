@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { Mail, Lock, User, ArrowRight, CheckCircle2, AlertCircle, Sparkles, KeyRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -25,16 +25,8 @@ export default function Login() {
   const [isPopupBlocked, setIsPopupBlocked] = useState(false);
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
-  const [verificationSent, setVerificationSent] = useState(false);
 
-  // If user is already logged in, route them appropriately
-  useEffect(() => {
-    if (user) {
-      handlePostAuthRedirect(user);
-    }
-  }, [user]);
-
-  const handlePostAuthRedirect = (loggedInUser) => {
+  const handlePostAuthRedirect = useCallback((loggedInUser) => {
     if (redirectTarget) {
       navigate(decodeURIComponent(redirectTarget), { replace: true });
       return;
@@ -45,7 +37,11 @@ export default function Login() {
     } else {
       navigate('/purchase', { replace: true });
     }
-  };
+  }, [navigate, redirectTarget]);
+
+  useEffect(() => {
+    if (user) handlePostAuthRedirect(user);
+  }, [user, handlePostAuthRedirect]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -72,7 +68,6 @@ export default function Login() {
         // Dispatch email verification in the background without blocking the UI redirect
         if (typeof sendVerificationEmail === 'function') {
           sendVerificationEmail()
-            .then(() => setVerificationSent(true))
             .catch(() => {});
         }
         handlePostAuthRedirect(newUser);

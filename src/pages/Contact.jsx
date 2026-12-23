@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Copy, Check, ArrowRight, Shield, MessageCircle } from 'lucide-react';
+import { Mail, Copy, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function Contact() {

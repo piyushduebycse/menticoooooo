@@ -103,6 +103,17 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), vercelApiDevPlugin(), {
+      name: 'preview-spa-routes',
+      configurePreviewServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          const pathname = req.url.split('?')[0];
+          if (pathname !== '/' && !pathname.startsWith('/api/') && req.headers.accept?.includes('text/html') && !path.extname(pathname)) {
+            req.url = '/spa.html';
+          }
+          next();
+        });
+      },
+    }, {
       name: 'prevent-public-pdf-distribution',
       buildStart() {
         const publicDir = path.resolve(__dirname, 'public');
@@ -122,14 +133,8 @@ export default defineConfig(({ mode }) => {
               if (id.includes('pdfjs-dist')) {
                 return 'vendor-pdfjs';
               }
-              if (id.includes('firebase')) {
-                return 'vendor-firebase';
-              }
-              if (id.includes('lucide-react')) {
-                return 'vendor-icons';
-              }
-              if (id.includes('react-dom') || id.includes('react-router-dom') || id.includes('/react/')) {
-                return 'vendor-react';
+              if (/\/(react|react-dom|react-router|react-router-dom|scheduler|lucide-react)\//.test(id)) {
+                return 'vendor-ui';
               }
             }
           },

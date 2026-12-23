@@ -6,16 +6,17 @@ import { useAuth } from '../context/AuthContext';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, logout, requestAuth } = useAuth();
   const location = useLocation();
   const [open, setOpen] = useState(false);
   useBodyScrollLock(open, () => setOpen(false));
   useEffect(() => { setOpen(false); }, [location.pathname, location.hash]);
   useEffect(() => {
+    if (!open) return;
     const resize = () => { if (window.innerWidth >= 900) setOpen(false); };
     window.addEventListener('resize', resize);
     return () => window.removeEventListener('resize', resize);
-  }, []);
+  }, [open]);
   const { access } = usePurchaseAccess();
   const hasPass = Boolean(access);
   const links = [['/', 'Home'], ['/about', 'About Mentico'], ['/purchase', 'Field Guide'], ...(hasPass ? [['/library', 'My downloads']] : []), ['/contact', 'Contact']];
@@ -27,13 +28,13 @@ export default function Navbar() {
   };
   return <header className={`site-header ${open ? 'is-open' : ''}`}>
     <div className="site-nav">
-      <Link className="site-wordmark" to="/" aria-label="Mentico home"><span>mentico<span className="wordmark-dot">.</span></span><small>Social Freedom</small></Link>
+      <Link className="site-wordmark" to="/" aria-label="Mentico. Social Freedom home"><span>mentico<span className="wordmark-dot">.</span></span><small>Social Freedom</small></Link>
       <div className="site-ticker" role="note" aria-label="YOU DON'T HAVE A PEOPLE PROBLEM. YOU HAVE AN APPROACH PROBLEM.">
         <div aria-hidden="true">{[0, 1].map(copy => <span key={copy}>YOU DON'T HAVE A PEOPLE PROBLEM. YOU HAVE AN APPROACH PROBLEM. <b>✦</b></span>)}</div>
       </div>
       <nav className="site-desktop-nav" aria-label="Main navigation">{links.map(([path, label]) => <NavLink key={path} to={path} end={path === '/'}>{label}</NavLink>)}</nav>
       <Link className="btn btn-primary site-nav-cta" to={hasPass ? '/library' : '/purchase'}>{hasPass ? 'My downloads' : 'Get Field Guide'}<ArrowRight size={16}/></Link>
-      <button type="button" className="site-menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-mobile-nav" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}>{open ? <X size={25}/> : <Menu size={25}/>}</button>
+      <button type="button" className="site-menu-toggle" onClick={() => { if (!open) requestAuth(); setOpen(!open); }} aria-expanded={open} aria-controls="site-mobile-nav" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}>{open ? <X size={25}/> : <Menu size={25}/>}</button>
     </div>
     {open && <nav id="site-mobile-nav" className="site-mobile-nav" aria-label="Mobile navigation">
       <span className="site-menu-label">Explore Mentico</span>

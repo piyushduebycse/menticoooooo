@@ -1,3 +1,5 @@
+import ResponsiveImage from '../components/ResponsiveImage';
+import { heroName, heroSizes } from '../imageSets';
 import ChatTestimonials from '../components/ChatTestimonials';
 import PurchasePlans from '../components/PurchasePlans';
 import usePurchaseAccess from '../hooks/usePurchaseAccess';
@@ -25,20 +27,7 @@ export default function Home() {
 
   const currentPrice = PRODUCT_PRICE_INR;
 
-  const [bottomPlanId, setBottomPlanId] = useState('pdf_mentor');
-  const bottomPlan = PRODUCT_PLANS[bottomPlanId] || PRODUCT_PLANS.pdf_mentor;
-  const [showStickyBar, setShowStickyBar] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
-
-  // Scroll listener for sticky header & floating bottom buy bar
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowStickyBar(window.scrollY > 260);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const handlePurchaseClick = () => {
     const purchaseOptions = document.getElementById('purchase-options');
@@ -104,10 +93,7 @@ export default function Home() {
             </p>
 
             <div className="hero-sketch-stage">
-              <img
-                src="/images/hero-conversation-sketch.jpg"
-                width="1344"
-                height="756"
+              <ResponsiveImage name={heroName} sizes={heroSizes}
                 alt="Hand-drawn sketch of a young man hesitating to start a conversation while a smiling woman looks back along a park path"
                 className="hero-sketch-img"
               />
@@ -147,13 +133,12 @@ export default function Home() {
         {/* 5. Problem: Does This Sound Familiar? */}
         <section id="problem" className="mentico-container" style={{ marginBottom: '36px' }}>
           <div className="mentico-card-familiar mentico-card-familiar-full">
-            <img
-              src="/images/familiar_thinking_man.jpg"
+            <ResponsiveImage name="familiar_thinking_man" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 60vw, 580px"
               alt="Thoughtful man reflecting in warm lighting"
               className="mentico-card-familiar-bg"
             />
             <div className="mentico-card-familiar-content">
-              <h3 className="mentico-card-familiar-title">Does This<br />Sound Familiar?</h3>
+              <h3 aria-level="2" className="mentico-card-familiar-title">Does This<br />Sound Familiar?</h3>
               <ul className="mentico-familiar-list mentico-familiar-list-2col">
                 <li className="mentico-familiar-item">
                   <Check className="mentico-check-icon" size={20} strokeWidth={3.2} aria-hidden="true" />
@@ -217,11 +202,9 @@ export default function Home() {
             <div className="mentico-who-cards">
               {/* Card 1: Students and young adults */}
               <div className="mentico-who-card">
-                <img
-                  src="/images/who_students_custom.jpg?v=20261118"
+                <ResponsiveImage name="who_students_custom" sizes="(max-width: 359px) 86px, (max-width: 767px) 110px, 150px"
                   alt="Students and young adults"
                   className="mentico-who-card-img"
-                  loading="lazy"
                 />
                 <div className="mentico-who-card-body">
                   <h3 className="mentico-who-card-title">Students and young adults</h3>
@@ -233,11 +216,9 @@ export default function Home() {
 
               {/* Card 2: Working professionals */}
               <div className="mentico-who-card">
-                <img
-                  src="/images/who_professionals_custom.jpg?v=20261118"
+                <ResponsiveImage name="who_professionals_custom" sizes="(max-width: 359px) 86px, (max-width: 767px) 110px, 150px"
                   alt="Working professionals"
                   className="mentico-who-card-img"
-                  loading="lazy"
                 />
                 <div className="mentico-who-card-body">
                   <h3 className="mentico-who-card-title">Working professionals</h3>
@@ -249,11 +230,9 @@ export default function Home() {
 
               {/* Card 3: Overthinkers and introverts */}
               <div className="mentico-who-card">
-                <img
-                  src="/images/who_introverts_custom.jpg?v=20261118"
+                <ResponsiveImage name="who_introverts_custom" sizes="(max-width: 359px) 86px, (max-width: 767px) 110px, 150px"
                   alt="Overthinkers and introverts"
                   className="mentico-who-card-img"
-                  loading="lazy"
                 />
                 <div className="mentico-who-card-body">
                   <h3 className="mentico-who-card-title">Overthinkers and introverts</h3>
@@ -265,11 +244,9 @@ export default function Home() {
 
               {/* Card 4: People starting afresh */}
               <div className="mentico-who-card">
-                <img
-                  src="/images/who_afresh_custom.jpg?v=20261118"
+                <ResponsiveImage name="who_afresh_custom" sizes="(max-width: 359px) 86px, (max-width: 767px) 110px, 150px"
                   alt="People starting afresh"
                   className="mentico-who-card-img"
-                  loading="lazy"
                 />
                 <div className="mentico-who-card-body">
                   <h3 className="mentico-who-card-title">People starting afresh</h3>
@@ -344,7 +321,7 @@ export default function Home() {
 
 </section>
         <section className="mentico-container benefits-section" aria-label="What Social Freedom helps you practise">
-          <div className="benefits-illustration"><img src="/images/social-freedom-benefits.jpg" width="1280" height="829" alt="Calm overthinking and social anxiety, build confidence, learn practical conversation skills, handle rejection, create meaningful connections and become more socially expressive" loading="lazy"/></div>
+          <div className="benefits-illustration"><ResponsiveImage name="social-freedom-benefits" sizes="(max-width: 980px) 100vw, 980px" alt="Calm overthinking and social anxiety, build confidence, learn practical conversation skills, handle rejection, create meaningful connections and become more socially expressive"/></div>
         </section>
 
         <div className="mentico-container" id="purchase-options"><PurchasePlans/></div>
@@ -412,12 +389,8 @@ export default function Home() {
               onClick={handlePurchaseClick}
               aria-label="Start my Social Freedom journey — choose a plan"
             >
-              <img
-                src="/images/start-social-freedom.jpg"
-                width="1280"
-                height="1129"
+              <ResponsiveImage name="start-social-freedom" sizes="(max-width: 767px) 94vw, (max-width: 1160px) 47vw, 540px"
                 alt="Your next chapter starts here. Stop watching opportunities pass because you hesitated. Start talking to people. Instant access, 90-page field guide, 30-day challenge and lifetime access."
-                loading="lazy"
               />
             </button>
           </figure>
@@ -458,62 +431,85 @@ export default function Home() {
         </section>
       </div>
 
-      {showStickyBar && (
-        <aside className="mentico-sticky-bar bottom-plan-bar is-visible" aria-label="Field guide purchase">
-          <div className="mentico-sticky-bar-inner">
-            <div className="bottom-plan-choice">
-              <div className="bottom-plan-toggle" role="radiogroup" aria-label="Bottom bar purchase option">
-                {Object.values(PRODUCT_PLANS).map((plan) => (
-                  <label key={plan.id} className={bottomPlanId === plan.id ? 'is-selected' : ''}>
-                    <input
-                      type="radio"
-                      name="bottom-purchase-plan"
-                      value={plan.id}
-                      checked={bottomPlanId === plan.id}
-                      onChange={() => setBottomPlanId(plan.id)}
-                      aria-label={`₹${plan.priceInr} — ${plan.hasTelegramAccess ? 'Social Freedom Course + Resource Kit' : 'Social Freedom Course'}`}
-                    />
-                    <span className="bottom-option-name">
-                      {plan.hasTelegramAccess ? (
-                        <>Social Freedom<br />Course + Resource Kit</>
-                      ) : (
-                        <>Social Freedom<br />Course</>
-                      )}
-                    </span>
-                    <span className="bottom-option-price-wrap">
-                      <strong className="bottom-option-price">₹{plan.priceInr}</strong>
-                      <svg
-                        className="bottom-option-underline"
-                        viewBox="0 0 110 10"
-                        fill="none"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M3 7.5C34 2.5 76 2.5 107 7.5"
-                          stroke="#DEB892"
-                          strokeWidth="4.2"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => navigate(`/purchase?plan=${bottomPlan.id}#checkout-card`)}
-              className="mentico-sticky-btn"
-              title={`Continue with ${bottomPlan.name} (₹${bottomPlan.priceInr})`}
-              aria-label={`Continue with ${bottomPlan.name} for ₹${bottomPlan.priceInr}`}
-            >
-              <ArrowRight size={23} aria-hidden="true" />
-            </button>
-          </div>
-        </aside>
-      )}
-
+      <StickyPurchaseBar />
     </div>
+  );
+}
+
+function StickyPurchaseBar() {
+  const navigate = useNavigate();
+  const [bottomPlanId, setBottomPlanId] = useState('pdf_mentor');
+  const bottomPlan = PRODUCT_PLANS[bottomPlanId] || PRODUCT_PLANS.pdf_mentor;
+  const [showStickyBar, setShowStickyBar] = useState(false);
+
+  // Scroll listener for the floating bottom buy bar
+  useEffect(() => {
+    let visible = false;
+    const handleScroll = () => {
+      const next = window.scrollY > 260;
+      if (visible === next) return;
+      visible = next;
+      setShowStickyBar(next);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  if (!showStickyBar) return null;
+  return (
+    <aside className="mentico-sticky-bar bottom-plan-bar is-visible" aria-label="Field guide purchase">
+      <div className="mentico-sticky-bar-inner">
+        <div className="bottom-plan-choice">
+          <div className="bottom-plan-toggle" role="radiogroup" aria-label="Bottom bar purchase option">
+            {Object.values(PRODUCT_PLANS).map((plan) => (
+              <label key={plan.id} className={bottomPlanId === plan.id ? 'is-selected' : ''}>
+                <input
+                  type="radio"
+                  name="bottom-purchase-plan"
+                  value={plan.id}
+                  checked={bottomPlanId === plan.id}
+                  onChange={() => setBottomPlanId(plan.id)}
+                  aria-label={`₹${plan.priceInr} — ${plan.hasTelegramAccess ? 'Social Freedom Course + Resource Kit' : 'Social Freedom Course'}`}
+                />
+                <span className="bottom-option-name">
+                  {plan.hasTelegramAccess ? (
+                    <>Social Freedom<br />Course + Resource Kit</>
+                  ) : (
+                    <>Social Freedom<br />Course</>
+                  )}
+                </span>
+                <span className="bottom-option-price-wrap">
+                  <strong className="bottom-option-price">₹{plan.priceInr}</strong>
+                  <svg
+                    className="bottom-option-underline"
+                    viewBox="0 0 110 10"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 7.5C34 2.5 76 2.5 107 7.5"
+                      stroke="#DEB892"
+                      strokeWidth="4.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </label>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => navigate(`/purchase?plan=${bottomPlan.id}#checkout-card`)}
+          className="mentico-sticky-btn"
+          title={`Continue with ${bottomPlan.name} (₹${bottomPlan.priceInr})`}
+          aria-label={`Continue with ${bottomPlan.name} for ₹${bottomPlan.priceInr}`}
+        >
+          <ArrowRight size={23} aria-hidden="true" />
+        </button>
+      </div>
+    </aside>
   );
 }

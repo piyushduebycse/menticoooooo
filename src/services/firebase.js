@@ -1,5 +1,5 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAnalytics, isSupported } from 'firebase/analytics';
+import { getFirebaseApp } from './firebaseApp';
+import { isRealFirebaseConfigured } from './firebaseConfig';
 import {
   getAuth,
   signInWithEmailAndPassword,
@@ -14,66 +14,24 @@ import {
   sendPasswordResetEmail,
   sendEmailVerification,
 } from 'firebase/auth';
-import {
-  getFirestore,
-  doc,
-  setDoc,
-  getDoc,
-  collection,
-  addDoc,
-  serverTimestamp,
-} from 'firebase/firestore';
 
-// Environment or custom injected Firebase credentials
-const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || '',
-};
-
-export const isRealFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey &&
-  firebaseConfig.projectId &&
-  firebaseConfig.apiKey !== 'YOUR_API_KEY'
-);
-
-let app = null;
 let auth = null;
-let db = null;
-let analytics = null;
-
 if (isRealFirebaseConfigured) {
   try {
-    app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-    auth = getAuth(app);
-    db = getFirestore(app);
-    if (typeof window !== 'undefined' && firebaseConfig.measurementId && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')) {
-      isSupported().then((supported) => {
-        if (supported && app) {
-          try {
-            analytics = getAnalytics(app);
-          } catch {}
-        }
-      }).catch(() => {});
-    }
+    auth = getAuth(getFirebaseApp());
 
     // Process returning Google Redirect sign-in flow
     if (typeof window !== 'undefined' && auth) {
       getRedirectResult(auth)
         .then(async (credential) => {
-          if (credential?.user && db) {
+          if (credential?.user) {
             try {
-              const userRef = doc(db, 'users', credential.user.uid);
-              const userSnap = await getDoc(userRef);
+              const { readProfile, createProfile } = await import('./firebaseProfiles');
+              const userSnap = await readProfile(credential.user.uid);
               if (!userSnap.exists()) {
-                await setDoc(userRef, {
+                await createProfile(credential.user.uid, {
                   displayName: credential.user.displayName || 'Mentico Student',
                   email: credential.user.email,
-                  createdAt: serverTimestamp(),
                   hasPurchased: false,
                   hasPurchasedPdf: false,
                   role: 'Mentico Student',
@@ -142,13 +100,9 @@ export const firebaseAuthService = {
         if (firebaseUser) {
           let extraData = {};
           try {
-            if (db) {
-              const userDocRef = doc(db, 'users', firebaseUser.uid);
-              const snapshot = await getDoc(userDocRef);
-              if (snapshot.exists()) {
-                extraData = snapshot.data();
-              }
-            }
+            const { readProfile } = await import('./firebaseProfiles');
+            const snapshot = await readProfile(firebaseUser.uid);
+            if (snapshot.exists()) extraData = snapshot.data();
           } catch (e) {
             console.warn('Error fetching firestore user profile:', e);
           }
@@ -258,20 +212,16 @@ export const firebaseAuthService = {
         const licenseKey = localPurchase?.licenseKey || (hasPurchased ? 'MENTICO-IN-7701-VIP' : null);
 
         // Run profile update & Firestore record creation in parallel
-        const tasks = [updateProfile(credential.user, { displayName: name })];
-        if (db) {
-          tasks.push(
-            setDoc(doc(db, 'users', credential.user.uid), {
-              displayName: name,
-              email,
-              createdAt: serverTimestamp(),
-              hasPurchased: false,
-              hasPurchasedPdf: false,
-              role: 'Mentico Student',
-            })
-          );
-        }
-        await Promise.all(tasks);
+        await Promise.all([
+          updateProfile(credential.user, { displayName: name }),
+          import('./firebaseProfiles').then(({ createProfile }) => createProfile(credential.user.uid, {
+            displayName: name,
+            email,
+            hasPurchased: false,
+            hasPurchasedPdf: false,
+            role: 'Mentico Student',
+          })),
+        ]);
 
         return {
           uid: credential.user.uid,
@@ -334,15 +284,14 @@ export const firebaseAuthService = {
         const localPurchase = getStoredPurchase(credential.user.uid, credential.user.email);
 
         // Sync new Google user to Firestore if not already registered
-        if (db && credential?.user) {
+        if (credential?.user) {
           try {
-            const userRef = doc(db, 'users', credential.user.uid);
-            const userSnap = await getDoc(userRef);
+            const { readProfile, createProfile } = await import('./firebaseProfiles');
+            const userSnap = await readProfile(credential.user.uid);
             if (!userSnap.exists()) {
-              await setDoc(userRef, {
+              await createProfile(credential.user.uid, {
                 displayName: credential.user.displayName || 'Mentico Student',
                 email: credential.user.email,
-                createdAt: serverTimestamp(),
                 hasPurchased: false,
                 hasPurchasedPdf: false,
                 role: 'Mentico Student',
@@ -504,16 +453,12 @@ export const firebaseAuthService = {
     if (isRealFirebaseConfigured && auth?.currentUser) {
       await auth.currentUser.reload();
       let extraData = {};
-      if (db) {
-        try {
-          const userDocRef = doc(db, 'users', auth.currentUser.uid);
-          const snapshot = await getDoc(userDocRef);
-          if (snapshot.exists()) {
-            extraData = snapshot.data();
-          }
-        } catch (e) {
-          console.warn('[Firebase] refreshUser Firestore read error:', e);
-        }
+      try {
+        const { readProfile } = await import('./firebaseProfiles');
+        const snapshot = await readProfile(auth.currentUser.uid);
+        if (snapshot.exists()) extraData = snapshot.data();
+      } catch (e) {
+        console.warn('[Firebase] refreshUser Firestore read error:', e);
       }
 
       const localPurchase = getStoredPurchase(auth.currentUser.uid, auth.currentUser.email);
@@ -554,12 +499,10 @@ export const firebaseAuthService = {
       status: 'open',
     };
 
-    if (isRealFirebaseConfigured && db) {
+    if (isRealFirebaseConfigured && auth) {
       try {
-        await addDoc(collection(db, 'support_tickets'), {
-          ...ticketRecord,
-          createdAt: serverTimestamp(),
-        });
+        const { createTicket } = await import('./firebaseProfiles');
+        await createTicket(ticketRecord);
       } catch (err) {
         console.warn('Firestore support ticket write error:', err);
       }
@@ -573,4 +516,4 @@ export const firebaseAuthService = {
   },
 };
 
-export { auth, db, analytics };
+export { auth };

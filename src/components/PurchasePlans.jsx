@@ -1,3 +1,4 @@
+import ResponsiveImage from './ResponsiveImage';
 import { Link } from 'react-router-dom';
 import { Check, X, Gift } from 'lucide-react';
 import { PRODUCT_PLANS } from '../../shared/product.js';
@@ -232,19 +233,11 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
         </div>
 
         <div className="pp-bonus-showcase">
-          <img
-            src="/images/bonus-guide-1.jpg"
-            width="1280"
-            height="480"
+          <ResponsiveImage name="bonus-guide-1" sizes="(max-width: 767px) calc(100vw - 16px), (max-width: 1160px) 94vw, 1080px"
             alt="Bonus #1: The Complete Attraction Conversation Master Guide — 6 parts, 14 chapters step by step, starting, flirting and keeping conversations alive, built on respect, never manipulation."
-            loading="eager"
           />
-          <img
-            src="/images/bonus-guide-2.jpg"
-            width="1280"
-            height="480"
+          <ResponsiveImage name="bonus-guide-2" sizes="(max-width: 767px) calc(100vw - 16px), (max-width: 1160px) 94vw, 1080px"
             alt="Bonus #2: Mentico’s 50 Book Summaries — 50 must-read books on confidence, mind and relationships, big readable text made for your phone, illustrated key lessons you can apply today."
-            loading="eager"
           />
         </div>
 

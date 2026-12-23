@@ -1,6 +1,6 @@
 import { PRODUCT_PRICE_INR, PRODUCT_PLANS } from '../../shared/product.js';
 import React from 'react';
-import { Shield, FileText, CheckCircle2, AlertCircle, Mail, Printer } from 'lucide-react';
+import { Printer } from 'lucide-react';
 
 export default function Terms() {
   const handlePrint = () => {

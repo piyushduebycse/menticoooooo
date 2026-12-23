@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import usePurchaseAccess from '../hooks/usePurchaseAccess';
 import Spinner from './Spinner';
 
 /**
@@ -13,29 +14,25 @@ import Spinner from './Spinner';
 export default function ProtectedRoute({ children, requirePurchase = false, guestOnly = false }) {
   const { user, loading, getIdToken } = useAuth();
   const location = useLocation();
+  const { accessToken, setVerified } = usePurchaseAccess();
   const [attempt, setAttempt] = useState(0);
   const [verification, setVerification] = useState({ loading: requirePurchase, entitled: false, error: '' });
 
   const searchParams = new URLSearchParams(location.search);
   const urlToken = searchParams.get('token') || searchParams.get('pass');
 
+  const passToken = urlToken || location.state?.accessPass?.accessToken || accessToken;
+  const needsSession = !passToken && loading;
+  const sessionUser = passToken ? null : user;
+
   useEffect(() => {
-    if (!requirePurchase) return;
+    if (!requirePurchase || needsSession) return;
     const controller = new AbortController();
 
-    let pass = null;
-    try {
-      pass = JSON.parse(localStorage.getItem('mentico_access_pass') || 'null');
-    } catch {}
-
-    const statePass = location.state?.accessPass;
-
     (async () => {
-      const candidateToken =
-        urlToken ||
-        statePass?.accessToken ||
-        pass?.accessToken ||
-        (user && typeof getIdToken === 'function' ? await getIdToken().catch(() => null) : null);
+      const candidateToken = passToken ||
+        (sessionUser ? await getIdToken().catch(() => null) : null);
+      if (controller.signal.aborted) return;
 
       if (!candidateToken) {
         setVerification({ loading: false, entitled: false, error: '' });
@@ -51,6 +48,7 @@ export default function ProtectedRoute({ children, requirePurchase = false, gues
         });
         const data = await response.json();
 
+        if (controller.signal.aborted) return;
         if (response.status >= 500) {
           throw new Error(data.error || 'Purchase verification is temporarily unavailable.');
         }
@@ -61,6 +59,7 @@ export default function ProtectedRoute({ children, requirePurchase = false, gues
 
         if (!controller.signal.aborted) {
           const isEntitled = response.ok && data.success && data.user?.hasPurchased === true;
+          if (passToken) setVerified({ token: passToken, access: isEntitled ? data.user : null });
           if (isEntitled && urlToken) {
             try {
               localStorage.setItem(
@@ -87,14 +86,14 @@ export default function ProtectedRoute({ children, requirePurchase = false, gues
     })();
 
     return () => controller.abort();
-  }, [requirePurchase, location.state, location.search, urlToken, user, getIdToken, attempt]);
+  }, [requirePurchase, passToken, urlToken, sessionUser, needsSession, getIdToken, setVerified, attempt]);
 
   if ((requirePurchase && verification.loading) || (!requirePurchase && loading)) {
     return (
       <div
         className="container"
         style={{
-          minHeight: '65vh',
+          minHeight: '100vh',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

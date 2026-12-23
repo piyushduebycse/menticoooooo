@@ -1,11 +1,12 @@
+import ResponsiveImage from './ResponsiveImage';
 import { useEffect, useRef } from 'react';
 import { ZoomIn } from 'lucide-react';
 import './ChatTestimonials.css';
 
 const messages = [
-  { src: '/images/reader-chat-1.jpg', width: 1280, height: 1169, alt: 'Redacted reader chat: after five to six days of practice, a reader started a conversation at a café and reports less hesitation at the gym, office and when meeting new people.' },
-  { src: '/images/reader-chat-2.jpg', width: 1169, height: 1280, alt: 'Redacted reader chat: a reader finds the frameworks practical and reports feeling more comfortable starting conversations at work, social events and in daily life.' },
-  { src: '/images/reader-chat-3.jpg', width: 1169, height: 1280, alt: 'Redacted reader chat: a reader shares a short, natural conversation at a coffee counter and says repeated small interactions feel less awkward.' },
+  { name: 'reader-chat-1', alt: 'Redacted reader chat: after five to six days of practice, a reader started a conversation at a café and reports less hesitation at the gym, office and when meeting new people.' },
+  { name: 'reader-chat-2', alt: 'Redacted reader chat: a reader finds the frameworks practical and reports feeling more comfortable starting conversations at work, social events and in daily life.' },
+  { name: 'reader-chat-3', alt: 'Redacted reader chat: a reader shares a short, natural conversation at a coffee counter and says repeated small interactions feel less awkward.' },
 ];
 
 const AUTO_SCROLL_DELAY = 2500;
@@ -40,7 +41,7 @@ export default function ChatTestimonials() {
     const grid = gridRef.current;
     if (!grid) return;
 
-    const timer = window.setInterval(() => {
+    const advance = () => {
       if (
         document.hidden ||
         grid.scrollWidth <= grid.clientWidth ||
@@ -51,13 +52,26 @@ export default function ChatTestimonials() {
         return;
       }
 
-      const bounds = grid.getBoundingClientRect();
-      if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
-        move(grid, 1);
-      }
-    }, AUTO_SCROLL_DELAY);
+      move(grid, 1);
+    };
 
-    return () => window.clearInterval(timer);
+    if (!window.IntersectionObserver) {
+      const fallback = window.setInterval(() => {
+        const bounds = grid.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < window.innerHeight) advance();
+      }, AUTO_SCROLL_DELAY);
+      return () => window.clearInterval(fallback);
+    }
+    let timer;
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearInterval(timer);
+      if (entry.isIntersecting) timer = window.setInterval(advance, AUTO_SCROLL_DELAY);
+    });
+    observer.observe(grid);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
   }, []);
 
   return (
@@ -75,19 +89,17 @@ export default function ChatTestimonials() {
         onPointerUp={() => { lastInteraction.current = performance.now(); }}
       >
         {messages.map((message, index) => (
-          <figure key={message.src} className="chat-testimonial-card">
+          <figure key={message.name} className="chat-testimonial-card">
             <a
-              href={message.src}
+              href={'/images/' + message.name + '.jpg'}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Open reader chat ${index + 1} full size`}
+              aria-label={`View full chat ${index + 1} in a new tab`}
             >
-              <img
-                src={message.src}
-                width={message.width}
-                height={message.height}
+              <ResponsiveImage
+                name={message.name}
+                sizes="(max-width: 767px) calc(100vw - 62px), (max-width: 1160px) 31vw, 360px"
                 alt={message.alt}
-                loading="lazy"
               />
               <span className="chat-enlarge">
                 <ZoomIn size={15} aria-hidden="true" />

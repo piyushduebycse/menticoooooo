@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle, Copy, ExternalLink, Gift } from 'lucide-react';
+import usePurchaseAccess from '../hooks/usePurchaseAccess';
 import './PurchasePlans.css';
 export default function TelegramAccess({ accessToken }) {
+  const purchase = usePurchaseAccess();
+  const verified = purchase.accessToken === accessToken ? purchase.access : null;
   const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState({ loading: true, error: '', url: '', bonusUrl: '' });
+  const [fallback, setState] = useState({ loading: true, error: '', url: '', bonusUrl: '' });
   const [copyMessage, setCopyMessage] = useState('');
   const [bonusCopyMessage, setBonusCopyMessage] = useState('');
   useEffect(() => {
-    if (!accessToken) return;
+    if (!accessToken || verified) return;
     const controller = new AbortController();
     (async () => {
       try {
@@ -21,7 +24,11 @@ export default function TelegramAccess({ accessToken }) {
       } catch (err) { if (!controller.signal.aborted) setState({ loading: false, error: err.message, url: '', bonusUrl: '' }); }
     })();
     return () => controller.abort();
-  }, [accessToken, attempt]);
+  }, [accessToken, attempt, verified]);
+  const state = verified ? {
+    url: verified.hasTelegramAccess && verified.telegramInviteUrl,
+    bonusUrl: verified.hasTelegramAccess && verified.bonusGuidesUrl,
+  } : fallback;
   if (!accessToken || state.loading) return null;
   if (state.error) return <section className="telegram-access"><h2>Community access</h2><p role="alert">{state.error}</p><button className="btn btn-secondary" onClick={() => { setState({ loading: true, error: '', url: '', bonusUrl: '' }); setAttempt(n => n + 1); }}>Retry community access</button></section>;
   if (!state.url && !state.bonusUrl) return null;

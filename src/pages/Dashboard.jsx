@@ -1,3 +1,4 @@
+import ResponsiveImage from '../components/ResponsiveImage';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Download, BookOpen, CheckCircle2, Mail, FileText, ArrowRight } from 'lucide-react';
@@ -40,7 +41,7 @@ export default function Dashboard() {
   return <section className="downloads-page container-narrow">
     <div className="downloads-welcome"><span className="badge-red"><CheckCircle2 size={14}/>PURCHASE CONFIRMED</span><h1>Your field guide.<br/>Yours to keep.</h1><p>Download it once. Read it anywhere. Your next small conversation starts here.</p></div>
     <div className="download-book-card">
-      <img src="/images/book_isolated.jpg" alt="Social Freedom by Mentico field guide"/>
+      <ResponsiveImage name="book_isolated" sizes="(max-width: 640px) 110px, 180px" loading="eager" alt="Social Freedom by Mentico field guide"/>
       <div><span className="downloads-eyebrow">SOCIAL FREEDOM · BY MENTICO</span><h2>Make room for real conversations.</h2><p>A comprehensive field guide, practical frameworks and your 30-day challenge. Save your Course for offline reading or print a copy for personal use.</p>
         <div className="download-book-badges"><span><FileText size={15}/>Downloadable Course</span><span><BookOpen size={15}/>Lifetime access</span></div>
         <button className="btn btn-primary download-primary" onClick={download} disabled={status === 'downloading'}><Download size={22}/>{status === 'downloading' ? 'Preparing your Course…' : status === 'done' ? 'Download Course again' : 'Download my Course'}<ArrowRight size={18}/></button>

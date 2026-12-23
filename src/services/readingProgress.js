@@ -4,7 +4,7 @@
  * Supports instant localStorage retrieval with debounced Firestore cloud synchronization.
  */
 
-import { isRealFirebaseConfigured } from './firebase';
+import { isRealFirebaseConfigured } from './firebaseConfig';
 
 export const BOOK_CHAPTERS = [
   { id: 1, page: 1, endPage: 7, title: 'Introduction: The Social Freedom Mindset' },

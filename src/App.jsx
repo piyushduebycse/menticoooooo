@@ -1,17 +1,17 @@
 import React, { useEffect, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { ThemeProvider } from './context/ThemeContext';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { PurchaseProvider } from './hooks/usePurchaseAccess';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import AuthModal from './components/AuthModal';
+import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
 import ErrorBoundary from './components/ErrorBoundary';
 
-// 7 Core Pages Lazy-Loaded for Instant Initial Page Load
-const Home = lazy(() => import('./pages/Home'));
+const AuthModal = lazy(() => import('./components/AuthModal'));
 const About = lazy(() => import('./pages/About'));
 const Product = lazy(() => import('./pages/Product'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -24,7 +24,7 @@ function PageLoadingFallback() {
   return (
     <div
       style={{
-        minHeight: '60vh',
+        minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -70,6 +70,11 @@ function ScrollToTop() {
   }, [pathname, hash]);
 
   return null;
+}
+
+function AuthDialog() {
+  const { isAuthModalOpen } = useAuth();
+  return isAuthModalOpen ? <Suspense fallback={null}><AuthModal /></Suspense> : null;
 }
 
 function AppLayout() {
@@ -120,22 +125,24 @@ function AppLayout() {
         </ErrorBoundary>
       </main>
       <Footer />
-      <AuthModal />
+      <AuthDialog />
     </div>
   );
 }
 
-export default function App() {
+export default function App({ Router = BrowserRouter }) {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <Router>
+      <Router>
+        <AuthProvider>
           <ScrollToTop />
-          <AppLayout />
+          <PurchaseProvider>
+            <AppLayout />
+          </PurchaseProvider>
           <Analytics />
           <SpeedInsights />
-        </Router>
-      </AuthProvider>
+        </AuthProvider>
+      </Router>
     </ThemeProvider>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { X, Lock, Mail, User, ShieldCheck, ArrowRight, Zap, Sparkles } from 'lucide-react';
+import { X, Lock, Mail, User, ArrowRight, Zap, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Spinner from './Spinner';
 

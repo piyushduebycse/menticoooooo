@@ -7,8 +7,8 @@
   --brand-border: #eadbce;
   --bg-main: #faf6f0;
   --nav-height: 76px;
-  --font-display: 'Outfit', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Outfit', 'Outfit Fallback', sans-serif;
+  --font-body: 'DM Sans', 'DM Sans Fallback', sans-serif;
 }
 body { background: var(--brand-cream); color: var(--brand-ink); }
 h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -.025em; line-height: 1.2; }
@@ -73,7 +73,7 @@ button,a,input,textarea,select { -webkit-tap-highlight-color: transparent; }
   .site-menu-toggle { display: inline-flex; }
   .site-ticker { display: block; flex: 1; min-width: 0; overflow: hidden; mask-image: linear-gradient(to right,transparent,black 8%,black 92%,transparent); }
   .site-ticker > div { display: flex; width: max-content; animation: site-message-scroll 11s linear infinite; }
-  .site-ticker span { flex-shrink: 0; white-space: nowrap; font: 600 11px/1.5 'DM Sans', sans-serif; letter-spacing: .05em; padding-right: 24px; color: #673b24; }
+  .site-ticker span { flex-shrink: 0; white-space: nowrap; font: 600 11px/1.5 'DM Sans', 'DM Sans Fallback', sans-serif; letter-spacing: .05em; padding-right: 24px; color: #673b24; }
   .site-ticker b { padding-left: 20px; color: var(--brand-terra); }
 }
 @media (max-width: 767px) {

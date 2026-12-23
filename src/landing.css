@@ -13,13 +13,13 @@
 .mentico-home {
   /* Homepage-specific tokens stay scoped so lazy route loading cannot restyle other pages. */
   /* Typography tokens */
-  --font-primary-heading: 'Outfit', sans-serif;
-  --font-secondary-heading: 'Outfit', sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-subheading: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-cta: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-decorative: 'Outfit', sans-serif;
-  --font-label: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-primary-heading: 'Outfit', 'Outfit Fallback', sans-serif;
+  --font-secondary-heading: 'Outfit', 'Outfit Fallback', sans-serif;
+  --font-body: 'DM Sans', 'DM Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-subheading: 'DM Sans', 'DM Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-cta: 'DM Sans', 'DM Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-decorative: 'Outfit', 'Outfit Fallback', sans-serif;
+  --font-label: 'DM Sans', 'DM Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Color tokens */
   --color-primary-heading: #24170F;
@@ -94,84 +94,6 @@
   padding-right: 24px;
 }
 
-/* Navigation Header */
-.mentico-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background-color: rgba(250, 246, 240, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-subtle);
-  transition: all 0.25s ease;
-  height: var(--header-height);
-  display: flex;
-  align-items: center;
-}
-
-.mentico-header.is-scrolled {
-  background-color: rgba(250, 246, 240, 0.98);
-  box-shadow: 0 4px 20px rgba(36, 23, 15, 0.05);
-}
-
-/* Elevated and opaque header when mobile drawer is open */
-.mentico-header.is-menu-open,
-body[data-menu-open="true"] .mentico-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  z-index: 9995;
-  background-color: #FAF6F0 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border-bottom: 1px solid var(--border-light, #EADBCE);
-}
-
-.mentico-nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.mentico-brand {
-  font-family: var(--font-primary-heading);
-  font-weight: 700;
-  font-size: 26px;
-  letter-spacing: -0.5px;
-  color: var(--color-primary-heading);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.mentico-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.mentico-nav-link {
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
-  color: #554438;
-  text-decoration: none;
-  transition: color 0.2s ease;
-  cursor: pointer;
-}
-
-.mentico-nav-link:hover,
-.mentico-nav-link.active {
-  color: var(--color-terracotta);
-}
-
 .mentico-btn-cta {
   display: inline-flex;
   align-items: center;
@@ -202,224 +124,6 @@ body[data-menu-open="true"] .mentico-header {
   transform: translateY(0);
 }
 
-.mentico-mobile-toggle {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--color-primary-heading);
-  padding: 8px;
-}
-
-/* Mobile Navigation Drawer Overlay */
-.mentico-mobile-menu {
-  display: none;
-  position: fixed;
-  inset: 0;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  background-color: #FAF6F0;
-  padding: calc(var(--header-height, 68px) + 24px) 24px 36px;
-  z-index: 9990;
-  flex-direction: column;
-  gap: 16px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  box-sizing: border-box;
-  touch-action: pan-y;
-}
-
-.mentico-mobile-menu.is-open {
-  display: flex;
-}
-
-@media (min-width: 768px) {
-  .mentico-mobile-menu {
-    display: none !important;
-  }
-}
-
-.mentico-mobile-nav-link {
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-primary-heading);
-  text-decoration: none;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-/* Hero Section */
-.mentico-hero {
-  position: relative;
-  padding-top: 56px;
-  padding-bottom: 48px;
-  overflow: hidden;
-  background: radial-gradient(
-    ellipse at 75% 35%,
-    rgba(246, 214, 175, 0.45) 0%,
-    rgba(250, 246, 240, 0) 65%
-  );
-}
-
-.mentico-hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: 40px;
-}
-
-.mentico-label-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid #D9C9B8;
-  background-color: rgba(232, 218, 203, 0.45);
-  color: #6D4327;
-  font-family: var(--font-label);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-
-.mentico-hero-title {
-  margin: 0 0 16px 0;
-  font-family: var(--font-primary-heading);
-  font-weight: 700;
-  letter-spacing: -1.5px;
-  line-height: 1.05;
-}
-
-.mentico-hero-title-main {
-  display: block;
-  font-size: 58px;
-  color: var(--color-primary-heading);
-}
-
-.mentico-hero-title-accent {
-  display: block;
-  font-size: 58px;
-  color: var(--color-terracotta);
-}
-
-.mentico-hero-subhead {
-  font-family: var(--font-subheading);
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 1.35;
-  color: var(--color-subheading);
-  margin: 0 0 16px 0;
-}
-
-.mentico-hero-desc {
-  font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--color-body);
-  max-width: 520px;
-  margin: 0 0 28px 0;
-}
-
-.mentico-hero-media-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mentico-hero-image {
-  width: 100%;
-  max-width: 500px;
-  height: auto;
-  border-radius: 20px;
-  object-fit: cover;
-  box-shadow: 0 16px 40px -10px rgba(78, 35, 19, 0.18);
-  /* Smooth mask/blend for warm sunset integration */
-  border: 1px solid var(--border-light);
-  display: block;
-}
-
-.mentico-hero-script-overlay {
-  position: absolute;
-  top: 14%;
-  left: 8%;
-  z-index: 5;
-  font-family: var(--font-decorative);
-  font-style: normal;
-  font-weight: 600;
-  font-size: 26px;
-  line-height: 1.25;
-  color: #381A0E;
-  transform: rotate(-6deg);
-  pointer-events: none;
-  text-shadow: 0 1px 8px rgba(255, 245, 230, 0.85), 0 0 2px rgba(255, 255, 255, 0.9);
-  user-select: none;
-}
-
-/* Feature Highlights Bar */
-.mentico-features-bar {
-  margin-top: 24px;
-  margin-bottom: 56px;
-}
-
-.mentico-features-bar-inner {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-card);
-  padding: 18px 32px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  box-shadow: var(--shadow-soft);
-}
-
-.mentico-feature-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  position: relative;
-}
-
-.mentico-feature-item:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  right: -10px;
-  top: 15%;
-  height: 70%;
-  width: 1px;
-  background-color: var(--border-light);
-}
-
-.mentico-feature-icon {
-  width: 28px;
-  height: 28px;
-  color: var(--color-secondary-heading);
-  flex-shrink: 0;
-}
-
-.mentico-feature-text {
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.35;
-  color: #554438;
-}
-
-.mentico-feature-text strong {
-  display: block;
-  font-weight: 700;
-  color: var(--color-primary-heading);
-}
-
 /* Section Headings */
 .mentico-section-heading {
   font-family: var(--font-secondary-heading);
@@ -436,56 +140,6 @@ body[data-menu-open="true"] .mentico-header {
   color: var(--color-body);
   margin-top: 0;
   margin-bottom: 28px;
-}
-
-/* "What You'll Learn" Grid */
-.mentico-learn-section {
-  padding-top: 16px;
-  padding-bottom: 48px;
-  text-align: center;
-}
-
-.mentico-learn-grid {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.mentico-learn-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-card);
-  padding: 22px 12px 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 12px;
-  min-height: 120px;
-  box-shadow: var(--shadow-soft);
-  transition: all 0.25s ease;
-}
-
-.mentico-learn-card:hover {
-  transform: translateY(-4px);
-  border-color: #D6BEA8;
-  box-shadow: var(--shadow-hover);
-}
-
-.mentico-learn-icon {
-  color: var(--color-terracotta);
-  width: 28px;
-  height: 28px;
-}
-
-.mentico-learn-label {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 13.5px;
-  line-height: 1.3;
-  color: var(--color-primary-heading);
 }
 
 /* 2-Column Section Pair Rows */
@@ -537,7 +191,7 @@ body[data-menu-open="true"] .mentico-header {
   opacity: 0.85;
   pointer-events: none;
   mask-image: linear-gradient(to right, transparent, black 40%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 45%, black 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 45%, black 100%);
 }
 
 .mentico-card-familiar-content {
@@ -726,76 +380,6 @@ body[data-menu-open="true"] .mentico-header {
   margin: 0;
 }
 
-/* Card: "The 30-Day Social Freedom Challenge" */
-.mentico-card-challenge {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-card);
-  padding: 34px 30px;
-  box-shadow: var(--shadow-soft);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.mentico-card-challenge.mentico-card-challenge-full {
-  padding: 36px 36px;
-}
-
-.mentico-challenge-timeline {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 24px;
-  align-items: start;
-  position: relative;
-}
-
-.mentico-timeline-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  position: relative;
-}
-
-.mentico-timeline-arrow {
-  position: absolute;
-  right: -12px;
-  top: 10px;
-  color: #A48E7C;
-  font-size: 14px;
-}
-
-.mentico-timeline-pill {
-  background-color: var(--pill-bg);
-  color: var(--pill-text);
-  font-family: var(--font-label);
-  font-weight: 700;
-  font-size: 11.5px;
-  letter-spacing: 0.5px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 12px;
-  white-space: nowrap;
-}
-
-.mentico-timeline-title {
-  font-family: var(--font-subheading);
-  font-weight: 600;
-  font-size: 16px;
-  color: var(--color-primary-heading);
-  margin: 0 0 6px 0;
-}
-
-.mentico-timeline-desc {
-  font-family: var(--font-body);
-  font-size: 13.5px;
-  line-height: 1.4;
-  color: var(--color-body);
-  margin: 0;
-}
-
 /* Card: "This is NOT a Pickup-Line Book" */
 .mentico-card-not-pickup {
   background-color: var(--bg-card);
@@ -952,236 +536,6 @@ body[data-menu-open="true"] .mentico-header {
   color: #4A3A30;
 }
 
-/* Card: "Real People. Real Progress." */
-.mentico-card-reviews {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-card);
-  padding: 34px 26px;
-  box-shadow: var(--shadow-soft);
-}
-
-.mentico-reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 22px;
-}
-
-.mentico-review-box {
-  background-color: #FFFFFF;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 16px 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
-}
-
-.mentico-review-avatar-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-
-.mentico-review-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #E8DACB;
-  box-shadow: 0 2px 8px rgba(40, 25, 15, 0.08);
-}
-
-.mentico-review-quote {
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 1.5;
-  color: #554438;
-  margin-bottom: 12px;
-  text-align: center;
-}
-
-.mentico-review-author {
-  font-family: var(--font-label);
-  font-weight: 700;
-  font-size: 12.5px;
-  color: var(--color-primary-heading);
-  text-align: center;
-}
-
-/* Card: "A Sneak Peek Inside" */
-.mentico-card-sneak {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-card);
-  padding: 34px 26px;
-  box-shadow: var(--shadow-soft);
-}
-
-.mentico-sneak-carousel {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.mentico-carousel-btn {
-  background-color: #FFFFFF;
-  border: 1px solid var(--border-light);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: var(--color-primary-heading);
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-
-.mentico-carousel-btn:hover {
-  background-color: #FAF4ED;
-  border-color: #CBB4A0;
-  transform: scale(1.06);
-}
-
-.mentico-sneak-items {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-}
-
-.mentico-sneak-card {
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border-light);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  background-color: #FFFFFF;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 4px 12px rgba(40, 25, 15, 0.05);
-  height: 170px;
-  text-align: left;
-}
-
-.mentico-sneak-dots {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .mentico-sneak-carousel .mentico-carousel-btn {
-    display: none;
-  }
-}
-
-.mentico-sneak-card-header {
-  padding: 8px 10px 4px;
-  background-color: #FFFFFF;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.mentico-sneak-card-badge {
-  font-family: var(--font-label);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: var(--color-terracotta);
-  line-height: 1.2;
-}
-
-.mentico-sneak-card-title {
-  font-family: var(--font-primary-heading);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--color-primary-heading);
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.mentico-sneak-card-art-wrap {
-  position: relative;
-  width: 100%;
-  height: 98px;
-  overflow: hidden;
-  border-top: 1px solid rgba(0, 0, 0, 0.04);
-}
-
-.mentico-sneak-card-art {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  transition: transform 0.35s ease;
-}
-
-.mentico-sneak-card:hover .mentico-sneak-card-art {
-  transform: scale(1.06);
-}
-
-.mentico-sneak-card-zoom {
-  position: absolute;
-  bottom: 6px;
-  right: 6px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(4px);
-  border-radius: 4px;
-  padding: 2px 5px;
-  font-size: 9px;
-  font-weight: 600;
-  color: var(--color-primary-heading);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.mentico-sneak-card:hover .mentico-sneak-card-zoom {
-  opacity: 1;
-}
-
-/* Card: "This Book is for You If..." */
-.mentico-card-for-you {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-card);
-  padding: 34px 30px;
-  box-shadow: var(--shadow-soft);
-}
-
-.mentico-for-you-list {
-  list-style: none;
-  padding: 0;
-  margin: 22px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.mentico-for-you-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.45;
-  color: #4A3A30;
-}
-
 /* FAQ Section */
 .mentico-faq-section {
   margin-bottom: 48px;
@@ -1244,228 +598,6 @@ body[data-menu-open="true"] .mentico-header {
   color: var(--color-body);
 }
 
-/* Bottom CTA Banner (uses footer.png background) */
-.mentico-bottom-banner {
-  position: relative;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  margin-bottom: 40px;
-  min-height: 280px;
-  background-image: url('/images/footer.png');
-  background-size: cover;
-  background-position: center;
-  box-shadow: 0 12px 36px rgba(36, 23, 15, 0.25);
-  display: flex;
-  align-items: center;
-  padding: 48px 40px;
-}
-
-.mentico-bottom-banner-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(25, 18, 14, 0.88) 0%,
-    rgba(35, 23, 17, 0.6) 45%,
-    rgba(35, 23, 17, 0.2) 100%
-  );
-  z-index: 1;
-}
-
-.mentico-bottom-banner-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr 0.4fr;
-  align-items: center;
-  gap: 20px;
-}
-
-.mentico-banner-script-wrap {
-  font-family: var(--font-decorative);
-  font-style: normal;
-  font-size: 28px;
-  line-height: 1.25;
-  color: rgba(255, 255, 255, 0.85);
-  transform: rotate(-3deg);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-}
-
-.mentico-banner-cta-box {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.mentico-banner-heading {
-  font-family: var(--font-secondary-heading);
-  font-weight: 600;
-  font-size: 32px;
-  color: #FFFFFF;
-  margin: 0 0 18px 0;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-}
-
-.mentico-btn-banner-cta {
-  background-color: #FFFFFF;
-  color: #24170F;
-  font-family: var(--font-cta);
-  font-weight: 600;
-  font-size: 16px;
-  padding: 14px 32px;
-  border-radius: var(--radius-button);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-  transition: all 0.25s ease;
-  border: none;
-  cursor: pointer;
-}
-
-.mentico-btn-banner-cta:hover {
-  background-color: #F8F4ED;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-}
-
-.mentico-banner-subtext {
-  font-family: var(--font-body);
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.85);
-  margin-top: 14px;
-}
-
-/* Site Footer */
-.mentico-site-footer {
-  border-top: 1px solid var(--border-light);
-  background-color: #F6EFE6;
-  padding: 48px 0 32px;
-  color: #6C5A4E;
-}
-
-.mentico-footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 36px;
-  margin-bottom: 40px;
-}
-
-.mentico-footer-col h4 {
-  font-family: var(--font-label);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--color-primary-heading);
-  margin-top: 0;
-  margin-bottom: 16px;
-}
-
-.mentico-footer-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.mentico-footer-link {
-  font-family: var(--font-body);
-  font-size: 14px;
-  color: #6C5A4E;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.mentico-footer-link:hover {
-  color: var(--color-terracotta);
-}
-
-.mentico-footer-bottom {
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-  padding-top: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13.5px;
-  color: #8C786A;
-}
-
-/* Lightbox Modal for Sneak Peek */
-.mentico-lightbox-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(18, 12, 8, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  animation: fadeIn 0.2s ease-out;
-}
-
-.mentico-lightbox-card {
-  position: relative;
-  background-color: #FAF6F0;
-  border-radius: 16px;
-  max-width: 520px;
-  width: 100%;
-  max-height: 90vh;
-  overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-}
-
-.mentico-lightbox-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 10;
-  transition: background 0.2s;
-}
-
-.mentico-lightbox-close:hover {
-  background: rgba(0, 0, 0, 0.85);
-}
-
-.mentico-lightbox-img {
-  width: 100%;
-  height: auto;
-  max-height: 75vh;
-  object-fit: contain;
-  display: block;
-}
-
-.mentico-lightbox-caption {
-  padding: 16px 24px;
-  background-color: #FAF5EE;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid var(--border-light);
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 /* ==========================================================================
    MENTICO // Sticky Floating Buy Bar with Dynamic Pricing
    ========================================================================== */
@@ -1496,7 +628,7 @@ body[data-menu-open="true"] .mentico-header {
 
 /* Explicitly hide sticky bar whenever mobile menu drawer is open or body is locked */
 body[data-menu-open="true"] .mentico-sticky-bar,
-.mentico-mobile-menu.is-open ~ .mentico-sticky-bar {
+.mentico-mobile-menu.is-open~.mentico-sticky-bar {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
@@ -1724,7 +856,8 @@ body[data-menu-open="true"] .mentico-sticky-bar,
 
   .mentico-header .mentico-btn-cta,
   .mentico-header .mentico-btn-logout-header {
-    display: none; /* In header, save space on mobile; menu has CTA & Logout */
+    display: none;
+    /* In header, save space on mobile; menu has CTA & Logout */
   }
 
   /* Hero Section */
@@ -2079,6 +1212,7 @@ body[data-menu-open="true"] .mentico-sticky-bar,
       opacity: 0.35;
       transform: scale(0.96);
     }
+
     to {
       opacity: 1;
       transform: scale(1);
@@ -2173,102 +1307,419 @@ body[data-menu-open="true"] .mentico-sticky-bar,
   text-wrap: balance;
   letter-spacing: -0.035em;
 }
-.mentico-home p { text-wrap: pretty; }
-.mentico-home { --color-body: #655448; }
+
+.mentico-home p {
+  text-wrap: pretty;
+}
+
+.mentico-home {
+  --color-body: #655448;
+}
+
 .mentico-home :is(button, a):focus-visible {
   outline: 3px solid #a4552d;
   outline-offset: 4px;
 }
-.mentico-home button:active { transform: scale(.98); }
-.mentico-challenge-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.mentico-timeline-step { align-items: flex-start; text-align: left; gap: 16px; }
-.mentico-phase-number { font: 700 30px/1 'Outfit', sans-serif; color: #a4552d; }
-.mentico-timeline-pill { display: inline-block; font-size: 12px; }
-.mentico-timeline-title { font-size: 19px; line-height: 1.35; }
-.mentico-timeline-desc { font-size: 15px; line-height: 1.6; }
-.mentico-sneak-card { height: auto; min-width: 0; }
-.mentico-sneak-card-art-wrap { height: auto; }
-.mentico-sneak-card-art { height: auto; object-fit: contain; }
-.mentico-sneak-card-header { padding: 16px; }
-.mentico-sneak-card-title { font-size: 17px; display: block; }
-.mentico-sneak-card-badge { font-size: 11px; }
-.mentico-carousel-btn { min-width: 44px; min-height: 44px; }
-.mentico-lightbox-overlay { z-index: 100; }
+
+.mentico-home button:active {
+  transform: scale(.98);
+}
+
+.mentico-challenge-timeline {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mentico-timeline-step {
+  align-items: flex-start;
+  text-align: left;
+  gap: 16px;
+}
+
+.mentico-phase-number {
+  font: 700 30px/1 'Outfit', 'Outfit Fallback', sans-serif;
+  color: #a4552d;
+}
+
+.mentico-timeline-pill {
+  display: inline-block;
+  font-size: 12px;
+}
+
+.mentico-timeline-title {
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.mentico-timeline-desc {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mentico-sneak-card {
+  height: auto;
+  min-width: 0;
+}
+
+.mentico-sneak-card-art-wrap {
+  height: auto;
+}
+
+.mentico-sneak-card-art {
+  height: auto;
+  object-fit: contain;
+}
+
+.mentico-sneak-card-header {
+  padding: 16px;
+}
+
+.mentico-sneak-card-title {
+  font-size: 17px;
+  display: block;
+}
+
+.mentico-sneak-card-badge {
+  font-size: 11px;
+}
+
+.mentico-carousel-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mentico-lightbox-overlay {
+  z-index: 100;
+}
+
 @media (max-width: 767px) {
-  .mentico-home { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .mentico-home {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+
   .mentico-home .mentico-hero-title-main,
-  .mentico-home .mentico-hero-title-accent { font-size: clamp(32px, 9vw, 44px); line-height: 1.15; }
-  .mentico-home .mentico-section-heading { font-size: clamp(24px, 6.5vw, 30px); line-height: 1.25; }
-  .mentico-hero-desc, .mentico-section-subheading { font-size: 16px; line-height: 1.65; }
-  .mentico-hero-grid { gap: 28px; }
-  .mentico-hero-media-wrapper { margin-inline: -8px; }
-  .mentico-hero-image { max-width: none; border-radius: 14px; }
-  .mentico-card-challenge.mentico-card-challenge-full { padding: 24px 20px; }
-  .mentico-challenge-timeline { grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
-  .mentico-timeline-step { flex-direction: row; gap: 16px; padding: 22px 0; border-top: 1px solid var(--border-light); }
-  .mentico-phase-number { flex: 0 0 34px; margin-top: 4px; font-size: 26px; }
-  .mentico-timeline-title { font-size: 18px; }
-  .mentico-timeline-desc { font-size: 15px; }
-  .mentico-card-sneak { padding: 24px 14px; }
-  .mentico-sneak-carousel { position: relative; display: block; padding-bottom: 56px; }
-  .mentico-sneak-carousel .mentico-carousel-btn { position: absolute; bottom: 0; width: 44px; height: 44px; }
-  .mentico-sneak-carousel .mentico-carousel-btn:first-child { left: calc(50% - 54px); }
-  .mentico-sneak-carousel .mentico-carousel-btn:last-child { right: calc(50% - 54px); }
-  .mentico-sneak-card { max-width: none; width: 100%; }
-  .mentico-sneak-card-art-wrap, .mentico-sneak-card-art { height: auto; }
-  .mentico-sneak-card-title { font-size: 18px; line-height: 1.4; }
-  .mentico-sneak-card-badge { font-size: 12px; }
-  .mentico-sneak-card:hover .mentico-sneak-card-art { transform: none; }
-  .mentico-sneak-dots { margin-top: 4px; }
-  .mentico-sneak-dot { width: 28px; height: 28px; background: radial-gradient(circle, #a48e7c 4px, transparent 5px); }
-  .mentico-sneak-dot.is-active { width: 28px; background: radial-gradient(circle, #4e2313 6px, transparent 7px); }
-  .mentico-card-familiar-title { white-space: normal; font-size: 26px; }
-  .mentico-sticky-bar { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-  .mentico-lightbox-caption { flex-wrap: wrap; gap: 12px; }
+  .mentico-home .mentico-hero-title-accent {
+    font-size: clamp(32px, 9vw, 44px);
+    line-height: 1.15;
+  }
+
+  .mentico-home .mentico-section-heading {
+    font-size: clamp(24px, 6.5vw, 30px);
+    line-height: 1.25;
+  }
+
+  .mentico-hero-desc,
+  .mentico-section-subheading {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .mentico-hero-grid {
+    gap: 28px;
+  }
+
+  .mentico-hero-media-wrapper {
+    margin-inline: -8px;
+  }
+
+  .mentico-hero-image {
+    max-width: none;
+    border-radius: 14px;
+  }
+
+  .mentico-card-challenge.mentico-card-challenge-full {
+    padding: 24px 20px;
+  }
+
+  .mentico-challenge-timeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 24px;
+  }
+
+  .mentico-timeline-step {
+    flex-direction: row;
+    gap: 16px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .mentico-phase-number {
+    flex: 0 0 34px;
+    margin-top: 4px;
+    font-size: 26px;
+  }
+
+  .mentico-timeline-title {
+    font-size: 18px;
+  }
+
+  .mentico-timeline-desc {
+    font-size: 15px;
+  }
+
+  .mentico-card-sneak {
+    padding: 24px 14px;
+  }
+
+  .mentico-sneak-carousel {
+    position: relative;
+    display: block;
+    padding-bottom: 56px;
+  }
+
+  .mentico-sneak-carousel .mentico-carousel-btn {
+    position: absolute;
+    bottom: 0;
+    width: 44px;
+    height: 44px;
+  }
+
+  .mentico-sneak-carousel .mentico-carousel-btn:first-child {
+    left: calc(50% - 54px);
+  }
+
+  .mentico-sneak-carousel .mentico-carousel-btn:last-child {
+    right: calc(50% - 54px);
+  }
+
+  .mentico-sneak-card {
+    max-width: none;
+    width: 100%;
+  }
+
+  .mentico-sneak-card-art-wrap,
+  .mentico-sneak-card-art {
+    height: auto;
+  }
+
+  .mentico-sneak-card-title {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .mentico-sneak-card-badge {
+    font-size: 12px;
+  }
+
+  .mentico-sneak-card:hover .mentico-sneak-card-art {
+    transform: none;
+  }
+
+  .mentico-sneak-dots {
+    margin-top: 4px;
+  }
+
+  .mentico-sneak-dot {
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle, #a48e7c 4px, transparent 5px);
+  }
+
+  .mentico-sneak-dot.is-active {
+    width: 28px;
+    background: radial-gradient(circle, #4e2313 6px, transparent 7px);
+  }
+
+  .mentico-card-familiar-title {
+    white-space: normal;
+    font-size: 26px;
+  }
+
+  .mentico-sticky-bar {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .mentico-lightbox-caption {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .mentico-home *, .mentico-home *::before, .mentico-home *::after { animation: none !important; transition: none !important; }
-}
-@media (max-width: 767px) {
-  .mentico-sneak-items { padding-bottom: 8px; }
-  .mentico-card-sneak { scroll-margin-block: 90px 120px; }
-  .mentico-sticky-bar .mentico-sticky-btn { min-height: 46px; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mentico-home *,
+  .mentico-home *::before,
+  .mentico-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @media (max-width: 767px) {
-  .mentico-card-familiar-title { max-width: 18ch; line-height: 1.25; }
-  .mentico-familiar-item { font-size: 16px; line-height: 1.6; }
-  .mentico-familiar-item span { min-width: 0; white-space: normal; text-wrap: pretty; }
-  .mentico-card-familiar.mentico-card-familiar-full .mentico-familiar-list-2col { gap: 18px; }
+  .mentico-sneak-items {
+    padding-bottom: 8px;
+  }
+
+  .mentico-card-sneak {
+    scroll-margin-block: 90px 120px;
+  }
+
+  .mentico-sticky-bar .mentico-sticky-btn {
+    min-height: 46px;
+  }
 }
 
-.mentico-approach-strip { display: none; }
-.mentico-formula-eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #a4552d; margin-bottom: 12px; }
-.mentico-formula-intro { font-size: 16px; line-height: 1.65; max-width: 45ch; }
-.mentico-proof-loop { list-style: none; padding: 0; margin: 24px 0; }
-.mentico-proof-loop li { display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid var(--border-light); }
-.mentico-proof-number { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 600; color: #a4552d; flex: 0 0 30px; }
-.mentico-proof-loop h3 { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 600; color: var(--color-primary-heading); margin: 0 0 6px; }
-.mentico-proof-loop p { font-size: 15px; line-height: 1.6; margin: 0; }
-.mentico-formula-note { font-size: 14px; font-weight: 600; line-height: 1.6; color: #542a18; }
 @media (max-width: 767px) {
-  .mentico-header .mentico-nav-inner { gap: 12px; }
-  .mentico-header .mentico-nav-inner > nav,
-  .mentico-header .mentico-nav-inner > div[style] { display: none; }
-  .mentico-approach-strip { display: block; flex: 1; min-width: 0; overflow: hidden; color: #542a18; mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
-  .mentico-approach-track { display: flex; width: max-content; animation: mentico-approach-scroll 23s linear infinite; }
-  .mentico-approach-track span { flex-shrink: 0; white-space: nowrap; font: 600 12px/1.5 'DM Sans', sans-serif; letter-spacing: .06em; padding-right: 24px; }
-  .mentico-approach-track b { padding-left: 20px; color: #a4552d; }
-  .mentico-approach-strip:hover .mentico-approach-track { animation-play-state: paused; }
-  .mentico-mobile-toggle { flex: 0 0 44px; min-height: 44px; margin-left: 0; }
+  .mentico-card-familiar-title {
+    max-width: 18ch;
+    line-height: 1.25;
+  }
+
+  .mentico-familiar-item {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .mentico-familiar-item span {
+    min-width: 0;
+    white-space: normal;
+    text-wrap: pretty;
+  }
+
+  .mentico-card-familiar.mentico-card-familiar-full .mentico-familiar-list-2col {
+    gap: 18px;
+  }
 }
-@keyframes mentico-approach-scroll { to { transform: translateX(-50%); } }
+
+.mentico-approach-strip {
+  display: none;
+}
+
+.mentico-formula-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #a4552d;
+  margin-bottom: 12px;
+}
+
+.mentico-formula-intro {
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 45ch;
+}
+
+.mentico-proof-loop {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+
+.mentico-proof-loop li {
+  display: flex;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.mentico-proof-number {
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #a4552d;
+  flex: 0 0 30px;
+}
+
+.mentico-proof-loop h3 {
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-primary-heading);
+  margin: 0 0 6px;
+}
+
+.mentico-proof-loop p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.mentico-formula-note {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #542a18;
+}
+
+@media (max-width: 767px) {
+  .mentico-header .mentico-nav-inner {
+    gap: 12px;
+  }
+
+  .mentico-header .mentico-nav-inner>nav,
+  .mentico-header .mentico-nav-inner>div[style] {
+    display: none;
+  }
+
+  .mentico-approach-strip {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: #542a18;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .mentico-approach-track {
+    display: flex;
+    width: max-content;
+    animation: mentico-approach-scroll 23s linear infinite;
+  }
+
+  .mentico-approach-track span {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font: 600 12px/1.5 'DM Sans', 'DM Sans Fallback', sans-serif;
+    letter-spacing: .06em;
+    padding-right: 24px;
+  }
+
+  .mentico-approach-track b {
+    padding-left: 20px;
+    color: #a4552d;
+  }
+
+  .mentico-approach-strip:hover .mentico-approach-track {
+    animation-play-state: paused;
+  }
+
+  .mentico-mobile-toggle {
+    flex: 0 0 44px;
+    min-height: 44px;
+    margin-left: 0;
+  }
+}
+
+@keyframes mentico-approach-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .mentico-approach-track { animation: none; width: auto; }
-  .mentico-approach-track span { white-space: normal; font-size: 10px; padding: 0; }
-  .mentico-approach-track span + span { display: none; }
-  .mentico-approach-strip { mask-image: none; }
+  .mentico-approach-track {
+    animation: none;
+    width: auto;
+  }
+
+  .mentico-approach-track span {
+    white-space: normal;
+    font-size: 10px;
+    padding: 0;
+  }
+
+  .mentico-approach-track span+span {
+    display: none;
+  }
+
+  .mentico-approach-strip {
+    mask-image: none;
+  }
 }
 
 /* Enlarge the hero artwork beyond its original framing. */
@@ -2280,6 +1731,7 @@ body[data-menu-open="true"] .mentico-sticky-bar,
   box-shadow: 0 16px 40px -10px rgba(78, 35, 19, .12);
   overflow: hidden;
 }
+
 .mentico-hero-image {
   width: 112%;
   flex-shrink: 0;
@@ -2289,7 +1741,14 @@ body[data-menu-open="true"] .mentico-sticky-bar,
   border-radius: 0;
   box-shadow: none;
 }
+
 @media (max-width: 767px) {
-  .mentico-hero-media-wrapper { margin-inline: 0; border-radius: 14px; }
-  .mentico-hero-image { border-radius: 0; }
+  .mentico-hero-media-wrapper {
+    margin-inline: 0;
+    border-radius: 14px;
+  }
+
+  .mentico-hero-image {
+    border-radius: 0;
+  }
 }

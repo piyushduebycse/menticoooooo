@@ -1,5 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { firebaseAuthService, isRealFirebaseConfigured } from '../services/firebase';
+import { useLocation } from 'react-router-dom';
+import { isRealFirebaseConfigured } from '../services/firebaseConfig';
+
+const loadAuth = () => import('../services/firebase').then(module => module.firebaseAuthService);
+const getIdToken = async (forceRefresh = false) => (await loadAuth()).getIdToken(forceRefresh);
 
 const AuthContext = createContext();
 
@@ -10,50 +14,64 @@ export function AuthProvider({ children }) {
   const [authModalTab, setAuthModalTab] = useState('login'); // 'login' | 'signup'
   const [authRedirectPath, setAuthRedirectPath] = useState(null);
 
-  useEffect(() => {
-    const unsubscribe = firebaseAuthService.onAuthChange((currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
-    });
+  // The anonymous homepage only needs an auth session when the menu opens.
+  const { pathname } = useLocation();
+  const [authRequested, setAuthRequested] = useState(false);
+  const needsAuth = authRequested || isAuthModalOpen ||
+    ['/login', '/library', '/purchase', '/about'].includes(pathname.toLowerCase().replace(/\/+$/, ''));
 
+  useEffect(() => {
+    if (!needsAuth) return;
+    let cancelled = false;
+    let unsubscribe;
+    loadAuth().then(service => {
+      if (cancelled) return;
+      setAuthRequested(true);
+      unsubscribe = service.onAuthChange(currentUser => {
+        if (cancelled) return;
+        setUser(currentUser);
+        setLoading(false);
+      });
+    }).catch(() => {
+      if (!cancelled) setLoading(false);
+    });
     return () => {
-      if (typeof unsubscribe === 'function') {
-        unsubscribe();
-      }
+      cancelled = true;
+      unsubscribe?.();
     };
-  }, []);
+  }, [needsAuth]);
 
   const login = async (email, password) => {
-    const loggedUser = await firebaseAuthService.login(email, password);
+    const loggedUser = await (await loadAuth()).login(email, password);
     setUser(loggedUser);
     return loggedUser;
   };
 
   const signup = async (name, email, password) => {
-    const newUser = await firebaseAuthService.signup(name, email, password);
+    const newUser = await (await loadAuth()).signup(name, email, password);
     setUser(newUser);
     return newUser;
   };
 
   const loginDemo = async () => {
-    const demoUser = await firebaseAuthService.loginDemo();
+    const demoUser = await (await loadAuth()).loginDemo();
     setUser(demoUser);
     return demoUser;
   };
 
   const loginGoogle = async () => {
-    const gUser = await firebaseAuthService.loginGoogle();
+    const gUser = await (await loadAuth()).loginGoogle();
     setUser(gUser);
     return gUser;
   };
 
   const loginGoogleRedirect = async () => {
-    return await firebaseAuthService.loginGoogleRedirect();
+    return await (await loadAuth()).loginGoogleRedirect();
   };
 
   const logout = async () => {
     try {
-      await firebaseAuthService.logout();
+      await (await loadAuth()).logout();
     } catch (err) {
       console.warn('[AuthContext] logout error:', err);
     }
@@ -65,19 +83,15 @@ export function AuthProvider({ children }) {
   };
 
   const resetPassword = async (email) => {
-    return await firebaseAuthService.resetPassword(email);
+    return await (await loadAuth()).resetPassword(email);
   };
 
   const sendVerificationEmail = async () => {
-    return await firebaseAuthService.sendVerificationEmail();
-  };
-
-  const getIdToken = async (forceRefresh = false) => {
-    return await firebaseAuthService.getIdToken(forceRefresh);
+    return await (await loadAuth()).sendVerificationEmail();
   };
 
   const refreshUser = async () => {
-    const updated = await firebaseAuthService.refreshUser();
+    const updated = await (await loadAuth()).refreshUser();
     if (updated) {
       setUser(updated);
     }
@@ -97,11 +111,11 @@ export function AuthProvider({ children }) {
       };
 
       if (uid || email) {
-        firebaseAuthService.savePurchase(uid, {
+        loadAuth().then(service => service.savePurchase(uid, {
           ...purchaseData,
           email,
           licenseKey: updated.licenseKey,
-        }).catch((err) => {
+        })).catch((err) => {
           console.warn('[AuthContext] savePurchase error:', err);
         });
       }
@@ -111,7 +125,7 @@ export function AuthProvider({ children }) {
   };
 
   const submitTicket = async (ticketData) => {
-    return await firebaseAuthService.saveSupportTicket(ticketData);
+    return await (await loadAuth()).saveSupportTicket(ticketData);
   };
 
   const openAuthModal = (tab = 'login', redirectPath = null) => {
@@ -142,6 +156,7 @@ export function AuthProvider({ children }) {
         markPurchased,
         submitTicket,
         isRealFirebase: isRealFirebaseConfigured,
+        requestAuth: () => setAuthRequested(true),
         isAuthModalOpen,
         authModalTab,
         authRedirectPath,
