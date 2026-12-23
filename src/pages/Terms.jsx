@@ -176,7 +176,7 @@ export default function Terms() {
             <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
               Since this is a digital product that provides immediate access to downloadable intellectual property, all purchases are final and non-refundable once the course has been delivered or access has been provided, except where a refund or remedy is required under applicable law.
             </p>
-            <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+            <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
               Please review the course description carefully before purchasing.
             </p>
           </div>

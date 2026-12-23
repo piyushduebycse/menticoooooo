@@ -109,7 +109,7 @@ export default function LearningJourney({
           YOUR LEARNING JOURNEY
         </h3>
 
-        <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', fontStyle: 'italic', marginBottom: '0.2rem' }}>
+        <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', fontStyle: 'normal', marginBottom: '0.2rem' }}>
           &ldquo;Small steps. Real progress. Lasting change.&rdquo;
         </div>
 

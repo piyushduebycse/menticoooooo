@@ -125,7 +125,7 @@ export default function Home() {
             </div>
 
             <button type="button" onClick={handlePurchaseClick} className="mentico-btn-cta promise-cta hero-course-cta">
-              <span>Get The Comprehensive Course</span>
+              <span>Get The Course</span>
               <ArrowRight size={24} aria-hidden="true" />
             </button>
 

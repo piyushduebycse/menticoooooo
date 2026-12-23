@@ -354,7 +354,7 @@ body[data-menu-open="true"] .mentico-header {
   left: 8%;
   z-index: 5;
   font-family: var(--font-decorative);
-  font-style: italic;
+  font-style: normal;
   font-weight: 600;
   font-size: 26px;
   line-height: 1.25;
@@ -646,7 +646,7 @@ body[data-menu-open="true"] .mentico-header {
 }
 
 .mentico-who-heading-accent {
-  font-style: italic;
+  font-style: normal;
   font-weight: 600;
   color: var(--color-terracotta);
 }
@@ -1284,7 +1284,7 @@ body[data-menu-open="true"] .mentico-header {
 
 .mentico-banner-script-wrap {
   font-family: var(--font-decorative);
-  font-style: italic;
+  font-style: normal;
   font-size: 28px;
   line-height: 1.25;
   color: rgba(255, 255, 255, 0.85);

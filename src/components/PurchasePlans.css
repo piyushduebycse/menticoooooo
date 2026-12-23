@@ -309,7 +309,7 @@
   background-color: #F2F0ED;
   color: #49413D;
   font-size: 13px;
-  font-style: italic;
+  font-style: normal;
   font-weight: 600;
   line-height: 1.25;
   padding: 4px 10px;
@@ -637,8 +637,11 @@
   border: 0;
 }
 
-/* Bonus guides showcase image below pricing cards */
+/* Bonus guides showcase images stacked below pricing cards */
 .pp-bonus-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   width: 100%;
   max-width: 1080px;
   margin: 26px auto 0;
@@ -648,12 +651,17 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 16px;
+  border-radius: 14px;
 }
 
 @media (max-width: 767px) {
   .pp-bonus-showcase {
+    gap: 12px;
     margin-top: 18px;
+  }
+
+  .pp-bonus-showcase img {
+    border-radius: 10px;
   }
 }
 

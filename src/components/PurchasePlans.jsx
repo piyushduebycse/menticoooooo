@@ -233,10 +233,17 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
 
         <div className="pp-bonus-showcase">
           <img
-            src="/images/bonus-guides-showcase.jpg"
+            src="/images/bonus-guide-1.jpg"
             width="1280"
-            height="578"
-            alt="Bonus #1: The Complete Attraction Conversation Master Guide — 6 parts, 14 chapters step by step, starting, flirting and keeping conversations alive, built on respect. Bonus #2: Mentico’s 50 Book Summaries — 50 must-read books on confidence, mind and relationships, big readable text for your phone with illustrated key lessons."
+            height="480"
+            alt="Bonus #1: The Complete Attraction Conversation Master Guide — 6 parts, 14 chapters step by step, starting, flirting and keeping conversations alive, built on respect, never manipulation."
+            loading="eager"
+          />
+          <img
+            src="/images/bonus-guide-2.jpg"
+            width="1280"
+            height="480"
+            alt="Bonus #2: Mentico’s 50 Book Summaries — 50 must-read books on confidence, mind and relationships, big readable text made for your phone, illustrated key lessons you can apply today."
             loading="eager"
           />
         </div>
