@@ -3,6 +3,7 @@ import { defineConfig, loadEnv } from 'vite';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import photos from './src/photos.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -103,6 +104,23 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), vercelApiDevPlugin(), {
+      name: 'copy-current-public-assets',
+      apply: 'build',
+      writeBundle({ dir }) {
+        // Keep old encodings available in the repository without deploying
+        // stale copies. Only the generated photos directory is filtered.
+        const current = new Set(Object.entries(photos).flatMap(([name, photo]) =>
+          photo.variants.map(([size, hash]) => `${name}-${size}.${hash}.webp`)
+        ));
+        const publicDir = path.join(__dirname, 'public');
+        const generated = path.join(publicDir, 'assets', 'photos');
+        fs.cpSync(publicDir, dir, {
+          recursive: true,
+          filter: file => path.dirname(file) !== generated ||
+            !/-\d+\.[0-9a-f]{12}\.(avif|webp)$/.test(file) || current.has(path.basename(file)),
+        });
+      },
+    }, {
       name: 'preview-spa-routes',
       configurePreviewServer(server) {
         server.middlewares.use((req, _res, next) => {
@@ -124,6 +142,7 @@ export default defineConfig(({ mode }) => {
       },
     }],
     build: {
+      copyPublicDir: false,
       target: 'es2020',
       cssCodeSplit: true,
       rollupOptions: {

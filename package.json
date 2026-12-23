@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
-    "images": "node scripts/generate-images.mjs",
+    "images": "npm run optimize-images",
+    "optimize-images": "node scripts/generate-images.mjs",
     "lint": "oxlint",
     "test": "node --test api/_lib/pdf-r2-stream.test.js api/_lib/payment-fulfillment.test.js api/_lib/server-auth.test.js api/_lib/purchase-recovery.test.js api/_lib/confirmation-mail.test.js api/_lib/product-plans.test.js api/_lib/pdf-download.test.js",
     "preview": "vite preview"

@@ -85,7 +85,7 @@
 .refreshed-home .near-top-proof .mentico-section-heading { margin-bottom: 20px; }
 .benefits-section { margin-bottom: 28px; }
 .benefits-illustration { max-width: 980px; margin-inline: auto; background: #f7e9dd; border: 1px solid #eadbce; border-radius: 18px; overflow: hidden; }
-.benefits-illustration img { display: block; width: 100%; height: auto; object-fit: contain; }
+.benefits-illustration img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 829; object-fit: contain; }
 .refreshed-home .mentico-who-section { scroll-margin-top: 90px; }
 .refreshed-home .inside-section { scroll-margin-top: 90px; }
 .refreshed-home .mentico-inside-book-img { max-width: 240px; }
@@ -234,7 +234,7 @@
 .mentico-card-formula.formula-artwork { margin: 0; padding: 0; align-self: start; overflow: hidden; }
 .formula-artwork-btn { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .formula-artwork-btn:focus-visible { outline: 2px solid #a4552d; outline-offset: 2px; }
-.formula-artwork img { display: block; width: 100%; height: auto; }
+.formula-artwork img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 1129; object-fit: contain; }
 .final-invitation-art { padding-block: 0 28px; max-width: 1080px; }
 .final-invitation-art button { display: block; width: 100%; padding: 0; border: 0; background: transparent; border-radius: 18px; overflow: hidden; cursor: pointer; }
 .final-invitation-art img { display: block; width: 100%; height: auto; }

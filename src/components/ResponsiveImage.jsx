@@ -1,15 +1,16 @@
 import photos from '../photos';
-import { imageSet, heroName } from '../imageSets';
+import { imageSources, heroName } from '../imageSets';
 
 export default function ResponsiveImage({ name, sizes, alt, ...props }) {
-  const { width, height } = photos[name];
+  const { src, width, height } = photos[name];
   const hero = name === heroName;
   return (
     <picture className="responsive-image">
-      <source type="image/avif" srcSet={imageSet(name, 'avif')} sizes={sizes} />
-      <source type="image/webp" srcSet={imageSet(name, 'webp')} sizes={sizes} />
+      {imageSources(name).map(({ media, srcSet }) => (
+        <source key={media || name} type="image/webp" media={media} srcSet={srcSet} sizes={sizes} />
+      ))}
       <img
-        src={`/images/${name}.jpg`}
+        src={src}
         width={width}
         height={height}
         alt={alt}

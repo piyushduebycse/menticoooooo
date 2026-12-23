@@ -1,3 +1,5 @@
+import { fullImage } from '../imageSets';
+
 /**
  * Razorpay Checkout SDK Loader & Trigger Helper
  */
@@ -49,7 +51,7 @@ export async function openRazorpayCheckout({ order, user, onSuccess, onFailure }
       currency: order.currency || 'INR',
       name: 'Mentico',
       description: order.productName || 'Mentico - Social Freedom Course',
-      image: '/mentico-badge-logo.png',
+      image: fullImage('mentico-badge-logo'),
       order_id: order.orderId,
       prefill: {
         name: user?.displayName || user?.name || '',

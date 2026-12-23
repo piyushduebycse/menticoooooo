@@ -2,6 +2,21 @@
 
 23 December 2026 · Baseline commit `fbeca66` · Local production builds · No deployment
 
+## WebP follow-up
+
+The Lighthouse results below apply to the earlier AVIF-first build at `17b1b34`. The subsequent WebP batch used Sharp at quality 82 and effort 6. See the [source-by-source size comparison](./IMAGE-OPTIMIZATION.md) for the savings against the original JPEGs and PNGs.
+
+Local Chrome loaded all 13 homepage images, including those below the fold. The table counts image file bytes once per request, excluding headers. It measures the complete page after loading lazy images. The initial viewport transfers less.
+
+| Viewport and pixel density | Previous AVIF images | Current WebP images | Increase | Current WebP hero |
+|---|---:|---:|---:|---:|
+| 390 px at 2× | 354,552 B | 426,922 B | 72,370 B | 37,958 B |
+| 1440 px at 1× | 311,643 B | 349,790 B | 38,147 B | 44,272 B |
+
+Chrome fetched the hero once in each of nine viewport and pixel density combinations. The largest mobile hero was 76,106 bytes. All 68 production WebP files decoded. Page heights matched wherever earlier measurements were available. Payment and tracking checks used mocks. Lighthouse was not rerun for this batch.
+
+## Earlier Lighthouse audit
+
 The optimized homepage scored **94 mobile and 100 desktop** in each of three paired Lighthouse rounds. The mobile timing targets still need work. Median FCP was 1.73 s and LCP was 2.96 s. Desktop met the requested timing targets.
 
 ## Results

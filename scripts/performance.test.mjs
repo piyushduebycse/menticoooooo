@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import photos from '../src/photos.js';
+import { fullImage, heroName, heroSources } from '../src/imageSets.js';
 
 // Run with node --test scripts/performance.test.mjs after npm run build.
 const home = await readFile('dist/index.html', 'utf8');
@@ -11,16 +12,22 @@ const spa = await readFile('dist/spa.html', 'utf8');
 
 test('only the homepage prerenders and preloads its responsive LCP image', () => {
   const links = home.match(/<link [^>]*as="image"[^>]*>/gi) || [];
-  assert.equal(links.length, 1);
-  const preload = links[0];
-  const source = home.match(/<source [^>]*hero-conversation-sketch[^>]*>/i)?.[0];
+  const sources = home.match(/<source [^>]*hero-conversation-sketch[^>]*>/gi) || [];
   const hero = home.match(/<img [^>]*class="hero-sketch-img"[^>]*>/)?.[0];
-  assert.match(preload, /type="image\/avif"/);
-  assert.match(source, /type="image\/avif"/);
-  for (const attribute of ['srcset', 'sizes']) {
-    const expected = preload.match(new RegExp('image' + attribute + '="([^"]+)"', 'i'))?.[1];
-    assert.ok(expected);
-    assert.ok(source.toLowerCase().includes(attribute + '="' + expected + '"'));
+  assert.equal(links.length, 2);
+  assert.equal(sources.length, links.length);
+  for (const [i, preload] of links.entries()) {
+    const source = sources[i];
+    assert.ok(preload.includes('type="image/webp"'));
+    assert.match(preload, /fetchpriority="high"/i);
+    assert.ok(source.includes('type="image/webp"'));
+    assert.ok(preload.includes('media="' + heroSources[i].media + '"'));
+    assert.ok(source.includes('media="' + heroSources[i].media + '"'));
+    for (const attribute of ['srcset', 'sizes']) {
+      const expected = preload.match(new RegExp('image' + attribute + '="([^"]+)"', 'i'))?.[1];
+      assert.ok(expected);
+      assert.ok(source.toLowerCase().includes(attribute + '="' + expected + '"'));
+    }
   }
   assert.match(hero, /fetchpriority="high"/i);
   assert.match(hero, /loading="eager"/);
@@ -43,20 +50,40 @@ test('neither shell eagerly loads auth, checkout or remote fonts, and both keep 
 });
 
 test('all responsive assets match the manifest, dimensions and content hashes', async () => {
-  for (const [name, { width, height, variants }] of Object.entries(photos)) {
-    const original = await sharp('dist/images/' + name + '.jpg').metadata();
-    assert.equal(original.width, width);
-    assert.equal(original.height, height);
-    for (const [size, avif, webp] of variants) {
-      for (const [format, hash] of Object.entries({ avif, webp })) {
-        const url = '/assets/photos/' + name + '-' + size + '.' + hash + '.' + format;
-        const file = await readFile('dist' + url);
-        assert.equal(createHash('sha256').update(file).digest('hex').slice(0, 12), hash, url);
-        const image = await sharp(file).metadata();
-        assert.equal(image.width, size, url);
-        assert.equal(image.height, Math.round(height * size / width), url);
-        if (name === 'hero-conversation-sketch' && format === 'avif') assert.ok(file.length < 80000, url);
+  const expected = [];
+  for (const [name, { src, width, height, variants }] of Object.entries(photos)) {
+    const original = await readFile('dist' + src);
+    const meta = await sharp(original).metadata();
+    assert.equal(meta.autoOrient.width, width);
+    assert.equal(meta.autoOrient.height, height);
+    for (const [size, hash] of variants) {
+      const basename = name + '-' + size + '.' + hash + '.webp';
+      expected.push(basename);
+      const url = '/assets/photos/' + basename;
+      const file = await readFile('dist' + url);
+      assert.equal(createHash('sha256').update(file).digest('hex').slice(0, 12), hash, url);
+      const image = await sharp(file).metadata();
+      assert.equal(image.format, 'webp');
+      assert.ok(size <= width && file.length <= original.length * 0.90, url);
+      assert.equal(image.width, size, url);
+      assert.equal(image.height, Math.round(height * size / width), url);
+      if (meta.hasAlpha) {
+        // A fully opaque alpha channel can be elided by the WebP encoder.
+        const alpha = input => input.ensureAlpha().extractChannel('alpha').raw().toBuffer();
+        const resized = sharp(original).rotate().resize(size, image.height, { fit: 'fill' });
+        assert.deepEqual(await alpha(sharp(file)), await alpha(resized), url);
       }
+      if (name === heroName && heroSources[0].srcSet.includes(url)) assert.ok(file.length < 80000, url);
+      if (size === width) assert.equal(fullImage(name), url);
     }
   }
+  assert.deepEqual((await readdir('dist/assets/photos')).sort(), expected.sort());
+});
+
+test('full-size reader links and metadata retain their intended assets', () => {
+  for (const id of [1, 2, 3]) {
+    assert.ok(home.includes('href="' + fullImage('reader-chat-' + id) + '"'));
+  }
+  assert.ok(home.includes('property="og:image" content="/logo-square.png"'));
+  assert.ok(home.includes('rel="icon" type="image/png" href="/favicon-64x64.png"'));
 });

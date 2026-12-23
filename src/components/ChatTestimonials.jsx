@@ -1,4 +1,5 @@
 import ResponsiveImage from './ResponsiveImage';
+import { fullImage } from '../imageSets';
 import { useEffect, useRef } from 'react';
 import { ZoomIn } from 'lucide-react';
 import './ChatTestimonials.css';
@@ -91,7 +92,7 @@ export default function ChatTestimonials() {
         {messages.map((message, index) => (
           <figure key={message.name} className="chat-testimonial-card">
             <a
-              href={'/images/' + message.name + '.jpg'}
+              href={fullImage(message.name)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View full chat ${index + 1} in a new tab`}

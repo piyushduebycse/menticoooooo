@@ -389,7 +389,7 @@ export default function Home() {
               onClick={handlePurchaseClick}
               aria-label="Start my Social Freedom journey — choose a plan"
             >
-              <ResponsiveImage name="start-social-freedom" sizes="(max-width: 767px) 94vw, (max-width: 1160px) 47vw, 540px"
+              <ResponsiveImage name="start-social-freedom" sizes="(max-width: 767px) calc(100vw - 42px), (max-width: 1023px) calc(100vw - 50px), (max-width: 1160px) calc(50vw - 38px), 542px"
                 alt="Your next chapter starts here. Stop watching opportunities pass because you hesitated. Start talking to people. Instant access, 90-page field guide, 30-day challenge and lifetime access."
               />
             </button>
