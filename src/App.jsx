@@ -1,6 +1,7 @@
 import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
@@ -132,6 +133,7 @@ export default function App() {
           <ScrollToTop />
           <AppLayout />
           <Analytics />
+          <SpeedInsights />
         </Router>
       </AuthProvider>
     </ThemeProvider>
