@@ -117,12 +117,12 @@
 
 .hero-watch-tagline p {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-style: normal;
   font-size: clamp(18px, 2.3vw, 25px);
   font-weight: 800;
   line-height: 1.22;
-  color: #261108;
+  color: #220D05;
   flex-shrink: 0;
 }
 
@@ -144,12 +144,12 @@
 .reference-hero .hero-system-copy {
   max-width: 720px;
   margin: 0 auto 6px;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-style: normal;
   font-size: clamp(16px, 2vw, 22px);
-  font-weight: 600;
-  line-height: 1.45;
-  color: #2E150A;
+  font-weight: 800;
+  line-height: 1.42;
+  color: #220D05;
 }
 
 .hero-system-copy strong {
@@ -160,6 +160,7 @@
 .hero-system-highlight {
   display: block;
   width: fit-content;
+  max-width: 100%;
   margin: 4px auto 0;
   padding: 2px 14px 3px;
   border-radius: 8px;
