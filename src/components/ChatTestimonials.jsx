@@ -1,5 +1,4 @@
 import ResponsiveImage from './ResponsiveImage';
-import { fullImage } from '../imageSets';
 import { useEffect, useRef } from 'react';
 import { ZoomIn } from 'lucide-react';
 import './ChatTestimonials.css';
@@ -56,13 +55,6 @@ export default function ChatTestimonials() {
       move(grid, 1);
     };
 
-    if (!window.IntersectionObserver) {
-      const fallback = window.setInterval(() => {
-        const bounds = grid.getBoundingClientRect();
-        if (bounds.bottom > 0 && bounds.top < window.innerHeight) advance();
-      }, AUTO_SCROLL_DELAY);
-      return () => window.clearInterval(fallback);
-    }
     let timer;
     const observer = new IntersectionObserver(([entry]) => {
       window.clearInterval(timer);
@@ -92,7 +84,7 @@ export default function ChatTestimonials() {
         {messages.map((message, index) => (
           <figure key={message.name} className="chat-testimonial-card">
             <a
-              href={fullImage(message.name)}
+              href={'/images/' + message.name + '.jpg'}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View full chat ${index + 1} in a new tab`}
@@ -101,6 +93,8 @@ export default function ChatTestimonials() {
                 name={message.name}
                 sizes="(max-width: 767px) calc(100vw - 62px), (max-width: 1160px) 31vw, 360px"
                 alt={message.alt}
+
+
               />
               <span className="chat-enlarge">
                 <ZoomIn size={15} aria-hidden="true" />
