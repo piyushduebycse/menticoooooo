@@ -3,6 +3,7 @@ import { heroName, heroSizes } from '../imageSets';
 import ChatTestimonials from '../components/ChatTestimonials';
 import PurchasePlans from '../components/PurchasePlans';
 import usePurchaseAccess from '../hooks/usePurchaseAccess';
+import { trackCourseClick, trackPlanSelection } from '../services/googleAnalytics';
 import './HomeRefresh.css';
 import './HeroReference.css';
 import { PRODUCT_PRICE_INR, PRODUCT_PLANS } from '../../shared/product.js';
@@ -29,7 +30,8 @@ export default function Home() {
 
   const [activeFaq, setActiveFaq] = useState(null);
 
-  const handlePurchaseClick = () => {
+  const handlePurchaseClick = source => {
+    trackCourseClick(source);
     const purchaseOptions = document.getElementById('purchase-options');
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     purchaseOptions?.scrollIntoView({ behavior, block: 'start', inline: 'nearest' });
@@ -104,7 +106,7 @@ export default function Home() {
               <span className="hero-includes-text">Comprehensive Training System</span>
             </div>
 
-            <button type="button" onClick={handlePurchaseClick} className="mentico-btn-cta promise-cta hero-course-cta">
+            <button type="button" onClick={() => handlePurchaseClick('hero')} className="mentico-btn-cta promise-cta hero-course-cta">
               <span>Get The Course</span>
               <ArrowRight size={24} aria-hidden="true" />
             </button>
@@ -380,7 +382,7 @@ export default function Home() {
             <button
               type="button"
               className="formula-artwork-btn"
-              onClick={handlePurchaseClick}
+              onClick={() => handlePurchaseClick('journey')}
               aria-label="Start my Social Freedom journey — choose a plan"
             >
               <ResponsiveImage name="start-social-freedom" sizes="(max-width: 767px) calc(100vw - 42px), (max-width: 1023px) calc(100vw - 50px), (max-width: 1160px) calc(50vw - 38px), 542px"
@@ -463,7 +465,7 @@ function StickyPurchaseBar() {
                   name="bottom-purchase-plan"
                   value={plan.id}
                   checked={bottomPlanId === plan.id}
-                  onChange={() => setBottomPlanId(plan.id)}
+                  onChange={() => { trackPlanSelection(plan.id); setBottomPlanId(plan.id); }}
                   aria-label={`₹${plan.priceInr} — ${plan.hasTelegramAccess ? 'Social Freedom Course + Resource Kit' : 'Social Freedom Course'}`}
                 />
                 <span className="bottom-option-name">
@@ -496,7 +498,10 @@ function StickyPurchaseBar() {
         </div>
         <button
           type="button"
-          onClick={() => navigate(`/purchase?plan=${bottomPlan.id}#checkout-card`)}
+          onClick={() => {
+            trackCourseClick('sticky');
+            navigate(`/purchase?plan=${bottomPlan.id}#checkout-card`);
+          }}
           className="mentico-sticky-btn"
           title={`Continue with ${bottomPlan.name} (₹${bottomPlan.priceInr})`}
           aria-label={`Continue with ${bottomPlan.name} for ₹${bottomPlan.priceInr}`}

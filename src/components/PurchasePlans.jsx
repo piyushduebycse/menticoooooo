@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Check, X, Gift } from 'lucide-react';
 import { PRODUCT_PLANS } from '../../shared/product.js';
 import PaymentMethods from './PaymentMethods';
+import { trackPlanSelection } from '../services/googleAnalytics';
 import './PurchasePlans.css';
 
 const FEATURES = [
@@ -203,7 +204,7 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
                         value={plan.id}
                         aria-label={`Choose ${plan.name} — ${formatInr(plan.priceInr)}`}
                         checked={isSelected}
-                        onChange={() => onSelect(plan.id)}
+                        onChange={() => { trackPlanSelection(plan.id); onSelect(plan.id); }}
                         disabled={disabled}
                       />
                       <span>
@@ -222,6 +223,7 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
                     <Link
                       className={`pp-cta-button ${isCommunity ? 'pp-cta-primary' : 'pp-cta-secondary'}`}
                       to={`/purchase?plan=${plan.id}#checkout-card`}
+                      onClick={() => trackPlanSelection(plan.id)}
                     >
                       {ctaText}
                     </Link>

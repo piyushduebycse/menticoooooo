@@ -10,7 +10,8 @@ export async function confirmPayment(receipt) {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(receipt),
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.success) {
+  if (!response.ok || data.success !== true || data.verified !== true ||
+      data.orderId !== receipt.orderId || data.paymentId !== receipt.paymentId) {
     throw new Error(data.error || 'Payment confirmation is unavailable. Retry confirmation; do not pay again.');
   }
   return data;

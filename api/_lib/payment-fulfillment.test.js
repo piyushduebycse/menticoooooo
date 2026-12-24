@@ -37,9 +37,13 @@ test('checkout validates HMAC and provider state; ignores client purchase claims
  process.env.RAZORPAY_KEY_SECRET='test-only-secret';
  const body={orderId:order.id,paymentId:payment.id,email:'attacker@example.com',hasPurchased:true,signature:crypto.createHmac('sha256',process.env.RAZORPAY_KEY_SECRET).update(`${order.id}|${payment.id}`).digest('hex')};
  let res=response(); await handleVerifyPayment({method:'POST',body},res,{getClient:()=>client()}); assert.equal(res.code,200); assert.equal(verifyAccessToken(res.body.accessToken).email,'buyer@example.com');
+ const transactionId = res.body.transactionId;
+ assert.match(transactionId, /^[a-f0-9]{32}$/);
+ assert.equal(res.body.verified, true);
  res=response();await handleVerifyPayment({method:'POST',body:{...body,signature:'bad'}},res,{getClient:()=>{throw Error('must not call');}});assert.equal(res.code,400);
  for(const patch of [{amount:1},{amount_refunded:100,refund_status:'full'},{status:'failed'}]){res=response();await handleVerifyPayment({method:'POST',body},res,{getClient:()=>client(order,{...payment,...patch})});assert.ok([403,409].includes(res.code));assert.equal(res.body.accessToken,undefined);}
  let captured=false; const c=client(); c.payments.fetch=async()=>captured?payment:{...payment,status:'authorized'}; c.payments.capture=async(id,amount,currency)=>{assert.equal(id,payment.id);assert.equal(amount,100);assert.equal(currency,'INR');captured=true;};
  res=response();await handleVerifyPayment({method:'POST',body},res,{getClient:()=>c});assert.equal(res.code,200);assert.equal(captured,true);
+ assert.equal(res.body.transactionId, transactionId);
  res=response();await handleVerifyPayment({method:'POST',body},res,{getClient:()=>{throw Error('provider unavailable');}});assert.equal(res.code,503);assert.equal(res.body.accessToken,undefined);
 });

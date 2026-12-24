@@ -57,6 +57,17 @@ button,a,input,textarea,select { -webkit-tap-highlight-color: transparent; }
 .site-footer nav a { font-size: 14px; color: #655448; overflow-wrap: anywhere; }
 .site-footer nav a:hover { color: var(--brand-brown); text-decoration: underline; }
 .site-footer-bottom { margin-top: 36px; padding-top: 22px; border-top: 1px solid #ddcebd; display: flex; justify-content: space-between; gap: 14px; font-size: 12px; }
+.analytics-settings { background: none; border: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+.analytics-choice {
+  position: fixed; z-index: 950; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+  width: min(360px, 100% - 32px); max-height: 60vh; overflow: auto;
+  background: #fffcf7; color: var(--brand-ink); padding: 18px; border-radius: 18px;
+  border: 1px solid var(--brand-border); box-shadow: 0 6px 24px #4e231324; font-size: 16px;
+}
+.landing-mode:has(.bottom-plan-bar) .analytics-choice { bottom: calc(102px + env(safe-area-inset-bottom)); }
+.site-footer .analytics-choice p { margin: 6px 0 14px; max-width: none; font-size: 14px; line-height: 1.45; }
+.analytics-choice div { display: flex; gap: 10px; }
+.analytics-choice button { flex: 1; padding: 8px; border: 1px solid var(--brand-brown); color: var(--brand-brown); }
 .skip-link { position: fixed; top: 8px; left: 8px; transform: translateY(-200%); z-index: 11000; background: var(--brand-brown); color: white; padding: 12px 20px; border-radius: 8px; }
 .skip-link:focus { transform: none; }
 .product-intro { max-width: none !important; margin-bottom: 24px !important; }

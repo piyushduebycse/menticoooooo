@@ -9,6 +9,7 @@ import { useAuth } from '../context/AuthContext';
 import Spinner from '../components/Spinner';
 import { openRazorpayCheckout } from '../services/razorpay';
 import { trackCheckoutInitiated, trackPurchaseSuccess } from '../services/analytics';
+import { trackBeginCheckout, trackVerifiedPurchase } from '../services/googleAnalytics';
 import { celebratePurchase } from '../services/celebratePurchase';
 import PaymentMethods from '../components/PaymentMethods';
 import usePurchaseAccess from '../hooks/usePurchaseAccess';
@@ -72,6 +73,7 @@ export default function Product() {
   const [pendingPayment, setPendingPayment] = useState(readPendingPayment);
   const activatePurchase = async (receipt) => {
     const data = await confirmPayment(receipt);
+    trackVerifiedPurchase(data);
     const accessPass = { ...data, hasPurchased: true };
     try {
       localStorage.setItem('mentico_access_pass', JSON.stringify(accessPass));
@@ -121,6 +123,7 @@ export default function Product() {
       const headers = { 'Content-Type': 'application/json' };
 
       trackCheckoutInitiated({ price: currentPrice, userEmail: trimmedEmail });
+      trackBeginCheckout(selectedPlan);
 
       const orderRes = await fetch('/api/razorpay/create-order', {
         method: 'POST',

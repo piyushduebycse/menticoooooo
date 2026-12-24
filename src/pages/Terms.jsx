@@ -323,6 +323,7 @@ export default function Terms() {
 
           <section aria-labelledby="privacy" style={{ marginBottom: '2rem' }}>
             <h2 id="privacy" style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.75rem' }}>Privacy &amp; purchase information</h2>
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>If you allow Google Analytics, we use Google Tag Manager and analytics cookies to measure page visits, course clicks, plan choices, checkout starts and verified purchases. Purchase reporting includes a separate transaction ID, plan and price. Change your choice at any time using Google Analytics settings in the footer. This setting only controls Google measurement. We also use Microsoft Clarity, Meta Pixel and Vercel Analytics.</p>
             <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>We use your checkout name, email and payment reference to deliver your field guide, send purchase emails, verify access and respond to support requests. Payments are processed by Razorpay; Mentico does not receive or store your full card details. Purchase emails are sent through Resend, and hosting and storage providers support delivery of the website and Course.</p>
             <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)' }}>Your purchase link is saved in your browser so you can return to your downloads. Contact margmanpath@gmail.com with questions about your purchase information or privacy.</p>
           </section>

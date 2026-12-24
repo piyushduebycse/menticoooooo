@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { trackCourseClick } from '../services/googleAnalytics';
 
 export default function About() {
   const { user } = useAuth();
@@ -149,6 +150,7 @@ export default function About() {
           <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
             <Link
               to={hasPurchased ? '/library' : '/purchase'}
+              onClick={hasPurchased ? undefined : () => trackCourseClick('about')}
               className="btn btn-primary"
               style={{
                 display: 'inline-flex',

@@ -2,6 +2,7 @@ import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { pageTitle } from './services/googleAnalytics';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { PurchaseProvider } from './hooks/usePurchaseAccess';
@@ -52,8 +53,7 @@ function ScrollToTop() {
 
   useEffect(() => {
     if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    const titles = { '/': 'Social Freedom', '/purchase': 'Get the course', '/about': 'About Mentico', '/contact': 'Contact & support', '/terms': 'Terms & policies', '/login': 'Member sign in', '/library': 'My downloads' };
-    document.title = `${titles[pathname] || 'Mentico'} · Mentico`;
+    document.title = pageTitle(pathname);
     if (!hash) return;
     let targetId;
     try { targetId = decodeURIComponent(hash.slice(1)); } catch { return; }

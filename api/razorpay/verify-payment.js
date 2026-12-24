@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { getRazorpayClient, verifyRazorpayPaymentSignature } from '../_lib/razorpay-admin.js';
 import { getVerifiedPurchase, assertMenticoOrder, validatePurchaseIds, PurchaseError } from '../_lib/payment-fulfillment.js';
 import { purchaseBenefits } from '../_lib/purchase-benefits.js';
@@ -48,7 +49,9 @@ export async function handleVerifyPayment(req, res, { getClient = getRazorpayCli
       }
     }
 
-    return res.status(200).json({ success: true, verified: true, ...purchase, ...purchaseBenefits(purchase), accessToken, emailSent,
+    // Stable across verification retries without disclosing provider references to GA.
+    const transactionId = createHash('sha256').update('mentico:purchase:' + purchase.orderId).digest('hex').slice(0, 32);
+    return res.status(200).json({ success: true, verified: true, transactionId, ...purchase, ...purchaseBenefits(purchase), accessToken, emailSent,
       hasPurchased: true, hasPurchasedPdf: true, message: 'Your field guide is ready.' });
   } catch (err) {
     if (!(err instanceof PurchaseError)) console.error('[Verify payment failed]', err.message);
