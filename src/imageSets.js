@@ -1,6 +1,6 @@
 import photos from './photos.js';
 
-export const heroName = 'hero-conversation-sketch';
+export const heroName = 'hero-conversation';
 export const heroSizes = '(max-width: 767px) calc(100vw - 12px), (max-width: 860px) calc(100vw - 40px), 820px';
 
 function variantUrl(name, [width, hash]) {

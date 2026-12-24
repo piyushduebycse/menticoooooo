@@ -12,7 +12,7 @@ const spa = await readFile('dist/spa.html', 'utf8');
 
 test('only the homepage prerenders and preloads its responsive LCP image', () => {
   const links = home.match(/<link [^>]*as="image"[^>]*>/gi) || [];
-  const sources = home.match(/<source [^>]*hero-conversation-sketch[^>]*>/gi) || [];
+  const sources = home.match(/<source [^>]*hero-conversation[^>]*>/gi) || [];
   const hero = home.match(/<img [^>]*class="hero-sketch-img"[^>]*>/)?.[0];
   assert.equal(links.length, 2);
   assert.equal(sources.length, links.length);
@@ -32,7 +32,7 @@ test('only the homepage prerenders and preloads its responsive LCP image', () =>
   assert.match(hero, /fetchpriority="high"/i);
   assert.match(hero, /loading="eager"/);
   assert.ok(home.indexOf('hero-sketch-img') < home.indexOf('class="site-footer"'));
-  assert.doesNotMatch(spa, /hero-conversation-sketch|hero-sketch-img/);
+  assert.doesNotMatch(spa, /hero-conversation|hero-sketch-img/);
   assert.match(spa, /<div id="root"><\/div>/);
   for (const img of home.match(/<img [^>]+>/g)) {
     assert.match(img, /width="\d+"/);

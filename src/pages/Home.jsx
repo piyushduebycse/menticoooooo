@@ -94,15 +94,9 @@ export default function Home() {
 
             <div className="hero-sketch-stage">
               <ResponsiveImage name={heroName} sizes={heroSizes}
-                alt="Hand-drawn sketch of a young man hesitating to start a conversation while a smiling woman looks back along a park path"
+                alt="Young man hesitating with overthinking thoughts (Should I talk to her? What if she says no? I’ll look awkward and weird... Maybe later...?) as a smiling woman looks at him along a park path"
                 className="hero-sketch-img"
               />
-              <ul className="hero-thought-bubbles" aria-label="Common overthinking thoughts">
-                <li className="hero-bubble hero-bubble-1">Should I<br />talk to her?</li>
-                <li className="hero-bubble hero-bubble-2">What if<br />she says<br />no?</li>
-                <li className="hero-bubble hero-bubble-3">I’ll look<br />awkward…</li>
-                <li className="hero-bubble hero-bubble-4">Maybe<br />later…</li>
-              </ul>
             </div>
 
             <div className="hero-includes-pill">

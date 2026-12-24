@@ -4,7 +4,7 @@ export default {
   "bonus-guide-2": {"src":"/images/bonus-guide-2.jpg","width":1280,"height":480,"variants":[[480,"881a852bad50"],[768,"759096cf26bb"],[1024,"778d6dcdb869"],[1080,"8f6555c1cc71"],[1280,"8e5eceaf8559"]]},
   "book_isolated": {"src":"/images/book_isolated.jpg","width":400,"height":580,"variants":[[180,"73d8282d80ac"],[400,"26c54d6d2065"]]},
   "familiar_thinking_man": {"src":"/images/familiar_thinking_man.jpg","width":1024,"height":524,"variants":[[480,"ffd0af448386"],[640,"445969078340"],[768,"c71479e8102a"],[1024,"0a42b9517271"]]},
-  "hero-conversation-sketch": {"src":"/images/hero-conversation-sketch.jpg","width":1344,"height":756,"variants":[[480,"0ee849467855"],[768,"0db2e5570427"],[800,"f7a4a1663ef8"],[832,"71323aba82cb"],[1024,"6b621d16477d"],[1152,"5ba1d34a20e0"],[1344,"e69d24250713"]]},
+  "hero-conversation": {"src":"/images/hero-conversation.webp","width":1280,"height":685,"variants":[[480,"228003ed22bc"],[768,"b9ab2e882fe5"],[800,"9a9b7f3b17da"],[832,"15355a9b71a7"],[1024,"5826a88e1b0f"]]},
   "reader-chat-1": {"src":"/images/reader-chat-1.jpg","width":1280,"height":1169,"variants":[[360,"5dcc7d57f9d2"],[480,"744a1899ddae"],[720,"0316f07e5eb6"],[768,"1d10dee0a8a4"],[1024,"a7fa12fdea1f"],[1280,"6014028182ff"]]},
   "reader-chat-2": {"src":"/images/reader-chat-2.jpg","width":1169,"height":1280,"variants":[[360,"f8e0ea05fc17"],[480,"6975e95c1333"],[720,"5c0d0e5b8ae4"],[768,"e4d060d42468"],[1024,"706e2dc91c33"],[1169,"172c66d52951"]]},
   "reader-chat-3": {"src":"/images/reader-chat-3.jpg","width":1169,"height":1280,"variants":[[360,"8ee2b4ce9974"],[480,"92af9487851c"],[720,"d7ae0e64c7d8"],[768,"eec0be776b7b"],[1024,"26a8016e9f84"],[1169,"3c5959adb702"]]},

@@ -172,11 +172,11 @@
   color: #B74112;
 }
 
-/* Sketch illustration + responsive HTML thought bubbles */
+/* Hero conversation image */
 .hero-sketch-stage {
   position: relative;
   width: min(100%, 820px);
-  margin: -4px auto 0;
+  margin: 14px auto 0;
   line-height: 0;
 }
 
@@ -184,121 +184,10 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1344 / 756;
+  aspect-ratio: 1280 / 685;
   object-fit: cover;
-  filter: brightness(1.03) contrast(1.05);
-  mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 5%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 5%, #000 88%, transparent 100%);
-}
-
-.hero-thought-bubbles {
-  position: absolute;
-  inset: 0;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  pointer-events: none;
-}
-
-.hero-bubble {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 10px 14px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  border: 2px solid #2D180E;
-  color: #1F0D06;
-  font-family: var(--font-body);
-  font-style: normal;
-  font-weight: 800;
-  font-size: clamp(12px, 1.8vw, 17px);
-  line-height: 1.15;
-  box-shadow: 0 3px 10px rgba(45, 24, 14, 0.08);
-}
-
-.hero-bubble::before,
-.hero-bubble::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  background: #FFFFFF;
-  border: 2px solid #2D180E;
-}
-
-.hero-bubble-1 {
-  top: 7%;
-  left: 6%;
-  width: 22%;
-  min-height: 19%;
-}
-
-.hero-bubble-1::before {
-  width: 11px;
-  height: 11px;
-  right: 2%;
-  bottom: -8px;
-}
-
-.hero-bubble-1::after {
-  width: 7px;
-  height: 7px;
-  right: -5%;
-  bottom: -16px;
-}
-
-.hero-bubble-2 {
-  top: 30%;
-  left: 1%;
-  width: 21%;
-  min-height: 22%;
-}
-
-.hero-bubble-2::before {
-  width: 10px;
-  height: 10px;
-  right: -10px;
-  top: 40%;
-}
-
-.hero-bubble-2::after {
-  width: 6.5px;
-  height: 6.5px;
-  right: -20px;
-  top: 34%;
-}
-
-.hero-bubble-3 {
-  top: 56%;
-  left: 3%;
-  width: 20%;
-  min-height: 18%;
-}
-
-.hero-bubble-3::before {
-  width: 8.5px;
-  height: 8.5px;
-  right: -9px;
-  top: 24%;
-}
-
-.hero-bubble-3::after {
-  display: none;
-}
-
-.hero-bubble-4 {
-  top: 77%;
-  left: 5.5%;
-  width: 17%;
-  min-height: 16%;
-}
-
-.hero-bubble-4::before,
-.hero-bubble-4::after {
-  display: none;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(45, 24, 14, 0.12);
 }
 
 /* Includes split pill strip */
@@ -309,7 +198,7 @@
   align-items: center;
   max-width: min(100%, 780px);
   width: fit-content;
-  margin: -10px auto 14px;
+  margin: 16px auto 14px;
   border: 1.5px solid #6E2E14;
   border-radius: 999px;
   background: #FFFDF9;
@@ -529,85 +418,19 @@
   }
 
   .hero-sketch-stage {
-    width: calc(100% + 16px);
-    margin-inline: -8px;
-    margin-top: 2px;
+    width: 100%;
+    margin-inline: auto;
+    margin-top: 10px;
   }
 
-  .hero-bubble {
-    padding: 5px 6px;
-    border-width: 1.5px;
-    font-size: clamp(8.5px, 2.3vw, 13px);
-    line-height: 1.1;
-  }
-
-  .hero-bubble::before,
-  .hero-bubble::after {
-    border-width: 1.5px;
-  }
-
-  .hero-bubble-1 {
-    top: 6%;
-    left: 4%;
-    width: 24%;
-    min-height: 20%;
-  }
-
-  .hero-bubble-1::before {
-    width: 7px;
-    height: 7px;
-    bottom: -5px;
-  }
-
-  .hero-bubble-1::after {
-    width: 5px;
-    height: 5px;
-    bottom: -10px;
-  }
-
-  .hero-bubble-2 {
-    top: 30%;
-    left: 0.5%;
-    width: 22.5%;
-    min-height: 24%;
-  }
-
-  .hero-bubble-2::before {
-    width: 6.5px;
-    height: 6.5px;
-    right: -6px;
-  }
-
-  .hero-bubble-2::after {
-    width: 4px;
-    height: 4px;
-    right: -12px;
-  }
-
-  .hero-bubble-3 {
-    top: 57%;
-    left: 2%;
-    width: 21%;
-    min-height: 19%;
-  }
-
-  .hero-bubble-3::before {
-    width: 5.5px;
-    height: 5.5px;
-    right: -5px;
-  }
-
-  .hero-bubble-4 {
-    top: 79%;
-    left: 4.5%;
-    width: 18%;
-    min-height: 16%;
+  .hero-sketch-img {
+    border-radius: 12px;
   }
 
   .hero-includes-pill {
     width: fit-content;
     max-width: 100%;
-    margin: -6px auto 12px;
+    margin: 14px auto 12px;
     border-width: 1.25px;
   }
 
@@ -690,11 +513,6 @@
     font-size: 12px;
     padding-inline: 10px;
     white-space: normal;
-  }
-
-  .hero-bubble {
-    font-size: 7.5px;
-    padding: 4px 5px;
   }
 
   .reference-hero .promise-cta.hero-course-cta {

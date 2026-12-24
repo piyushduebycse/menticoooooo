@@ -6,13 +6,14 @@ import sharp from 'sharp';
 // These keys are the image references used by the app. Never publish an
 // unreferenced source (e.g. design drafts) merely because it was scanned.
 const live = new Map([
-  'hero-conversation-sketch', 'familiar_thinking_man',
+  'familiar_thinking_man',
   'reader-chat-1', 'reader-chat-2', 'reader-chat-3',
   'social-freedom-benefits', 'start-social-freedom',
   'bonus-guide-1', 'bonus-guide-2', 'book_isolated',
   'who_students_custom', 'who_professionals_custom',
   'who_introverts_custom', 'who_afresh_custom',
 ].map(name => ['public/images/' + name + '.jpg', name]));
+live.set('public/images/hero-conversation.webp', 'hero-conversation');
 live.set('public/mentico-badge-logo.png', 'mentico-badge-logo');
 
 const skipDirs = new Set([
@@ -32,7 +33,8 @@ async function* originals(dir = '.') {
     if (entry.name.startsWith('.') || entry.isSymbolicLink()) continue;
     if (entry.isDirectory()) {
       if (!skipDirs.has(entry.name)) yield* originals(file);
-    } else if (entry.isFile() && /\.(?:jpe?g|png)$/i.test(entry.name)) {
+    } else if (entry.isFile() && /\.(?:jpe?g|png|webp)$/i.test(entry.name) &&
+      (entry.name.toLowerCase().endsWith('.webp') ? live.has(file) : true)) {
       yield file;
     }
   }
@@ -58,7 +60,7 @@ let chosenBytes = 0;
 function widthsFor(name, width) {
   const widths = [480, 768, 1024, 1440, width];
   // Match smaller slots too, including high-density phones and carousel cards.
-  if (name === 'hero-conversation-sketch') widths.push(800, 832, 1152);
+  if (name === 'hero-conversation') widths.push(800, 832, 1152);
   if (name?.startsWith('reader-chat-')) widths.push(360, 720);
   if (name?.startsWith('bonus-guide-')) widths.push(1080);
   if (name === 'social-freedom-benefits') widths.push(800);
@@ -98,7 +100,7 @@ for await (const file of originals()) {
   }
   const input = await readFile(file);
   const meta = await sharp(input).metadata();
-  if (!['jpeg', 'png'].includes(meta.format) || meta.pages > 1 ||
+  if (!['jpeg', 'png', 'webp'].includes(meta.format) || meta.pages > 1 ||
       (meta.format === 'png' && input.includes(Buffer.from('acTL')))) {
     skipped.push(file);
     continue;
