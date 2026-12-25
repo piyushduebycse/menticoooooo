@@ -548,6 +548,18 @@ a.purchase-plan {
   padding-top: 0;
 }
 
+/* Extend the native radio label over the card, keeping the visible CTA above it. */
+label.pp-cta-wrap:has(input:enabled)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.purchase-plans.is-selecting :is(.pp-book, .pp-floating-badge) {
+  pointer-events: none;
+}
+
 .pp-cta-button {
   position: relative;
   display: flex;
