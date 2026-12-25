@@ -59,6 +59,7 @@ function getDiscountPercent(plan) {
 
 export default function PurchasePlans({ selected, onSelect, disabled = false }) {
   const selecting = typeof onSelect === 'function';
+  const Card = selecting ? 'article' : Link;
   const fieldGuide = PRODUCT_PLANS.pdf;
   const communityPlan = PRODUCT_PLANS.pdf_mentor;
   const upgradeDifference = communityPlan.priceInr - fieldGuide.priceInr;
@@ -104,8 +105,13 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
             );
 
             return (
-              <article
+              <Card
                 key={plan.id}
+                {...(!selecting && {
+                  to: `/purchase?plan=${plan.id}#checkout-card`,
+                  onClick: () => trackPlanSelection(plan.id),
+                  'aria-labelledby': `plan-cta-${plan.id}`,
+                })}
                 className={`purchase-plan ${isCommunity ? 'is-mentor' : 'is-basic'} ${isSelected ? 'is-selected' : ''}`}
               >
                 {isCommunity && (
@@ -220,16 +226,15 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
                       </span>
                     </label>
                   ) : (
-                    <Link
+                    <span
+                      id={`plan-cta-${plan.id}`}
                       className={`pp-cta-button ${isCommunity ? 'pp-cta-primary' : 'pp-cta-secondary'}`}
-                      to={`/purchase?plan=${plan.id}#checkout-card`}
-                      onClick={() => trackPlanSelection(plan.id)}
                     >
                       {ctaText}
-                    </Link>
+                    </span>
                   )}
                 </div>
-              </article>
+              </Card>
             );
           })}
         </div>

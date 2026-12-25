@@ -134,6 +134,10 @@
   box-shadow: 0 8px 30px rgba(55, 25, 10, 0.05);
 }
 
+a.purchase-plan {
+  cursor: pointer;
+}
+
 .purchase-plan.is-mentor {
   background-color: #FFF9F0;
   border: 2px solid #913913;
