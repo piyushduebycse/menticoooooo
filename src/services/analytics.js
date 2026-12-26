@@ -34,6 +34,7 @@ export function trackPurchaseSuccess({ orderId, amount, paymentId }) {
     currency: 'INR',
     paymentId: paymentId || 'n/a',
   });
+  window.fbq?.('track', 'Purchase', { value: amount, currency: 'INR' }, { eventID: orderId });
 }
 
 /**
