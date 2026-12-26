@@ -1,6 +1,7 @@
 import ResponsiveImage from '../components/ResponsiveImage';
 import { heroName, heroSizes } from '../imageSets';
 import ChatTestimonials from '../components/ChatTestimonials';
+import CourseShort from '../components/CourseShort';
 import PurchasePlans from '../components/PurchasePlans';
 import usePurchaseAccess from '../hooks/usePurchaseAccess';
 import { trackCourseClick, trackPlanSelection } from '../services/googleAnalytics';
@@ -254,6 +255,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <CourseShort />
 
 <section className="mentico-container inside-section" id="whats-inside">
           {/* Card: This Course is for You If... */}

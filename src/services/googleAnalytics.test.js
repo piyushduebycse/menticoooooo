@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  updateGoogleAnalytics, trackCourseClick, trackPlanSelection, trackBeginCheckout, trackVerifiedPurchase,
+  updateGoogleAnalytics, trackCourseClick, trackVideoPlayClick, trackPlanSelection, trackBeginCheckout, trackVerifiedPurchase,
 } from './googleAnalytics.js';
 import { confirmPayment } from './purchase.js';
 
@@ -58,6 +58,22 @@ test('Google measurement is opt-in, one loader per document and one view per rou
   trackBeginCheckout('pdf');
   assert.equal(frames.length, 0);
   assert.equal(events('begin_checkout').length, 0);
+});
+
+test('landing video clicks use the existing Google tag only with consent', t => {
+  const { events, scripts } = setup(t);
+  trackVideoPlayClick('qm6wKrYbXp4');
+  assert.equal(events('video_play_click').length, 0);
+  updateGoogleAnalytics(true, '/');
+  trackVideoPlayClick('qm6wKrYbXp4');
+  updateGoogleAnalytics(false);
+  trackVideoPlayClick('qm6wKrYbXp4');
+  assert.equal(scripts.length, 1);
+  const clicks = events('video_play_click');
+  assert.equal(clicks.length, 1);
+  assert.equal(clicks[0].video_id, 'qm6wKrYbXp4');
+  assert.equal(clicks[0].page, 'landing_page');
+  assert.equal(clicks[0].send_to, 'G-MXRLLT5220');
 });
 
 test('only allowlisted fields reach Google, verified revenue uses paid paise and persists once', async t => {

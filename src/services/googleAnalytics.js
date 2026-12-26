@@ -116,6 +116,10 @@ function event(name, fields = {}) {
   tags?.send('event', name, { ...page, ...fields, send_to: MEASUREMENT_ID });
 }
 
+export function trackVideoPlayClick(videoId) {
+  event('video_play_click', { video_id: videoId, page: 'landing_page' });
+}
+
 export function trackCourseClick(source) {
   if (['hero', 'journey', 'navbar', 'mobile_nav', 'about', 'footer', 'sticky'].includes(source)) {
     event('get_the_course_click', { cta_location: source });
