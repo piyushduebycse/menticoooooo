@@ -3,9 +3,7 @@ import { trackVideoPlayClick } from '../services/googleAnalytics';
 import './CourseShort.css';
 
 const videoId = 'qm6wKrYbXp4';
-const headline = 'Watch Me Start A Real Conversation:';
-const subtitle = 'Every Step, Decoded';
-const title = `${headline} ${subtitle}`;
+const title = 'Watch Me Start A Real Conversation';
 
 export default function CourseShort() {
   const [status, setStatus] = useState('idle');
@@ -27,7 +25,8 @@ export default function CourseShort() {
   return (
     <section className="mentico-container course-short" aria-labelledby="course-short-title">
       <h2 id="course-short-title" className="mentico-section-heading course-short-title">
-        {headline} <span>{subtitle}</span>
+        Watch Me<br />
+        Start A <span>Real Conversation</span>
       </h2>
       <div className="course-short-frame">
         {status === 'idle' ? (

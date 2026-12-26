@@ -14,8 +14,8 @@
 }
 
 .course-short-title span {
-  display: block;
   color: var(--color-terracotta);
+  background: linear-gradient(transparent 76%, #ffe2a8 76% 94%, transparent 94%);
 }
 
 .course-short-frame {
