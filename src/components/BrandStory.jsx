@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import './BrandStory.css';
 
@@ -141,9 +142,9 @@ export default function BrandStory() {
         <p>It's about courage, connection and the freedom to be yourself.</p>
       </div>
       <StoryPlayer />
-      <a className="mentico-btn-cta story-link" href="#purchase-options">
+      <Link className="mentico-btn-cta story-link" to="/purchase">
         Discover Social Freedom <ArrowRight size={20} aria-hidden="true" />
-      </a>
+      </Link>
     </section>
   );
 }

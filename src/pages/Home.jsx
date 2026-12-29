@@ -10,7 +10,7 @@ import './HomeRefresh.css';
 import './HeroReference.css';
 import { PRODUCT_PRICE_INR, PRODUCT_PLANS } from '../../shared/product.js';
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Layers,
   Calendar,
@@ -32,8 +32,8 @@ export default function Home() {
 
   const [activeFaq, setActiveFaq] = useState(null);
 
-  const handlePurchaseClick = source => {
-    trackCourseClick(source);
+  const handleJourneyClick = () => {
+    trackCourseClick('journey');
     const purchaseOptions = document.getElementById('purchase-options');
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     purchaseOptions?.scrollIntoView({ behavior, block: 'start', inline: 'nearest' });
@@ -108,10 +108,10 @@ export default function Home() {
               <span className="hero-includes-text">Comprehensive Training System</span>
             </div>
 
-            <button type="button" onClick={() => handlePurchaseClick('hero')} className="mentico-btn-cta promise-cta hero-course-cta">
+            <Link to="/purchase" onClick={() => trackCourseClick('hero')} className="mentico-btn-cta promise-cta hero-course-cta">
               <span>Get The Course</span>
               <ArrowRight size={24} aria-hidden="true" />
-            </button>
+            </Link>
 
             <div className="hero-reference-benefits" aria-label="Field guide highlights">
               <span><Zap size={20} aria-hidden="true" /><span>Instant access</span></span>
@@ -388,7 +388,7 @@ export default function Home() {
             <button
               type="button"
               className="formula-artwork-btn"
-              onClick={() => handlePurchaseClick('journey')}
+              onClick={handleJourneyClick}
               aria-label="Start my Social Freedom journey — choose a plan"
             >
               <ResponsiveImage name="start-social-freedom" sizes="(max-width: 767px) calc(100vw - 42px), (max-width: 1023px) calc(100vw - 50px), (max-width: 1160px) calc(50vw - 38px), 542px"
