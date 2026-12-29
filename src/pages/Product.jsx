@@ -66,7 +66,7 @@ export default function Product() {
     if (user?.phoneNumber && !buyerPhone) setBuyerPhone(user.phoneNumber);
   }, [user]);
 
-  const [selectedPlan, setSelectedPlan] = useState(() => getProductPlan(searchParams.get('plan'))?.id || 'pdf');
+  const [selectedPlan, setSelectedPlan] = useState(() => getProductPlan(searchParams.get('plan'))?.id || 'pdf_mentor');
   const plan = getProductPlan(selectedPlan);
   const currentPrice = plan.priceInr;
 
