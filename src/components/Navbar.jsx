@@ -1,7 +1,7 @@
 import usePurchaseAccess from '../hooks/usePurchaseAccess';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, LogOut } from 'lucide-react';
+import { Menu, X, ArrowRight, LogOut, LockKeyhole } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { trackCourseClick } from '../services/googleAnalytics';
@@ -19,6 +19,17 @@ export default function Navbar() {
     return () => window.removeEventListener('resize', resize);
   }, [open]);
   const { access } = usePurchaseAccess();
+  const wordmark = <Link className="site-wordmark" to="/" aria-label="Mentico. Social Freedom home"><span>mentico<span className="wordmark-dot">.</span></span><small>Social Freedom</small></Link>;
+  if (location.pathname === '/purchase' || location.pathname === '/purchase/') {
+    return (
+      <header className="site-header">
+        <div className="site-nav checkout-nav">
+          {wordmark}
+          <span className="checkout-security"><LockKeyhole size={16} aria-hidden="true" />Secure checkout</span>
+        </div>
+      </header>
+    );
+  }
   const hasPass = Boolean(access);
   const links = [['/', 'Home'], ['/about', 'About Mentico'], ['/purchase', 'Field Guide'], ...(hasPass ? [['/library', 'My downloads']] : []), ['/contact', 'Contact']];
   const signOut = async () => {
@@ -29,7 +40,7 @@ export default function Navbar() {
   };
   return <header className={`site-header ${open ? 'is-open' : ''}`}>
     <div className="site-nav">
-      <Link className="site-wordmark" to="/" aria-label="Mentico. Social Freedom home"><span>mentico<span className="wordmark-dot">.</span></span><small>Social Freedom</small></Link>
+      {wordmark}
       <div className="site-ticker" role="note" aria-label="YOU DON'T HAVE A PEOPLE PROBLEM. YOU HAVE AN APPROACH PROBLEM.">
         <div aria-hidden="true">{[0, 1].map(copy => <span key={copy}>YOU DON'T HAVE A PEOPLE PROBLEM. YOU HAVE AN APPROACH PROBLEM. <b>✦</b></span>)}</div>
       </div>

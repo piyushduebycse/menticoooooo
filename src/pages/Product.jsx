@@ -1,10 +1,10 @@
 import ResponsiveImage from '../components/ResponsiveImage';
-import PurchasePlans from '../components/PurchasePlans';
+import CheckoutPlans from '../components/CheckoutPlans';
 import { PENDING_PAYMENT_KEY, readPendingPayment, confirmPayment } from '../services/purchase';
-import { getProductPlan } from '../../shared/product.js';
-import React, { useState, useEffect } from 'react';
+import { getProductPlan, PRODUCT_PLANS } from '../../shared/product.js';
+import { useRef, useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight, BookOpen } from 'lucide-react';
+import { CheckCircle2, ArrowRight, BookOpen, LockKeyhole } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Spinner from '../components/Spinner';
 import { openRazorpayCheckout } from '../services/razorpay';
@@ -15,56 +15,65 @@ import PaymentMethods from '../components/PaymentMethods';
 import usePurchaseAccess from '../hooks/usePurchaseAccess';
 import './Checkout.css';
 
+const fields = [
+  { name: 'name', label: 'Full name', type: 'text', autoComplete: 'name', placeholder: 'Your name', maxLength: 120 },
+  { name: 'email', label: 'Email address', type: 'email', autoComplete: 'email', placeholder: 'you@example.com', maxLength: 254 },
+  { name: 'phone', label: 'Phone number', type: 'tel', autoComplete: 'tel', placeholder: '+91 98765 43210', maxLength: 30 },
+];
 
+function validateDetails({ name, email, phone }) {
+  const errors = {};
+  if (!name.trim()) errors.name = 'Enter your full name.';
+  if (!/^[^\s@]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email.trim())) {
+    errors.email = 'Enter a valid email address, such as you@example.com.';
+  }
+  if (phone.trim() && !/^\+?\d{7,15}$/.test(phone.replace(/[\s().-]/g, ''))) {
+    errors.phone = 'Enter a phone number with 7–15 digits or leave this field blank.';
+  }
+  return errors;
+}
+
+function initialNotice(params) {
+  if (params.get('denied') === 'true') {
+    return { type: 'cancelled', message: 'A verified purchase is required to download the field guide. No active purchase was found.' };
+  }
+  if (params.get('cancelled') === 'true' || params.get('payment') === 'cancelled') {
+    return { type: 'cancelled', message: "Payment was cancelled. No access has been granted. You can try again whenever you're ready." };
+  }
+  if (params.get('failed') === 'true' || params.get('error') === 'true') {
+    return { type: 'failed', message: 'Payment was not completed. If you were charged, contact support before trying again.' };
+  }
+  return null;
+}
+
+function readStoredPass() {
+  try {
+    return JSON.parse(localStorage.getItem('mentico_access_pass') || '{}') || {};
+  } catch {
+    return {};
+  }
+}
 
 export default function Product() {
   const { user, markPurchased } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const storedPass = (() => {
-    try {
-      return typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('mentico_access_pass') || '{}') : {};
-    } catch {
-      return {};
-    }
-  })();
-
   const { access } = usePurchaseAccess();
   const hasPurchased = Boolean(access);
-
-  const [couponError, setCouponError] = useState('');
-  const [paymentNotice, setPaymentNotice] = useState(null);
+  const [paymentNotice, setPaymentNotice] = useState(() => initialNotice(searchParams));
   const [isPurchasing, setIsPurchasing] = useState(false);
+  const submitting = useRef(false);
 
-  // Guest Checkout Fields: Name, Email & Phone
-  const [buyerName, setBuyerName] = useState(user?.displayName || user?.name || storedPass?.name || '');
-  const [buyerEmail, setBuyerEmail] = useState(user?.email || storedPass?.email || '');
-  const [buyerPhone, setBuyerPhone] = useState(user?.phoneNumber || '');
-
-  useEffect(() => {
-    if (searchParams.get('denied') === 'true') {
-      setPaymentNotice({
-        type: 'cancelled',
-        message: 'A verified purchase is required to download the field guide. No active purchase was found.',
-      });
-    } else if (searchParams.get('cancelled') === 'true' || searchParams.get('payment') === 'cancelled') {
-      setPaymentNotice({
-        type: 'cancelled',
-        message: "Payment was cancelled. No access has been granted. You can try again whenever you're ready.",
-      });
-    } else if (searchParams.get('failed') === 'true' || searchParams.get('error') === 'true') {
-      setPaymentNotice({
-        type: 'failed',
-        message: 'Payment was not completed. If you were charged, contact support before trying again.',
-      });
-    }
-  }, [searchParams]);
-
-  useEffect(() => {
-    if (user?.displayName && !buyerName) setBuyerName(user.displayName);
-    if (user?.email && !buyerEmail) setBuyerEmail(user.email);
-    if (user?.phoneNumber && !buyerPhone) setBuyerPhone(user.phoneNumber);
-  }, [user]);
+  // Allow a late auth profile to prefill untouched fields without overwriting edits.
+  const [storedPass] = useState(readStoredPass);
+  const [edits, setEdits] = useState({});
+  const [showErrors, setShowErrors] = useState(false);
+  const details = {
+    name: edits.name ?? (user?.displayName || user?.name || storedPass.name || ''),
+    email: edits.email ?? (user?.email || storedPass.email || ''),
+    phone: edits.phone ?? (user?.phoneNumber || ''),
+  };
+  const errors = validateDetails(details);
 
   const [selectedPlan, setSelectedPlan] = useState(() => getProductPlan(searchParams.get('plan'))?.id || 'pdf_mentor');
   const plan = getProductPlan(selectedPlan);
@@ -87,39 +96,36 @@ export default function Product() {
     navigate('/library', { state: { fromPayment: true, accessPass } });
   };
 
-  const handlePurchase = async () => {
-    setCouponError('');
-    setPaymentNotice(null);
-
+  const handlePurchase = async event => {
+    event.preventDefault();
+    if (submitting.current) return;
     if (hasPurchased) {
       navigate('/library');
       return;
     }
 
-    if (pendingPayment) {
-      setIsPurchasing(true);
-      try { await activatePurchase(pendingPayment); }
-      catch (err) { setPaymentNotice({ type: 'pending', message: err.message }); }
-      finally { setIsPurchasing(false); }
-      return;
+    if (!pendingPayment) {
+      const invalid = fields.find(field => errors[field.name]);
+      if (invalid) {
+        setShowErrors(true);
+        event.currentTarget.elements.namedItem(invalid.name).focus();
+        return;
+      }
     }
 
-    const trimmedName = buyerName.trim();
-    const trimmedEmail = buyerEmail.trim().toLowerCase();
-
-    if (!trimmedName) {
-      setCouponError('Please enter your full name to personalize your manual.');
-      return;
-    }
-
-    if (!trimmedEmail || !trimmedEmail.includes('@') || !trimmedEmail.includes('.')) {
-      setCouponError('Please enter a valid email address to receive your access pass.');
-      return;
-    }
-
+    // Lock synchronously, including retries, before React disables the button.
+    submitting.current = true;
     setIsPurchasing(true);
-
+    setPaymentNotice(null);
     try {
+      if (pendingPayment) {
+        try { await activatePurchase(pendingPayment); }
+        catch (err) { setPaymentNotice({ type: 'pending', message: err.message }); }
+        return;
+      }
+
+      const trimmedName = details.name.trim();
+      const trimmedEmail = details.email.trim().toLowerCase();
       const headers = { 'Content-Type': 'application/json' };
 
       trackCheckoutInitiated({ price: currentPrice, userEmail: trimmedEmail });
@@ -131,7 +137,7 @@ export default function Product() {
         body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
-          phone: buyerPhone.trim(),
+          phone: details.phone.trim(),
           planId: selectedPlan,
           displayedAmountInPaise: Math.round(currentPrice * 100),
         }),
@@ -164,7 +170,7 @@ export default function Product() {
           name: trimmedName,
           displayName: trimmedName,
           email: trimmedEmail,
-          phoneNumber: buyerPhone.trim(),
+          phoneNumber: details.phone.trim(),
         },
         onSuccess: async (paymentResponse) => {
           const receipt = { orderId: paymentResponse.razorpay_order_id, paymentId: paymentResponse.razorpay_payment_id,
@@ -180,7 +186,6 @@ export default function Product() {
               type: 'cancelled',
               message: "Payment was cancelled. No access has been granted. You can try again whenever you're ready.",
             });
-            setCouponError('');
           } else {
             setPaymentNotice({
               type: 'failed',
@@ -204,31 +209,99 @@ export default function Product() {
         });
       }
     } finally {
+      submitting.current = false;
       setIsPurchasing(false);
     }
   };
 
-  return <section className="purchase-page container">
-    <header className="checkout-intro"><span className="badge-red">SOCIAL FREEDOM · BY MENTICO</span><h1>One small step.<br/>More real conversations.</h1><p>Choose your field guide, pay once, and download your Course. Start practising today.</p></header>
-    {hasPurchased ? <div className="checkout-owned card"><CheckCircle2 size={30}/><h2>Your field guide is ready.</h2><p>You’ve already purchased. Open your download page to save the Course and see everything included in your plan.</p><Link className="btn btn-primary" to="/library"><BookOpen size={20}/>Open my downloads<ArrowRight size={18}/></Link></div> : <>
-      <PurchasePlans selected={selectedPlan} onSelect={setSelectedPlan} disabled={isPurchasing || Boolean(pendingPayment)}/>
-      <div className="checkout-layout">
-        <div className="checkout-form-card" id="checkout-card">
-          <div className="checkout-order-heading"><div><span className="checkout-eyebrow">YOUR SELECTED PLAN</span><h2>{plan.name}</h2></div><div className="checkout-total"><strong>₹{currentPrice}</strong><del aria-label={`Original price ₹${plan.originalPriceInr.toLocaleString('en-IN')}`}>₹{plan.originalPriceInr.toLocaleString('en-IN')}</del></div></div>
-          <form onSubmit={event => { event.preventDefault(); handlePurchase(); }}>
-            <label htmlFor="checkout-buyer-name">Full name</label><input id="checkout-buyer-name" type="text" autoComplete="name" placeholder="Your name" value={buyerName} onChange={event => setBuyerName(event.target.value)} maxLength={120} required={!pendingPayment} disabled={isPurchasing}/>
-            <label htmlFor="checkout-buyer-email">Purchase email</label><input id="checkout-buyer-email" type="email" autoComplete="email" placeholder="you@example.com" value={buyerEmail} onChange={event => setBuyerEmail(event.target.value)} maxLength={254} required={!pendingPayment} disabled={isPurchasing}/>
-            <p className="checkout-email-hint">Your purchase confirmation and download link go here. Please check the spelling.</p>
-            <label htmlFor="checkout-buyer-phone">Phone number (optional)</label><input id="checkout-buyer-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. +91 98765 43210" value={buyerPhone} onChange={event => setBuyerPhone(event.target.value)} maxLength={30} disabled={isPurchasing}/>
-            {couponError && <p className="checkout-notice checkout-notice-error" role="alert">{couponError}</p>}
-            {paymentNotice && <div className={`checkout-notice ${paymentNotice.type === 'pending' ? '' : 'checkout-notice-error'}`} role="alert"><strong>{paymentNotice.type === 'pending' ? 'Payment confirmation pending' : paymentNotice.type === 'cancelled' ? 'Payment cancelled' : 'Payment not completed'}</strong><p>{paymentNotice.message}</p></div>}
-            <button type="submit" className="btn btn-primary checkout-pay-button" disabled={isPurchasing}>{isPurchasing ? <><Spinner size="sm"/>Confirming…</> : <>{pendingPayment ? 'Confirm payment & get my Course' : `Pay ₹${currentPrice} & get my Course`}<ArrowRight size={20}/></>}</button>
-            <p className="checkout-no-refunds">Instant digital delivery. No refunds after access is provided, except where required by law. <Link to="/terms#refunds">Read the policy</Link>.</p>
-          </form>
-          <PaymentMethods/>
+  if (hasPurchased) {
+    return (
+      <section className="purchase-page container">
+        <div className="checkout-owned card">
+          <CheckCircle2 size={30} />
+          <h1>Your field guide is ready.</h1>
+          <p>You’ve already purchased. Open your download page to save the Course and see everything included in your plan.</p>
+          <Link className="btn btn-primary" to="/library"><BookOpen size={20} />Open my downloads<ArrowRight size={18} /></Link>
         </div>
-        <aside className="checkout-summary"><ResponsiveImage name="book_isolated" sizes="90px" alt="Social Freedom by Mentico"/><h2>Yours to read.<br/>Yours to practise.</h2><ul><li><CheckCircle2 size={17}/>Comprehensive downloadable Course</li><li><CheckCircle2 size={17}/>30-day social confidence challenge</li><li><CheckCircle2 size={17}/>Read offline or print for personal use</li><li><CheckCircle2 size={17}/>Lifetime access to your field guide</li>{plan.hasTelegramAccess && <><li><CheckCircle2 size={17}/>Private Telegram community</li><li><CheckCircle2 size={17}/>Mentor guidance, subject to availability</li></>}</ul><p>Already purchased? Open the download link in your confirmation email. <Link to="/contact">Need help?</Link></p></aside>
-      </div>
-    </>}
-  </section>;
+      </section>
+    );
+  }
+
+  const locked = isPurchasing || Boolean(pendingPayment);
+  return (
+    <section className="purchase-page container">
+      <CheckoutPlans selected={selectedPlan} onSelect={setSelectedPlan} disabled={locked} />
+
+      <form className="checkout-layout" id="checkout-card" onSubmit={handlePurchase} noValidate>
+        <div className="checkout-details">
+          <h2>Your details</h2>
+          {fields.map(({ name, label, ...input }) => {
+            const id = `checkout-buyer-${name}`;
+            const error = !pendingPayment && showErrors && errors[name];
+            return (
+              <div className="checkout-field" key={name}>
+                <label htmlFor={id}>{label}{name === 'phone' && <span> (optional)</span>}</label>
+                <input
+                  {...input}
+                  id={id}
+                  name={name}
+                  required={!pendingPayment && name !== 'phone'}
+                  disabled={locked}
+                  value={details[name]}
+                  onChange={event => setEdits({ ...edits, [name]: event.target.value })}
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? id + '-error' : name === 'email' ? 'checkout-email-hint' : undefined}
+                />
+                {error ? (
+                  <p id={id + '-error'} className="checkout-field-error" role="alert">{error}</p>
+                ) : name === 'email' && (
+                  <p id="checkout-email-hint">We’ll send your download link here.</p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="checkout-summary">
+          <h2>Order summary</h2>
+          <div className="checkout-order" aria-live="polite" aria-atomic="true">
+            <ResponsiveImage name="book_isolated" sizes="48px" alt="" />
+            <div>
+              <span>Social Freedom</span>
+              <strong>{plan.name}</strong>
+            </div>
+            <strong className="checkout-total">₹{currentPrice}</strong>
+          </div>
+          {paymentNotice && (
+            <div className="checkout-notice" role="alert">
+              <strong>{paymentNotice.type === 'pending' ? 'Payment confirmation pending' : paymentNotice.type === 'cancelled' ? 'Payment cancelled' : 'Payment not completed'}</strong>
+              <p>{paymentNotice.message}</p>
+            </div>
+          )}
+          <button type="submit" className="btn btn-primary checkout-pay-button" disabled={isPurchasing}>
+            {isPurchasing ? <><Spinner size="sm" />Confirming…</> : <>
+              <LockKeyhole size={18} aria-hidden="true" />
+              {pendingPayment ? 'Confirm payment & get my Course' : `Pay ₹${currentPrice} Securely`}
+            </>}
+          </button>
+          <PaymentMethods />
+          <p className="checkout-policy">Instant download with lifetime access. Read offline or print for personal use. No refunds after access is provided, except where required by law.</p>
+          {plan.hasTelegramAccess && (
+            <p className="checkout-policy">Mentor participation and responses are subject to availability. No guaranteed response times or scheduled one-to-one sessions.</p>
+          )}
+        </div>
+      </form>
+
+      <p className="checkout-help">Already purchased? Check your email for the download link or <Link to="/contact">contact support</Link>.</p>
+      <section className="checkout-bonuses" aria-labelledby="checkout-bonus-title">
+        <h2 id="checkout-bonus-title">Two bonuses with the ₹{PRODUCT_PLANS.pdf_mentor.priceInr} plan</h2>
+        <div className="pp-bonus-showcase">
+          <ResponsiveImage name="bonus-guide-1" sizes="(max-width: 1024px) 94vw, 976px"
+            alt="The Complete Attraction Conversation Master Guide — 6 parts, 14 chapters on starting, flirting and keeping conversations alive, built on respect." />
+          <ResponsiveImage name="bonus-guide-2" sizes="(max-width: 1024px) 94vw, 976px"
+            alt="Mentico’s 50 Book Summaries — key ideas from 50 books on confidence, mind and relationships." />
+        </div>
+      </section>
+    </section>
+  );
 }
