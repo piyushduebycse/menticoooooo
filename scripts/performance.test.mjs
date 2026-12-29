@@ -41,6 +41,37 @@ test('only the homepage prerenders and preloads its responsive LCP image', () =>
   }
 });
 
+test('the brand story reserves playback for the client without preloading media', () => {
+  const video = home.match(/<video\b[^>]*>/)?.[0];
+  assert.ok(video);
+  assert.match(video, /preload="none"/);
+  assert.match(video, /\bmuted\b/);
+  assert.match(video, /\bplaysinline\b/i);
+  assert.doesNotMatch(video, /\b(src|autoplay|loop)\b/i);
+  for (const shell of [home, spa]) {
+    assert.doesNotMatch(shell, /\.mp4|as="video"/i);
+  }
+});
+
+test('brand media has immutable filenames, a portrait poster and fast-start MP4s', async () => {
+  const files = await readdir('dist/assets');
+  for (const variant of ['desktop', 'mobile', 'poster']) {
+    const name = files.find(file => file.startsWith('mentico-brand-' + variant + '.'));
+    assert.ok(name, variant);
+    const data = await readFile('dist/assets/' + name);
+    const hash = createHash('sha256').update(data).digest('hex').slice(0, 12);
+    const extension = variant === 'poster' ? 'webp' : 'mp4';
+    assert.equal(name, `mentico-brand-${variant}.${hash}.${extension}`);
+    if (variant === 'poster') {
+      const { width, height } = await sharp(data).metadata();
+      assert.equal(width * 16, height * 9);
+      assert.ok(data.length < 40000);
+    } else {
+      assert.ok(data.indexOf('moov') > 0 && data.indexOf('moov') < data.indexOf('mdat'));
+    }
+  }
+});
+
 test('neither shell eagerly loads auth, checkout or remote fonts, and both keep the pixel', () => {
   for (const html of [home, spa]) {
     assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com|checkout\.razorpay\.com|\/assets\/(firebase|AuthModal|Product-|Dashboard-)/i);

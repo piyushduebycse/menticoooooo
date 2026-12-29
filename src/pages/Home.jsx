@@ -1,6 +1,7 @@
 import ResponsiveImage from '../components/ResponsiveImage';
 import { heroName, heroSizes } from '../imageSets';
 import ChatTestimonials from '../components/ChatTestimonials';
+import BrandStory from '../components/BrandStory';
 import CourseShort from '../components/CourseShort';
 import PurchasePlans from '../components/PurchasePlans';
 import usePurchaseAccess from '../hooks/usePurchaseAccess';
@@ -126,6 +127,8 @@ export default function Home() {
           </div>
           <svg className="hero-paper-edge" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="hero-paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs><path d="m0 29 20 6 15-12 18 3 16-13 22 8 15 19 29 3 27 12 24-5 28 16 30-11 25 8 24-6 30 12 18-3 22 7 27-9 30 8 24-6 33 5 22-6 28 2 25-10 24 3 20-8 26 5 20-9 26 1 24-10 23 6 25-10 27 3 19-12 24 5 18-13 24 2 20-10 28 3 20-11 24 4 22-9 32-2V90H0Z" fill="#eddbc0"/><path d="m0 61 25-2 20 7 24-3 29 9 21-5 28 10 25-4 25 7 28-5 23 8 30-2 23 7 30-6 29 7 25-5 26 4 25-6 23 3 28-8 24 4 27-8 26 4 26-10 26 3 23-9 28 2 20-11 27 3 20-11 28 2 20-10 27 2 21-14 29 3 23-12 27 4 26-13 25 5 27-12V90H0Z" fill="#d6b88c" opacity=".66"/><rect width="1000" height="90" filter="url(#hero-paper-grain)" opacity=".09" style={{ mixBlendMode: 'multiply' }}/></svg>
         </section>
+
+        <BrandStory />
 
         {/* 5. Problem: Does This Sound Familiar? */}
         <section id="problem" className="mentico-container" style={{ marginBottom: '36px' }}>

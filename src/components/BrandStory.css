@@ -1,0 +1,187 @@
+.mentico-container.brand-story {
+  --story-navy: #162536;
+  --story-gold: #d8a344;
+  display: grid;
+  grid-template-columns: minmax(0, 440px) clamp(280px, 25vw, 310px);
+  grid-template-rows: 1fr auto auto 1fr;
+  justify-content: center;
+  align-items: start;
+  column-gap: clamp(48px, 10vw, 140px);
+  padding-block: clamp(28px, 4vw, 60px) clamp(48px, 6vw, 88px);
+}
+
+.story-copy {
+  grid-row: 2;
+  color: var(--story-navy);
+}
+
+.story-copy .section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  letter-spacing: .15em;
+  color: #895c19;
+}
+
+.story-copy .section-kicker::before {
+  content: '';
+  width: 36px;
+  height: 2px;
+  background: var(--story-gold);
+}
+
+.story-copy h2 {
+  font: 750 clamp(42px, 5vw, 62px)/1.04 var(--font-display);
+  color: inherit;
+  margin-bottom: 24px;
+}
+
+.story-copy h2 span {
+  display: block;
+  width: fit-content;
+  position: relative;
+  isolation: isolate;
+}
+
+.story-copy h2 span::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 5% .02em 0;
+  height: .14em;
+  background: #f8df96;
+  border-radius: 60% 35% 55% 30%;
+  transform: rotate(-1.5deg);
+}
+
+.story-copy p {
+  max-width: 34ch;
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 1.55;
+  color: var(--color-body);
+}
+
+.brand-story .story-link {
+  grid-row: 3;
+  margin-top: 28px;
+  --color-cta-bg: var(--story-navy);
+  --color-cta-bg-hover: #22384d;
+  justify-self: start;
+  width: fit-content;
+  padding: 12px 24px;
+  gap: 14px;
+  box-shadow: none;
+  transition: transform var(--transition-fast);
+}
+
+.brand-story .story-link:hover { box-shadow: none; }
+.story-link svg { color: var(--story-gold); }
+
+.story-player {
+  position: relative;
+  grid-area: 1 / 2 / -1;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: var(--story-navy);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.story-player video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+.story-fallback {
+  position: absolute;
+  top: 16px;
+  inset-inline: 16px;
+  padding: 10px;
+  border-radius: var(--radius-pill);
+  text-align: center;
+  background: var(--brand-cream);
+  color: var(--story-navy);
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+.story-controls {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.story-controls button {
+  scroll-margin-block: 90px 120px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffff50;
+  background: rgb(15 27 41 / 84%);
+  color: var(--brand-cream);
+  cursor: pointer;
+}
+
+.mentico-home .story-controls button:focus-visible { outline-color: var(--story-gold); }
+
+.story-progress {
+  flex: 1;
+  height: 3px;
+  background: #ffffff70;
+  box-shadow: 0 0 0 1px #16253633;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.story-progress span {
+  display: block;
+  height: 100%;
+  background: var(--story-gold);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@media (max-width: 767px) {
+  .mentico-container.brand-story {
+    grid-template: auto / minmax(0, 1fr);
+    justify-items: center;
+    gap: 16px;
+    text-align: center;
+    padding-block: 16px 40px;
+  }
+  .story-copy { grid-row: auto; }
+  .story-copy .section-kicker { justify-content: center; font-size: 10px; margin-bottom: 10px; }
+  .story-copy .section-kicker::before { display: none; }
+  /* Match the specificity of the shared mobile heading overrides. */
+  .story-copy h2 {
+    margin-bottom: 12px;
+    font-size: clamp(32px, 8.5vw, 40px) !important;
+    line-height: 1.04 !important;
+  }
+  .story-copy h2 span, .story-copy p { margin-inline: auto; }
+  .story-copy p { max-width: 31ch; font-size: 16px; line-height: 1.45; }
+  .story-player {
+    grid-area: auto;
+    width: 66vw;
+    width: clamp(240px, (100svh - 410px) * 9 / 16, 276px);
+    max-width: 100%;
+  }
+  .brand-story .story-link { justify-self: center; margin-top: 0; height: 46px; padding-inline: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-story .story-link { transition: none; }
+  .brand-story .story-link:hover { transform: none; }
+}
