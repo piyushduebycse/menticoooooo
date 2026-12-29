@@ -1,5 +1,6 @@
 /* Editorial hero banner with hand-drawn conversation sketch & thought bubbles. */
 .mentico-home .reference-hero {
+  --paper-edge-height: 52px;
   position: relative;
   max-width: none;
   width: 100%;
@@ -347,12 +348,24 @@
   right: 0;
   bottom: -1px;
   width: 100%;
-  height: 52px;
+  height: var(--paper-edge-height);
+  opacity: .85;
+}
+
+/* Blend the paper and the hero background into the cream below. */
+.reference-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--paper-edge-height);
+  background: linear-gradient(transparent 45%, var(--bg-page) 96%);
+  pointer-events: none;
 }
 
 /* Mobile Responsive (< 768px) */
 @media (max-width: 767px) {
   .mentico-home .reference-hero {
+    --paper-edge-height: 36px;
     padding: 18px 14px 52px;
     margin-bottom: 12px;
   }
@@ -497,10 +510,6 @@
 
   .hero-bottom-tagline p {
     font-size: clamp(17px, 4.8vw, 22px);
-  }
-
-  .hero-paper-edge {
-    height: 36px;
   }
 }
 
