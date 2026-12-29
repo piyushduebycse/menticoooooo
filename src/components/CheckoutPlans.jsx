@@ -1,9 +1,49 @@
-import { Check } from 'lucide-react';
+import { Check, Gift, MessageCircle, Users } from 'lucide-react';
 import { PRODUCT_PLANS } from '../../shared/product.js';
 import { trackPlanSelection } from '../services/googleAnalytics';
 
 const plans = [PRODUCT_PLANS.pdf, PRODUCT_PLANS.pdf_mentor];
 const difference = PRODUCT_PLANS.pdf_mentor.priceInr - PRODUCT_PLANS.pdf.priceInr;
+
+function PlanBenefits({ community }) {
+  if (!community) {
+    return (
+      <>
+        <span className="checkout-basic-copy">Downloadable course, 30-day challenge, practical frameworks and exercises.</span>
+        <span className="checkout-basic-list">
+          <span className="checkout-upgrade">Learn at your own pace</span>
+          <span className="checkout-extras" role="list">
+            <span role="listitem"><Check aria-hidden="true" />Download the Social Freedom course.</span>
+            <span role="listitem"><Check aria-hidden="true" />Practise daily with the 30-day challenge.</span>
+            <span role="listitem"><Check aria-hidden="true" />Try conversation frameworks and exercises.</span>
+          </span>
+        </span>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <span className="checkout-upgrade">
+        Add these to the guide for <b>₹{difference} more</b>
+      </span>
+      <span className="checkout-extras" role="list">
+        <span role="listitem">
+          <MessageCircle aria-hidden="true" />
+          <span><strong>Ask a mentor</strong> what to say next, subject to availability.</span>
+        </span>
+        <span role="listitem">
+          <Users aria-hidden="true" />
+          <span>Share wins in the <strong>private Telegram group</strong>.</span>
+        </span>
+        <span role="listitem">
+          <Gift aria-hidden="true" />
+          <span><strong>2 bonuses</strong> — a conversation guide and 50 book summaries.</span>
+        </span>
+      </span>
+    </>
+  );
+}
 
 export default function CheckoutPlans({ selected, onSelect, disabled }) {
   return (
@@ -39,11 +79,7 @@ export default function CheckoutPlans({ selected, onSelect, disabled }) {
                 <del>₹{plan.originalPriceInr.toLocaleString('en-IN')}</del>
               </span>
               <span className="checkout-benefits" id={`plan-benefits-${plan.id}`}>
-                {plan.hasTelegramAccess ? (
-                  <>For <b>₹{difference} more</b>, add a private Telegram community, mentor guidance and two bonus guides.</>
-                ) : (
-                  'Downloadable course, 30-day challenge, practical frameworks and exercises.'
-                )}
+                <PlanBenefits community={plan.hasTelegramAccess} />
               </span>
             </label>
           );
