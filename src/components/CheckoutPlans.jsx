@@ -3,6 +3,7 @@ import { PRODUCT_PLANS } from '../../shared/product.js';
 import { trackPlanSelection } from '../services/googleAnalytics';
 
 const plans = [PRODUCT_PLANS.pdf, PRODUCT_PLANS.pdf_mentor];
+const difference = PRODUCT_PLANS.pdf_mentor.priceInr - PRODUCT_PLANS.pdf.priceInr;
 
 function PlanBenefits({ community }) {
   if (!community) {
@@ -24,7 +25,7 @@ function PlanBenefits({ community }) {
   return (
     <>
       <span className="checkout-upgrade">
-        Includes the Field Guide and these extras
+        Add these to the guide for <b>₹{difference} more</b>
       </span>
       <span className="checkout-extras" role="list">
         <span role="listitem">

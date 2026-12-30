@@ -39,7 +39,7 @@ export function assertPaidPurchase({ orderId, paymentId, order, payment, email }
   const plan = getProductPlan(planId);
   // Keep earlier purchases valid only for the plan recorded by Razorpay.
   const isPreviousPrice = (planId === 'pdf' && order.amount === 100) ||
-    (planId === 'pdf_mentor' && [200, 49900].includes(order.amount));
+    (planId === 'pdf_mentor' && [100, 200].includes(order.amount));
   if (!plan || (order.notes.planId && order.amount !== plan.amountInPaise && !isPreviousPrice)) {
     throw new PurchaseError('The purchase option does not match the paid amount.');
   }
