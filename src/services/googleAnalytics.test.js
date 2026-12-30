@@ -7,7 +7,7 @@ import { confirmPayment } from './purchase.js';
 
 const purchase = {
   success: true, verified: true, transactionId: 'a'.repeat(32), planId: 'pdf_mentor',
-  amountInPaise: 49900, orderId: 'order_secret', paymentId: 'pay_secret',
+  amountInPaise: 100, orderId: 'order_secret', paymentId: 'pay_secret',
   email: 'private@example.org', accessToken: 'secret', signature: 'secret',
 };
 
@@ -86,7 +86,7 @@ test('only allowlisted fields reach Google, verified revenue uses paid paise and
   trackPlanSelection('private@example.org');
   assert.equal(events('get_the_course_click').length, 1);
   assert.equal(events('select_item').length, 1);
-  assert.equal(events('begin_checkout')[0].value, 499);
+  assert.equal(events('begin_checkout')[0].value, 1);
   for (const patch of [{verified:false}, {success:false}, {planId:'secret'}, {amountInPaise:0}, {transactionId:'pay_secret'}]) {
     await trackVerifiedPurchase({...purchase, ...patch});
   }

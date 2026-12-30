@@ -80,7 +80,6 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
   const Action = selecting ? 'label' : 'div';
   const fieldGuide = PRODUCT_PLANS.pdf;
   const communityPlan = PRODUCT_PLANS.pdf_mentor;
-  const upgradeDifference = communityPlan.priceInr - fieldGuide.priceInr;
   const plans = [fieldGuide, communityPlan];
 
   return (
@@ -101,7 +100,7 @@ export default function PurchasePlans({ selected, onSelect, disabled = false }) 
           <div className="pp-offer-banner">
             <Gift className="pp-banner-icon" size={24} strokeWidth={2.2} aria-hidden="true" />
             <p>
-              Just <strong>{formatInr(upgradeDifference)} More</strong> Gets You The Community, Mentor Guidance + 2 Bonus Guides
+              Get the Field Guide, community, mentor guidance and 2 bonus guides for <strong>{formatInr(communityPlan.priceInr)}</strong>
             </p>
           </div>
         </header>
